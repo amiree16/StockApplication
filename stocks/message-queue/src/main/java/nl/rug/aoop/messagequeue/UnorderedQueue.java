@@ -1,6 +1,8 @@
 package nl.rug.aoop.messagequeue;
 
 public class UnorderedQueue implements MessageQueue {
+
+    // Can't add null (test)
     @Override
     public void enqueue(Message message) {
 

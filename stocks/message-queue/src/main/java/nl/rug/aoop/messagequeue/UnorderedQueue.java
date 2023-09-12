@@ -2,9 +2,15 @@ package nl.rug.aoop.messagequeue;
 
 import java.util.LinkedList;
 
+/**
+ * Unordered Queue, where messages are ordered by their arrival time.
+ */
 public class UnorderedQueue implements MessageQueue {
     private LinkedList<Message> queue;
 
+    /**
+     * Contructor method.
+     */
     public UnorderedQueue(){
         this.queue = new LinkedList<Message>();
     }

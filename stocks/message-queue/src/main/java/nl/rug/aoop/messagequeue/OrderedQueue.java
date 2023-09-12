@@ -4,9 +4,15 @@ import java.time.LocalDateTime;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+/**
+ * Ordered Message queues where messages are prioritisez based on their timestamp.
+ */
 public class OrderedQueue implements MessageQueue {
     private SortedMap<LocalDateTime, Message> queue;
 
+    /**
+     * Constructor method.
+     */
     public OrderedQueue(){
         this.queue = new TreeMap<>();
     }

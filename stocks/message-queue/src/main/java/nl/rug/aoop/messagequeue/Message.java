@@ -4,12 +4,20 @@ import lombok.Getter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Message class.
+ */
 @Getter
 public class Message {
     private final String header;
     private final String body;
     private final LocalDateTime timestamp;
 
+    /**
+     * Constructor method.
+     * @param messageHeader header
+     * @param messageBody body
+     */
     public Message(String messageHeader, String messageBody) {
         this.header = messageHeader;
         this.body = messageBody;

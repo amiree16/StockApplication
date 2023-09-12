@@ -7,7 +7,6 @@ public interface MQProducer {
     /**
      * put method signature.
      * @param message message
-     *                this is an additioanl messge
      */
     void put(Message message);
 

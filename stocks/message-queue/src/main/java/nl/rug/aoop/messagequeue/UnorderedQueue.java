@@ -1,20 +1,28 @@
 package nl.rug.aoop.messagequeue;
 
-public class UnorderedQueue implements MessageQueue {
+import java.util.LinkedList;
 
-    // Can't add null (test)
+public class UnorderedQueue implements MessageQueue {
+    private LinkedList<Message> queue;
+
+    public UnorderedQueue(){
+        this.queue = new LinkedList<Message>();
+    }
+
     @Override
     public void enqueue(Message message) {
-
+        if(message != null){
+            queue.add(message);
+        }
     }
 
     @Override
     public Message dequeue() {
-        return null;
+        return queue.poll();
     }
 
     @Override
     public int getSize() {
-        return 0;
+        return queue.size();
     }
 }

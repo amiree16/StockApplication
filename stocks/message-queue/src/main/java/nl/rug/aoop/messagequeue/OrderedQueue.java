@@ -1,12 +1,10 @@
 package nl.rug.aoop.messagequeue;
 
-import java.security.Timestamp;
 import java.time.LocalDateTime;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
 public class OrderedQueue implements MessageQueue {
-
     private SortedMap<LocalDateTime, Message> queue;
 
     public OrderedQueue(){

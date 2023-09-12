@@ -1,7 +1,7 @@
 package nl.rug.aoop.messagequeue;
 
 /**
- * MQCOnsumer interface should be able to poll().
+ * MQConsumer interface should be able to poll().
  */
 public interface MQConsumer {
     /**

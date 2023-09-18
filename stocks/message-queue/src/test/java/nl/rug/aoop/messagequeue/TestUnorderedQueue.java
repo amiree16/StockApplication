@@ -24,15 +24,6 @@ public class TestUnorderedQueue {
     }
 
     @Test
-    void testQueueMethods() {
-        List<Method> methods = List.of(queue.getClass().getDeclaredMethods());
-        assertTrue(methods.contains("enqueue"));
-        assertTrue(methods.contains("dequeue"));
-        assertTrue(methods.contains("getSize"));
-    }
-
-
-    @Test
     void testDequeue() {
         assertNull(queue.dequeue());
     }

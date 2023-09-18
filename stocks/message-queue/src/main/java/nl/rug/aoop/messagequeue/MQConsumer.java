@@ -6,7 +6,6 @@ package nl.rug.aoop.messagequeue;
 public interface MQConsumer {
     /**
      * poll() method signature.
-     * @return message
      */
-    Message poll();
+    public Message poll();
 }

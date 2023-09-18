@@ -13,7 +13,7 @@ public class ProducerTest {
     public void setUp() {
         messageQueue = Mockito.mock(MessageQueue.class);
         producer = new Producer(messageQueue);
-        message = new Message("RUG", "You have been accepted");
+        message = new Message("header", "body");
     }
 
     @Test

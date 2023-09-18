@@ -20,6 +20,8 @@ public class Producer implements MQProducer{
      */
     @Override
     public void put(Message message) {
-        messageQueue.enqueue(message);
+        if(message != null){
+            messageQueue.enqueue(message);
+        }
     }
 }

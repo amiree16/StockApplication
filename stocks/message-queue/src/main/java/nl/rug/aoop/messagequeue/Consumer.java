@@ -5,7 +5,6 @@ package nl.rug.aoop.messagequeue;
  */
 public class Consumer implements MQConsumer{
     private MessageQueue messageQueue;
-    private Message message;
 
     /**
      * Constructor method
@@ -21,9 +20,6 @@ public class Consumer implements MQConsumer{
      */
     @Override
     public Message poll(){
-        if(messageQueue != null){
-            return messageQueue.dequeue();
-        }
-        return null;
+        return messageQueue.dequeue();
     }
 }

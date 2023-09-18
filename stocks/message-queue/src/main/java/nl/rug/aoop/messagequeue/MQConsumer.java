@@ -7,5 +7,5 @@ public interface MQConsumer {
     /**
      * poll() method signature.
      */
-    public Message poll();
+    Message poll();
 }

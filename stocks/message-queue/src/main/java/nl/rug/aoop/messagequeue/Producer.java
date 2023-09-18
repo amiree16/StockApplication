@@ -1,21 +1,21 @@
 package nl.rug.aoop.messagequeue;
 
 /**
- * Producer method
+ * Message QueueProducer class, where producer has ability to put messages in a message queue.
  */
 public class Producer implements MQProducer{
     private MessageQueue messageQueue;
 
     /**
-     * Constructor method
-     * @param messageQueue
+     * Constructor method.
+     * @param messageQueue queue
      */
     public Producer(MessageQueue messageQueue) {
         this.messageQueue = messageQueue;
     }
 
     /**
-     * Put method
+     * Put method.
      * @param message message
      */
     @Override

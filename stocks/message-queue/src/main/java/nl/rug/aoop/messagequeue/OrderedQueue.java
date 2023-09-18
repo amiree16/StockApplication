@@ -27,12 +27,13 @@ public class OrderedQueue implements MessageQueue {
         }
         queue.put(message.getTimestamp(), message);
     }
+
     @Override
     public Message dequeue() {
         if(!queue.isEmpty()){
-            LocalDateTime oldestKey = queue.firstKey(); // issues might arrive here
-            Message oldestValue = queue.get(oldestKey); // if key doesn't exist does code break?
-            queue.remove(oldestKey); // if object is null does code break?
+            LocalDateTime oldestKey = queue.firstKey();
+            Message oldestValue = queue.get(oldestKey);
+            queue.remove(oldestKey);
             return oldestValue;
         }
         return null;

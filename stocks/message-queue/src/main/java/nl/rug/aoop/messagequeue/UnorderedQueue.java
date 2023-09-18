@@ -1,10 +1,13 @@
 package nl.rug.aoop.messagequeue;
 
+import lombok.Getter;
+
 import java.util.LinkedList;
 
 /**
  * Unordered Queue, where messages are ordered by their arrival time.
  */
+@Getter
 public class UnorderedQueue implements MessageQueue {
     private LinkedList<Message> queue;
 

@@ -1,5 +1,7 @@
 package nl.rug.aoop.messagequeue;
 
+import lombok.Getter;
+
 import java.time.LocalDateTime;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -7,6 +9,7 @@ import java.util.TreeMap;
 /**
  * Ordered Message queues where messages are prioritisez based on their timestamp.
  */
+@Getter
 public class OrderedQueue implements MessageQueue {
     private SortedMap<LocalDateTime, Message> queue;
 

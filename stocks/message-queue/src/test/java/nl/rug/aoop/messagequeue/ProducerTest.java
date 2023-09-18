@@ -18,10 +18,7 @@ public class ProducerTest {
 
     @Test
     public void testPut() {
-
         producer.put(message);
-
-
         Mockito.verify(messageQueue).enqueue(message);
     }
 }

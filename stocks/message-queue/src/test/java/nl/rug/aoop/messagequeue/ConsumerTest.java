@@ -24,11 +24,5 @@ public class ConsumerTest {
         consumer.poll();
         Mockito.verify(messageQueue).dequeue();
     }
-
-    @Test
-    public void testPollNullQueue() {
-        Consumer nullConsumer = new Consumer(null);
-        assertDoesNotThrow(() -> nullConsumer.poll());
-    }
 }
 

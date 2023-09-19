@@ -10,6 +10,8 @@ ___
 
 **Answer**:
 
+I disagree with the statement above as I think logging is important regardless of the project size. It provides a record of behavior of an application which is always useful for debugging and troubleshooting. Furthermore, tests focus on expected behavior whilst logging catches unexpected issues. Furthermore, proper logging contributes to code’s maintainability and scalability.  Commenting out debugging statements can start to become confusing in larger scale projects hence logging and its flexibility is much more friendly for the developer.
+
 ___
 
 # Question 2
@@ -22,9 +24,26 @@ How could you modify the `LinkedList` class so that the value could be any diffe
 ___
 
 **Answer**:
+I would modify the Node class using generalisation such that any Object could be an element of the list.
 
 ```java
-// write the code of the modified class here
+public class Node {
+    private Object value;
+    private Node next;
+
+    public Node(Object value) {
+        this.value = value;
+        this.next = null;
+    }
+
+    public Object getValue() {
+        return value;
+    }
+
+    public Node getNext() {
+        return next;
+    }
+}
 ```
 
 ___

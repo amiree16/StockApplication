@@ -22,10 +22,9 @@ public class OrderedQueue implements MessageQueue {
 
     @Override
     public void enqueue(Message message) {
-        if (message == null) {
-            throw new IllegalArgumentException("Message is null");
+        if (message != null) {
+            queue.put(message.getTimestamp(), message);
         }
-        queue.put(message.getTimestamp(), message);
     }
 
     @Override

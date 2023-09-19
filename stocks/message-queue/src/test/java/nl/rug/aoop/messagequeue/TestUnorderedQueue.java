@@ -22,10 +22,23 @@ public class TestUnorderedQueue {
         assertNotNull(queue);
         assertEquals(0, queue.getSize());
     }
+    @Test
+    void testEnqueue(){
+        Message message1 = new Message("header", "message");
+        queue.enqueue(message1);
+        assertEquals(message1, queue.dequeue());
+
+        Message message2 = null;
+        queue.enqueue(message2);
+        assertEquals(0, queue.getSize());
+    }
 
     @Test
     void testDequeue() {
         assertNull(queue.dequeue());
+        Message message1 = new Message("header", "message");
+        queue.enqueue(message1);
+        assertEquals(message1, queue.dequeue());
     }
 
     @Test

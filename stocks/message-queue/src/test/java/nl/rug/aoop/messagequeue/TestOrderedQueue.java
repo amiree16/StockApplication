@@ -23,7 +23,7 @@ public class TestOrderedQueue {
     }
 
     @Test
-    void testQueueEnqueue() {
+    void testEnqueue() {
         Message message1 = new Message("header", "body");
         Message message2 = new Message("header", "body");
         Message message3 = new Message("header", "body");
@@ -35,11 +35,18 @@ public class TestOrderedQueue {
         assertEquals(message1, queue.dequeue());
         assertEquals(message2, queue.dequeue());
         assertEquals(message3, queue.dequeue());
+
+        Message message4 = null;
+        queue.enqueue(message4);
+        assertEquals(0, queue.getSize());
     }
 
     @Test
     void testDequeue() {
         assertNull(queue.dequeue());
+        Message message1 = new Message("header", "messgae");
+        queue.enqueue(message1);
+        assertEquals(message1, queue.dequeue());
     }
 
     @Test
@@ -53,5 +60,11 @@ public class TestOrderedQueue {
         queue.enqueue(message2);
 
         assertEquals(3, queue.getSize());
+        queue.dequeue();
+        assertEquals(2, queue.getSize());
+        queue.dequeue();
+        assertEquals(1, queue.getSize());
+        queue.dequeue();
+        assertEquals(0, queue.getSize());
     }
 }

@@ -1,8 +1,11 @@
 package nl.rug.aoop.messagequeue;
 
+import lombok.Getter;
+
 /**
  * Message QueueProducer class, where producer has ability to put messages in a message queue.
  */
+@Getter
 public class Producer implements MQProducer{
     private MessageQueue messageQueue;
 

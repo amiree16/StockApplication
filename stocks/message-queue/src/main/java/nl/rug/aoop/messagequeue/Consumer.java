@@ -1,8 +1,11 @@
 package nl.rug.aoop.messagequeue;
 
+import lombok.Getter;
+
 /**
  * Message Queue Consumer class, where consumer has the ability to poll from a message queue.
  */
+@Getter
 public class Consumer implements MQConsumer{
     private MessageQueue messageQueue;
 

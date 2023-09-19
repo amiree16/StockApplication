@@ -95,6 +95,7 @@ ___
 
 **Answer**:
 
+Continuous Integration is applied to our assignment Code quality checks for example. We have to pass the maven clean compile that has certain style standards that need to be ensured for the project to pass. This includes small things such as the size of class methods and javadoc comments which later on help us with maintainability and scalability, such that when the project grows with the next assignments, it makes it easier for us as developers to keep track and follow our work.
 ___
 
 # Question 4

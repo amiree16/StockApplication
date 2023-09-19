@@ -24,7 +24,7 @@ How could you modify the `LinkedList` class so that the value could be any diffe
 ___
 
 **Answer**:
-I would modify the Node class using generalisation such that any Object could be an element of the list.
+I would modify the Node class using generalisation such that any Object could be an element of the list. Then I would have to adapt the LinkedList class based on the new Node class.
 
 ```java
 public class Node {
@@ -42,6 +42,45 @@ public class Node {
 
     public Node getNext() {
         return next;
+    }
+}
+
+public class LinkedList {
+    private Node head;
+    private int size;
+    
+    public LinkedList(){
+        head = null;
+        size = 0;
+    }
+    
+    public void insert(Object value){
+        size++;
+        Node end = head;
+        while(end.getNext() != null){
+            end = end.getNext();
+        }
+        end.getNext() = new Node(value);
+    }
+    
+    public void delete(Object value){
+        size--;
+        Node place = head;
+        boolean done = false;
+        if(place.getValue() == value){
+            head = head.getNext();
+            return;
+        }
+        while(place.getNext() != null && !done) {
+            if (place.getNext().getValue() == value) {
+                place.getNext() = place.getNext().getNext();
+                return;
+            }
+        }
+    }
+    
+    public int getSize() {
+        return size;
     }
 }
 ```

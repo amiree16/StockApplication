@@ -15,7 +15,7 @@ public class ConsumerTest {
     public void setUp() {
         messageQueue = Mockito.mock(MessageQueue.class);
         consumer = new Consumer(messageQueue);
-        message = new Message("RUG", "You have not been accepted");
+        message = new Message("head", "message");
         Mockito.when(messageQueue.dequeue()).thenReturn(message);
     }
 

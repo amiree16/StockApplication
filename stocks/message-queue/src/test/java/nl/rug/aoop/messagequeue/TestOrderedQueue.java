@@ -38,6 +38,11 @@ public class TestOrderedQueue {
     }
 
     @Test
+    void testDequeue() {
+        assertNull(queue.dequeue());
+    }
+
+    @Test
     void testGetSize() {
         Message message1 = new Message("header", "body");
         Message message2 = new Message("header", "body");

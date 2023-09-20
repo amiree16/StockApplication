@@ -13,14 +13,19 @@ public class ConsumerTest {
 
     @BeforeEach
     public void setUp() {
+        message = new Message("header", "message");
         messageQueue = Mockito.mock(MessageQueue.class);
         consumer = new Consumer(messageQueue);
-        message = new Message("head", "message");
         Mockito.when(messageQueue.dequeue()).thenReturn(message);
     }
 
     @Test
-    public void testPoll() {
+    public void consumerConstructorTest(){
+        assertEquals(messageQueue, consumer.getMessageQueue());
+    }
+
+    @Test
+    public void pollTest() {
         consumer.poll();
         Mockito.verify(messageQueue).dequeue();
     }

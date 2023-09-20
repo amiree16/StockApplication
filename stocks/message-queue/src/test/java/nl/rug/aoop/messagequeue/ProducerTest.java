@@ -4,6 +4,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 public class ProducerTest {
     private MessageQueue messageQueue;
     private Producer producer;
@@ -17,7 +19,13 @@ public class ProducerTest {
     }
 
     @Test
-    public void testPut() {
+    public void producerConstructorTest(){
+        assertEquals(messageQueue, producer.getMessageQueue());
+    }
+
+
+    @Test
+    public void putTest() {
         producer.put(message);
         Mockito.verify(messageQueue).enqueue(message);
     }

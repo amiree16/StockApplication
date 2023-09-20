@@ -23,7 +23,6 @@ public class UnorderedQueue implements MessageQueue {
         if(message != null){
             queue.add(message);
         }
-
     }
 
     @Override

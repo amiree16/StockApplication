@@ -146,12 +146,46 @@ ___
 
 **Answer**:
 
--
--
+- The first problem with the code is that it initializes the "actions" map inside the constructor. This makes the code harder to test. A better implementation would be to make it more abstract and initialize it in the "MyMenu" class.
+- The second problem is that we declare the variable in which we store the input inside a getter and not declare it as a field in the class. This makes handling the input and testing the code much more difficult. A simple solution would be to declare this as a field in the "MyMenu" class.
 
 Improved code:
 
 ```java
+import java.util.*;
 
+public class MyMenu {
+
+    private Map<Integer, PlayerAction> actions = new HashMap<>();
+    Scanner scanner = new Scanner(System.in);
+
+    public MyMenu() {
+        actions.put(0, DoNothingAction());
+        actions.put(1, LookAroundAction());
+        actions.put(2, FightAction());
+    }
+
+    public void printMenuOptions(boolean isInCombat) {
+        List<String> menuOptions = new ArrayList<>();
+        menuOptions.add("What do you want to?");
+        menuOptions.add("\t0) Do nothing");
+        menuOptions.add("\t1) Look around");
+        if(isInCombat) {
+            menuOptions.add("\t2) Fight!");
+        }
+        menuOptions.forEach(System.out::println);
+    }
+
+    public void doOption() {
+        int option = getNumber();
+        if(actions.containsKey(option)) {
+            actions.get(option).execute();
+        }
+    }
+
+    public int getNumber() {
+        return scanner.nextInt();
+    }
+}
 ```
 ___

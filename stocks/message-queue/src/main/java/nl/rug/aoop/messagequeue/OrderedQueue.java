@@ -1,13 +1,12 @@
 package nl.rug.aoop.messagequeue;
 
 import lombok.Getter;
-
 import java.time.LocalDateTime;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
 /**
- * Ordered Message queues where messages are prioritisez based on their timestamp.
+ * Ordered Message queues where messages are prioritises based on their timestamp.
  */
 @Getter
 public class OrderedQueue implements MessageQueue {
@@ -22,9 +21,10 @@ public class OrderedQueue implements MessageQueue {
 
     @Override
     public void enqueue(Message message) {
-        if (message != null) {
-            queue.put(message.getTimestamp(), message);
+        if (message == null) {
+            return;
         }
+        queue.put(message.getTimestamp(),message);
     }
 
     @Override

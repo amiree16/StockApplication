@@ -3,8 +3,6 @@ package nl.rug.aoop.messagequeue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Method;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,7 +21,7 @@ public class TestOrderedQueue {
     }
 
     @Test
-    void testEnqueue() {
+    void testOrderedEnqueue() {
         Message message1 = new Message("header", "body");
         Message message2 = new Message("header", "body");
         Message message3 = new Message("header", "body");
@@ -42,7 +40,7 @@ public class TestOrderedQueue {
     }
 
     @Test
-    void testDequeue() {
+    void testOrderedDequeue() {
         assertNull(queue.dequeue());
         Message message1 = new Message("header", "messgae");
         queue.enqueue(message1);

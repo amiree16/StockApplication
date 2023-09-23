@@ -1,4 +1,4 @@
-package nl.rug.aoop.messagequeue.Client;
+package nl.rug.aoop.networking.Client;
 
 import lombok.extern.slf4j.Slf4j;
 

@@ -21,7 +21,7 @@ public class Client {
     private MessageHandler messageHandler;
     public Client(InetSocketAddress address, MessageHandler messageHandler) throws IOException {
         this.address = address;
-        this.messageHandler = messageHandler;
+        messageHandler = new MessageLogger();
         initSocket(address);
     }
 
@@ -44,9 +44,7 @@ public class Client {
                 log.info("Server sent" + fromServer);
                 //capture input from the user
                 //send it to the server
-                messageHandler.handleMessage(fromServer);
-                //We don't always want to send a message so we need to put an if here
-                messageHandler.sendMessages(fromServer,out);
+                messageHandler.handleMessage(fromServer, false, out);
             }
             catch(IOException e){
                 log.error("Could not read line from server: ", e);

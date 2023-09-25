@@ -1,5 +1,6 @@
 package nl.rug.aoop.networking.Server;
 import lombok.extern.slf4j.Slf4j;
+import nl.rug.aoop.networking.Client.MessageHandler;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -8,15 +9,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @Slf4j
-public class Server implements Runnable{
+public class Server {
     private final int port;
     private ServerSocket serverSocket;
 
     private boolean running = false;
     private int id = 0;
     private ExecutorService service;
-
-
+    private MessageHandler messageHandler;
 
     public Server(int port) throws IOException {
         serverSocket = new ServerSocket(port);
@@ -26,7 +26,6 @@ public class Server implements Runnable{
     public int getPort(){
         return this.serverSocket.getLocalPort();
     }
-
     public void run(){
     //Start the server:
         running = true;
@@ -35,17 +34,15 @@ public class Server implements Runnable{
                 Socket socket = this.serverSocket.accept();
                 //Every time we have a new connection, we create a new ClientHandler
                 log.info("New connection from client");
-                ClientHandler clientHandler = new ClientHandler(socket, id);
+                ClientHandler clientHandler = new ClientHandler(socket, id, messageHandler);
                 //clientHandler.run();
                 //new Thread((Runnable) clientHandler).start();
-                this.service.submit((Runnable) clientHandler);
+                this.service.submit(clientHandler);
                 id++;
             } catch (IOException e) {
                 log.error("Socket error", e);
             }
-
         }
-
     }
     public void terminate(){
         //Terminate the server

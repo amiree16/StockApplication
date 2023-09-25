@@ -1,6 +1,8 @@
 package nl.rug.aoop.networking.Server;
 
+import ch.qos.logback.classic.util.LogbackMDCAdapter;
 import lombok.extern.slf4j.Slf4j;
+import nl.rug.aoop.networking.Client.MessageHandler;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -8,19 +10,23 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 @Slf4j
-public class ClientHandler {
+public class ClientHandler implements Runnable{
     private Socket socket;
     private final BufferedReader in;
     private final PrintWriter out;
     private int id;
     private boolean running = false;
-    public ClientHandler(Socket socket, int id) throws IOException {
+    private MessageHandler messageHandler;
+    //private LogbackMDCAdapter commandMap;
+
+    public ClientHandler(Socket socket, int id, MessageHandler messageHandler) throws IOException {
         this.socket = socket;
         this.id = id;
+        this.messageHandler = messageHandler;
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         out = new PrintWriter(socket.getOutputStream());
     }
-
+    @Override
     public void run(){
         running = true;
         //write output to the user
@@ -30,19 +36,19 @@ public class ClientHandler {
         while(running){
             try {
                 String fromClient = in.readLine();
-                if(fromClient == null || fromClient.trim().equalsIgnoreCase("BYE")){
+                if(fromClient == null || fromClient.trim().equalsIgnoreCase("END")){
                     terminate();
                     break;
                 }
                 //commandMap.get(fromClient.trim()).execute();
                 out.println(fromClient);
+                out.flush();
                 log.info("Received from client" + id + fromClient);
             } catch (IOException e) {
                 log.error("Error reading string from client" + id, e);
             }
         }
     }
-
     public void terminate(){
         running = false;
         try {

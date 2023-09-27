@@ -1,4 +1,4 @@
-package nl.rug.aoop.messagequeue;
+package nl.rug.aoop.networking;
 
 import lombok.Getter;
 import org.junit.jupiter.api.BeforeEach;

@@ -1,6 +1,7 @@
 package nl.rug.aoop.networking.Server;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
+import ClientHandler;
 
 import java.io.IOException;
 import java.net.ServerSocket;

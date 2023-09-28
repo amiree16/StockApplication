@@ -3,8 +3,6 @@ package nl.rug.aoop.messagequeue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Method;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,15 +21,7 @@ public class TestOrderedQueue {
     }
 
     @Test
-    void testQueueMethods() {
-        List<Method> methods = List.of(queue.getClass().getDeclaredMethods());
-        assertTrue(methods.contains("enqueue"));
-        assertTrue(methods.contains("dequeue"));
-        assertTrue(methods.contains("getSize"));
-    }
-
-    @Test
-    void testQueueEnqueue() {
+    void testOrderedEnqueue() {
         Message message1 = new Message("header", "body");
         Message message2 = new Message("header", "body");
         Message message3 = new Message("header", "body");
@@ -43,6 +33,18 @@ public class TestOrderedQueue {
         assertEquals(message1, queue.dequeue());
         assertEquals(message2, queue.dequeue());
         assertEquals(message3, queue.dequeue());
+
+        Message message4 = null;
+        queue.enqueue(message4);
+        assertEquals(0, queue.getSize());
+    }
+
+    @Test
+    void testOrderedDequeue() {
+        assertNull(queue.dequeue());
+        Message message1 = new Message("header", "messgae");
+        queue.enqueue(message1);
+        assertEquals(message1, queue.dequeue());
     }
 
     @Test
@@ -56,6 +58,11 @@ public class TestOrderedQueue {
         queue.enqueue(message2);
 
         assertEquals(3, queue.getSize());
+        queue.dequeue();
+        assertEquals(2, queue.getSize());
+        queue.dequeue();
+        assertEquals(1, queue.getSize());
+        queue.dequeue();
+        assertEquals(0, queue.getSize());
     }
-
 }

@@ -10,7 +10,7 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 
 @Slf4j
-public class Client {
+public class Client implements Runnable{
     private InetSocketAddress address;
     public static final int TIMEOUT = 1000;
     private Socket socket;

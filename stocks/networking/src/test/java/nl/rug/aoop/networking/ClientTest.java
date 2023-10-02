@@ -1,44 +1,87 @@
 package nl.rug.aoop.networking;
 
 import lombok.extern.slf4j.Slf4j;
+import nl.rug.aoop.networking.Client.Client;
+import nl.rug.aoop.networking.Client.MessageHandler;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.engine.execution.NamespaceAwareStore;
+import org.mockito.Mockito;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.time.Duration;
+
+import static org.awaitility.Awaitility.await;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Slf4j
 
 public class ClientTest {
     private BufferedReader serverIn;
     private PrintWriter serverOut;
+    boolean serverStarted;
+    private int serverPort;
     private void startTempServer(){
         new Thread ( () -> {
             try{
                 ServerSocket serverSocket = new ServerSocket(0);
                 Socket socket = serverSocket.accept();
+                serverStarted = true;
+                serverPort = serverSocket.getLocalPort();
                 serverIn = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                 serverOut = new PrintWriter(socket.getOutputStream(), true);
+                log.info("Server started");
             } catch (Exception e) {
                 log.error("Cloud nost start server", e);
             }
-
         }).start();
+        await().atMost(Duration.ofSeconds(1)).until(() -> serverStarted());
 
     }
+
+    private Boolean serverStarted() {
+        return true;
+    }
+
     @Test
-    public void testConstructorWithRunningServer(){
+    public void testConstructorWithRunningServer() throws IOException {
         startTempServer();
         InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
-        Client client = new Client(address, null);
+        MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
+        Client client = new Client(address, mockHandler);
+        assertTrue(client.isConnected());
         log.info("here");
     }
 
     @Test
     public void testConstructorWithoutRunningServer(){
+
+    }
+    @Test
+    public void testConstructorInvalidPort(){
+
+    }
+    @Test
+    public void testConstructorInvalidHost(){
+
+    }
+    @Test
+    public void testRunReadSingleMessage() throws IOException{
+        startTempServer();
+        InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
+        MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
+        Client client = new Client(address, mockHandler);
+        assertTrue(client.isConnected());
+        String message = "hello";
+        serverOut.println(message);
+
+        Mockito.verify(mockHandler).handleMessage(message, false, serverOut);
 
     }
 

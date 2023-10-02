@@ -1,8 +1,8 @@
 package nl.rug.aoop.networking.Server;
 
-import ch.qos.logback.classic.util.LogbackMDCAdapter;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
+import nl.rug.aoop.networking.command.CommandHandler;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -17,14 +17,16 @@ public class ClientHandler implements Runnable{
     private int id;
     private boolean running = false;
     private MessageHandler messageHandler;
+    private final CommandHandler commandHandler;
     //private LogbackMDCAdapter commandMap;
 
-    public ClientHandler(Socket socket, int id, MessageHandler messageHandler) throws IOException {
+    public ClientHandler(Socket socket, int id, MessageHandler messageHandler, CommandHandler commandHandler) throws IOException {
         this.socket = socket;
         this.id = id;
         this.messageHandler = messageHandler;
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         out = new PrintWriter(socket.getOutputStream());
+        this.commandHandler = commandHandler;
     }
     @Override
     public void run(){
@@ -40,7 +42,7 @@ public class ClientHandler implements Runnable{
                     terminate();
                     break;
                 }
-                //commandMap.get(fromClient.trim()).execute();
+                //commandHandler.get(fromClient.trim()).execute();
                 out.println(fromClient);
                 out.flush();
                 log.info("Received from client" + id + fromClient);

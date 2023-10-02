@@ -21,7 +21,7 @@ public class Client implements Runnable{
     private MessageHandler messageHandler;
     public Client(InetSocketAddress address, MessageHandler messageHandler) throws IOException {
         this.address = address;
-        messageHandler = new MessageLogger();
+        this.messageHandler = messageHandler;
         initSocket(address);
     }
 
@@ -40,11 +40,15 @@ public class Client implements Runnable{
         running = true;
         while(running){
             try{
-                String fromServer = in.readLine();
-                log.info("Server sent" + fromServer);
+                String incomingMessage = in.readLine();
+                if(incomingMessage == null){
+                    terminate();
+                    break;
+                }
+                log.info("Server sent" + incomingMessage);
                 //capture input from the user
                 //send it to the server
-                messageHandler.handleMessage(fromServer, false, out);
+                messageHandler.handleMessage(incomingMessage, true, out);
             }
             catch(IOException e){
                 log.error("Could not read line from server: ", e);
@@ -53,5 +57,31 @@ public class Client implements Runnable{
     }
     public void terminate(){
         running = false;
+        connected = false;
+        try {
+            if (in != null) {
+                in.close();
+            }
+            if (out != null) {
+                out.close();
+            }
+            if (socket != null && !socket.isClosed()) {
+                socket.close();
+            }
+        } catch (IOException e) {
+            log.error("Error closing client resources: ", e);
+        }
+    }
+
+    public boolean isConnected() {
+        return connected;
+    }
+
+    public Boolean isRunning() {
+        return running;
+    }
+    public void sendMessage(String message) {
+        out.println(message);
+        out.flush();
     }
 }

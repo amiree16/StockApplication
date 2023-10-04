@@ -7,7 +7,7 @@ import java.io.PrintWriter;
 @Slf4j
 public class MessageLogger implements MessageHandler {
     @Override
-    public void handleMessage(String message, Boolean sendMessages, PrintWriter out) {
+    public void handleMessage(String message) {
         log.info("Got message: " + message);
     }
 }

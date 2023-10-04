@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.util.Scanner;
+
 @Slf4j
 public class ClientHandler implements Runnable{
     private Socket socket;
@@ -16,8 +18,9 @@ public class ClientHandler implements Runnable{
     private final PrintWriter out;
     private int id;
     private boolean running = false;
-    private MessageHandler messageHandler;
+    private final MessageHandler messageHandler;
     private final CommandHandler commandHandler;
+    private Scanner input = new Scanner(System.in);
     //private LogbackMDCAdapter commandMap;
 
     public ClientHandler(Socket socket, int id, MessageHandler messageHandler, CommandHandler commandHandler) throws IOException {
@@ -25,31 +28,30 @@ public class ClientHandler implements Runnable{
         this.id = id;
         this.messageHandler = messageHandler;
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-        out = new PrintWriter(socket.getOutputStream());
+        out = new PrintWriter(socket.getOutputStream(), true);
         this.commandHandler = commandHandler;
     }
     @Override
     public void run(){
         running = true;
         //write output to the user
-        out.println("Hello, enter BYE to exit");
+        out.println("Hello, enter END to exit");
         //read input and echo it back
-
         while(running){
             try {
                 String fromClient = in.readLine();
-                if(fromClient == null || fromClient.trim().equalsIgnoreCase("END")){
+                if (fromClient == null || fromClient.trim().equalsIgnoreCase("END")) {
                     terminate();
                     break;
-                }
-                //commandHandler.get(fromClient.trim()).execute();
+            }
+            //commandHandler.get(fromClient.trim()).execute();
                 out.println(fromClient);
-                out.flush();
-                log.info("Received from client" + id + fromClient);
-            } catch (IOException e) {
-                log.error("Error reading string from client" + id, e);
+                log.info("Received from client with id " + id + ": " + fromClient);
+          } catch (IOException e) {
+            throw new RuntimeException(e);
             }
         }
+        //input.close();
     }
     public void terminate(){
         running = false;

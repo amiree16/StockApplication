@@ -8,6 +8,8 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.util.Objects;
+import java.util.Scanner;
 
 @Slf4j
 public class Client implements Runnable{
@@ -34,25 +36,30 @@ public class Client implements Runnable{
         }
         connected = true;
         in = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
-        out = new PrintWriter(this.socket.getOutputStream());
+        out = new PrintWriter(this.socket.getOutputStream(),true);
     }
+    @Override
     public void run(){
         running = true;
+        String fromServer = null;
+        Scanner input = new Scanner(System.in);
         while(running){
-            try{
-                String incomingMessage = in.readLine();
-                if(incomingMessage == null){
-                    terminate();
-                    break;
-                }
-                log.info("Server sent" + incomingMessage);
+            try {
+                fromServer = in.readLine();
+                log.info("Server sent: " + fromServer);
+            }catch (IOException e){
+                log.error("Could't read from the server", e);
+            }
+
+            fromServer = input.nextLine();
+            if (fromServer == null) {
+                terminate();
+                break;
+            }
                 //capture input from the user
                 //send it to the server
-                messageHandler.handleMessage(incomingMessage, true, out);
-            }
-            catch(IOException e){
-                log.error("Could not read line from server: ", e);
-            }
+            out.println(fromServer);
+            messageHandler.handleMessage(fromServer);
         }
     }
     public void terminate(){
@@ -72,7 +79,6 @@ public class Client implements Runnable{
             log.error("Error closing client resources: ", e);
         }
     }
-
     public boolean isConnected() {
         return connected;
     }
@@ -82,6 +88,5 @@ public class Client implements Runnable{
     }
     public void sendMessage(String message) {
         out.println(message);
-        out.flush();
     }
 }

@@ -15,8 +15,8 @@ public class ServerMain {
         try{
             CommandHandler commandHandler = new CommandHandler();
             Server server = new Server(6200,commandHandler);
-            service.submit(server);
             log.info("Server started at port" + server.getPort());
+            service.submit(server);
         }
         catch(IOException e){
             log.error("Could not start server ", e);

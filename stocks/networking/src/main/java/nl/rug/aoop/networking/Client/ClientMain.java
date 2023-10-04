@@ -8,17 +8,15 @@ import java.net.InetSocketAddress;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-
 @Slf4j
 public class ClientMain {
     public static void main(String[] args){
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try{
             Client client = new Client(new InetSocketAddress("localhost", 6200), new MessageLogger());
-
-            executor.submit(client);  // This will run your client in a new thread
-
+             // This will run your client in a new thread
             log.info("Client connected to server");
+            client.run();
         } catch (IOException e) {
             log.error("Client could not connect to server", e);
         } finally {

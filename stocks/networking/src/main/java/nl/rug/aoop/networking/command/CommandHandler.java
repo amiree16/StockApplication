@@ -14,9 +14,7 @@ public class CommandHandler {
     }
     public void registerCommand(String command, Command commandClass){
         this.commandMap.put(command, commandClass);
-
     }
-
     public String execute(String command){
         if(commandMap.containsKey(command)){
             Command command1 = commandMap.get(command);

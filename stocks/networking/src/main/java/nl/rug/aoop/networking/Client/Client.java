@@ -45,7 +45,7 @@ public class Client implements Runnable{
      */
     public void initSocket(InetSocketAddress address) throws IOException{
         this.socket = new Socket();
-        this.socket.connect(address, TIMEOUT);
+        this.socket.connect(address, TIMEOUT);// issue here when running client main connection is refused
         if(!this.socket.isConnected()){
             log.error("Socket didn't connect with the port" + address.getPort());
             throw new IOException("Error: Socket didn't connect");

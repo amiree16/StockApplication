@@ -8,25 +8,41 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.InetSocketAddress;
 import java.net.Socket;
-import java.util.Objects;
 import java.util.Scanner;
 
+/**
+ * Client class.
+ */
 @Slf4j
 public class Client implements Runnable{
     private InetSocketAddress address;
+    /**
+     * TIMEOUT.
+     */
     public static final int TIMEOUT = 1000;
     private Socket socket;
     private BufferedReader in;
     private PrintWriter out;
     private boolean running = false;
-    public boolean connected = false;
+    private boolean connected = false;
     private MessageHandler messageHandler;
+
+    /**
+     * Constructor method.
+     * @param address address
+     * @param messageHandler messageHandler
+     *
+     */
     public Client(InetSocketAddress address, MessageHandler messageHandler) throws IOException {
         this.address = address;
         this.messageHandler = messageHandler;
         initSocket(address);
     }
 
+    /**
+     * initSocket method.
+     * @param address address
+     */
     public void initSocket(InetSocketAddress address) throws IOException{
         this.socket = new Socket();
         this.socket.connect(address, TIMEOUT);
@@ -38,30 +54,37 @@ public class Client implements Runnable{
         in = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
         out = new PrintWriter(this.socket.getOutputStream(),true);
     }
+
     @Override
     public void run(){
         running = true;
         String fromServer = null;
-        Scanner input = new Scanner(System.in);
+        Scanner input = new Scanner(System.in); // why are we using a scanner??
+        // we can just use in (BufferReader)
         while(running){
             try {
                 fromServer = in.readLine();
                 log.info("Server sent: " + fromServer);
             }catch (IOException e){
-                log.error("Could't read from the server", e);
+                log.error("Couldn't read from the server", e);
             }
-
+            // shouldn't this be inside the try??
             fromServer = input.nextLine();
             if (fromServer == null) {
                 terminate();
                 break;
             }
-                //capture input from the user
-                //send it to the server
+            //capture input from the user
+            //send it to the server
             out.println(fromServer);
-            messageHandler.handleMessage(fromServer);
+            messageHandler.handleMessage(fromServer); // shouldn't this again be inside the try
         }
     }
+
+    /**
+     * terminate connection to server.
+     */
+
     public void terminate(){
         running = false;
         connected = false;
@@ -79,6 +102,12 @@ public class Client implements Runnable{
             log.error("Error closing client resources: ", e);
         }
     }
+
+    /**
+     * method to know if client is connected based on a boolean which changes when connection runs or is terminated.
+     * @return bool
+     */
+
     public boolean isConnected() {
         return connected;
     }
@@ -86,6 +115,11 @@ public class Client implements Runnable{
     public Boolean isRunning() {
         return running;
     }
+
+    /**
+     * sendMessage method.
+     * @param message message
+     */
     public void sendMessage(String message) {
         out.println(message);
     }

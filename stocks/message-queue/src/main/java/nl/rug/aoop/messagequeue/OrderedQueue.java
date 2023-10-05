@@ -2,6 +2,7 @@ package nl.rug.aoop.messagequeue;
 
 import lombok.Getter;
 import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
@@ -10,7 +11,7 @@ import java.util.TreeMap;
  */
 @Getter
 public class OrderedQueue implements MessageQueue {
-    private SortedMap<LocalDateTime, Message> queue;
+    private SortedMap<LocalDateTime, UnorderedQueue> queue;
 
     /**
      * Constructor method.
@@ -24,22 +25,36 @@ public class OrderedQueue implements MessageQueue {
         if (message == null) {
             return;
         }
-        queue.put(message.getTimestamp(),message);
+        if(queue.containsKey(message.getTimestamp())){
+            queue.get(message.getTimestamp()).enqueue(message);
+        }else{
+            queue.put(message.getTimestamp(), new UnorderedQueue());
+            queue.get(message.getTimestamp()).enqueue(message);
+        }
     }
 
     @Override
     public Message dequeue() {
         if(!queue.isEmpty()){
-            LocalDateTime oldestKey = queue.firstKey();
-            Message oldestValue = queue.get(oldestKey);
-            queue.remove(oldestKey);
-            return oldestValue;
+            Message deq = (queue.get(queue.firstKey())).dequeue();
+            if(queue.get(queue.firstKey()).getSize() == 0){
+                queue.remove(queue.firstKey());
+            }
+            return deq;
         }
         return null;
     }
 
     @Override
     public int getSize() {
-        return queue.size();
+        int count = 0;
+        if(queue.size() > 0){
+            for(Map.Entry<LocalDateTime, UnorderedQueue> entry : queue.entrySet()){
+                if(entry.getValue().getSize() > 0){
+                    count += entry.getValue().getSize();
+                }
+            }
+        }
+        return count;
     }
 }

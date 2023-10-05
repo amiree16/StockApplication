@@ -11,6 +11,11 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;
 
+/**
+ * ClientHandler handles new connections in Server.
+ *
+ */
+
 @Slf4j
 public class ClientHandler implements Runnable{
     private Socket socket;
@@ -18,12 +23,20 @@ public class ClientHandler implements Runnable{
     private final PrintWriter out;
     private int id;
     private boolean running = false;
-    private final MessageHandler messageHandler;
-    private final CommandHandler commandHandler;
-    private Scanner input = new Scanner(System.in);
+    private final MessageHandler messageHandler; // not used
+    private final CommandHandler commandHandler; // why
+    private Scanner input = new Scanner(System.in); // why3
     //private LogbackMDCAdapter commandMap;
 
-    public ClientHandler(Socket socket, int id, MessageHandler messageHandler, CommandHandler commandHandler) throws IOException {
+    /**
+     * Constructor method.
+     * @param socket socket
+     * @param id id
+     * @param messageHandler messageHandler
+     * @param commandHandler commandHandler
+     */
+    public ClientHandler(Socket socket, int id, MessageHandler messageHandler, CommandHandler commandHandler)
+            throws IOException {
         this.socket = socket;
         this.id = id;
         this.messageHandler = messageHandler;
@@ -31,6 +44,7 @@ public class ClientHandler implements Runnable{
         out = new PrintWriter(socket.getOutputStream(), true);
         this.commandHandler = commandHandler;
     }
+
     @Override
     public void run(){
         running = true;
@@ -42,17 +56,22 @@ public class ClientHandler implements Runnable{
                 String fromClient = in.readLine();
                 if (fromClient == null || fromClient.trim().equalsIgnoreCase("END")) {
                     terminate();
-                    break;
-            }
-            //commandHandler.get(fromClient.trim()).execute();
+                    break; // else runs recursively
+                }
+                //commandHandler.get(fromClient.trim()).execute();
                 out.println(fromClient);
                 log.info("Received from client with id " + id + ": " + fromClient);
-          } catch (IOException e) {
-            throw new RuntimeException(e);
+            } catch (IOException e) {
+                log.error("Error reading string from client ", id);
             }
         }
         //input.close();
     }
+
+    /**
+     * terminates a connection to a server and closes the socket.
+     *
+     */
     public void terminate(){
         running = false;
         try {

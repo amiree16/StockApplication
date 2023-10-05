@@ -22,18 +22,26 @@ public class TestUnorderedQueue {
         Message message1 = new Message("header", "message");
         queue.enqueue(message1);
         assertEquals(message1, queue.dequeue());
+    }
 
+    @Test
+    void testUnorderedEnqueueNullMessage(){
         Message message2 = null;
         queue.enqueue(message2);
         assertEquals(0, queue.getSize());
+        assertEquals(null, queue.dequeue());
     }
 
     @Test
     void testUnorderedDequeue() {
-        assertNull(queue.dequeue());
         Message message1 = new Message("header", "message");
         queue.enqueue(message1);
         assertEquals(message1, queue.dequeue());
+    }
+
+    @Test
+    void testUnorderedDequeueEmptyQueue(){
+        assertNull(queue.dequeue());
     }
 
     @Test
@@ -59,7 +67,7 @@ public class TestUnorderedQueue {
     }
 
     @Test
-    void testQueueOrdering() {
+    void testUnorderedQueuePriority() {
         Message message1 = new Message("header", "body");
         Message message2 = new Message("header", "body");
         Message message3 = new Message("header", "body");
@@ -74,3 +82,4 @@ public class TestUnorderedQueue {
     }
 
 }
+

@@ -1,7 +1,12 @@
 package nl.rug.aoop.networking.Client;
 
-import java.io.PrintWriter;
-
+/**
+ * Message handler interface.
+ */
 public interface MessageHandler {
+    /**
+     * handle message method.
+     * @param message message
+     */
     void handleMessage(String message);
 }

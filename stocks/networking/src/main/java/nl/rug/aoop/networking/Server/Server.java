@@ -22,7 +22,7 @@ public class Server implements Runnable{
     private int id = 0;
     private ExecutorService service;
     private MessageHandler messageHandler; // not initialised
-    private final CommandHandler commandHandler; // why
+    private final CommandHandler commandHandler;
 
     /**
      * Constructor method.
@@ -48,7 +48,7 @@ public class Server implements Runnable{
             try {
                 Socket socket = this.serverSocket.accept();
                 //Every time we have a new connection, we create a new ClientHandler
-                log.info("New connection from client");
+                log.info("New connection from client" + id);
                 ClientHandler clientHandler = new ClientHandler(socket, id, messageHandler, commandHandler);
                 this.service.submit(clientHandler); // submits with a thread pole and will start it
                 id++;

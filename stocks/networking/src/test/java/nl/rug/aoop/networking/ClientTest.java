@@ -27,7 +27,7 @@ public class ClientTest {
     private PrintWriter serverOut;
     boolean serverStarted;
     private int serverPort;
-    private void startTempServer(){
+    private void startTempServer(){ // server not starting
         new Thread ( () -> {
             try{
                 ServerSocket serverSocket = new ServerSocket(0);

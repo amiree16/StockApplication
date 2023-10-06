@@ -115,11 +115,4 @@ public class Client implements Runnable{
         return running;
     }
 
-    /**
-     * sendMessage method.
-     * @param message message
-     */
-    public void sendMessage(String message) {
-        out.println(message);
-    }
 }

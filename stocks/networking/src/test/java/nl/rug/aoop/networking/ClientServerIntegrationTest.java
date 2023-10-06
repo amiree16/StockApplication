@@ -26,6 +26,5 @@ public class ClientServerIntegrationTest {
 
         new Thread(client).start();
         await().atMost(Duration.ofSeconds(5)).until(() -> client.isRunning());
-        client.sendMessage("move.left");
     }
 }

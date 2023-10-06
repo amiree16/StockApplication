@@ -65,7 +65,6 @@ public class ClientHandler implements Runnable{
                 log.error("Error reading string from client ", id);
             }
         }
-        //input.close();
     }
 
     /**

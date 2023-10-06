@@ -65,19 +65,19 @@ public class Client implements Runnable{
             try {
                 fromServer = in.readLine();
                 log.info("Server sent: " + fromServer);
+                fromServer = input.nextLine();
+                if (fromServer == null) {
+                    terminate();
+                    break;
+                }
+                //capture input from the user
+                //send it to the server
+                out.println(fromServer);
+                messageHandler.handleMessage(fromServer); // shouldn't this again be inside the try
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);
             }
             // shouldn't this be inside the try??
-            fromServer = input.nextLine();
-            if (fromServer == null) {
-                terminate();
-                break;
-            }
-            //capture input from the user
-            //send it to the server
-            out.println(fromServer);
-            messageHandler.handleMessage(fromServer); // shouldn't this again be inside the try
         }
         input.close();
     }

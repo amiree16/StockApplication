@@ -1,9 +1,12 @@
 package nl.rug.aoop.messagequeue;
+
 import lombok.Getter;
 import java.time.LocalDateTime;
+
 /**
  * Message class.
  */
+
 @Getter
 public class Message {
     private final String header;

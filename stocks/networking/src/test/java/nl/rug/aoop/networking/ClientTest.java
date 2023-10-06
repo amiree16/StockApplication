@@ -4,7 +4,6 @@ import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Client.MessageHandler;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.engine.execution.NamespaceAwareStore;
 import org.mockito.Mockito;
 
 import java.io.BufferedReader;
@@ -17,7 +16,6 @@ import java.net.Socket;
 import java.time.Duration;
 
 import static org.awaitility.Awaitility.await;
-import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Slf4j
@@ -25,15 +23,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class ClientTest {
     private BufferedReader serverIn;
     private PrintWriter serverOut;
-    boolean serverStarted;
+    private boolean serverStarted = false;
     private int serverPort;
     private void startTempServer(){ // server not starting
         new Thread ( () -> {
             try{
                 ServerSocket serverSocket = new ServerSocket(0);
                 Socket socket = serverSocket.accept();
-                serverStarted = true;
                 serverPort = serverSocket.getLocalPort();
+                serverStarted = true;
                 serverIn = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                 serverOut = new PrintWriter(socket.getOutputStream(), true);
                 log.info("Server started");
@@ -41,7 +39,7 @@ public class ClientTest {
                 log.error("Cloud nost start server", e);
             }
         }).start();
-        await().atMost(Duration.ofSeconds(1)).until(() -> serverStarted());
+        await().atMost(Duration.ofSeconds(1)).until(() -> serverStarted);
 
     }
 

@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
-import java.util.Scanner;
 
 /**
  * ClientHandler handles new connections in Server.
@@ -24,7 +23,7 @@ public class ClientHandler implements Runnable{
     private int id;
     private boolean running = false;
     private final MessageHandler messageHandler; // not used
-    private final CommandHandler commandHandler; // why
+    private final CommandHandler commandHandler;
     //private LogbackMDCAdapter commandMap;
 
     /**

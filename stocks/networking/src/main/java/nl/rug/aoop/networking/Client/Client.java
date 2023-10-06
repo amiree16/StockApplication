@@ -79,6 +79,7 @@ public class Client implements Runnable{
             out.println(fromServer);
             messageHandler.handleMessage(fromServer); // shouldn't this again be inside the try
         }
+        input.close();
     }
 
     /**

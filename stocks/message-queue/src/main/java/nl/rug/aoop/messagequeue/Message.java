@@ -1,9 +1,6 @@
 package nl.rug.aoop.messagequeue;
-
 import lombok.Getter;
-
 import java.time.LocalDateTime;
-
 /**
  * Message class.
  */
@@ -23,5 +20,4 @@ public class Message {
         this.body = messageBody;
         this.timestamp = LocalDateTime.now();
     }
-
 }

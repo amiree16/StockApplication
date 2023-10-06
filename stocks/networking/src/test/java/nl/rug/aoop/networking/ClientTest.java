@@ -81,7 +81,7 @@ public class ClientTest {
         String message = "hello";
         serverOut.println(message);
 
-        Mockito.verify(mockHandler).handleMessage(message, false, serverOut);
+        Mockito.verify(mockHandler).handleMessage(message);
 
     }
 

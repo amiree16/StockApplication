@@ -25,7 +25,6 @@ public class ClientHandler implements Runnable{
     private boolean running = false;
     private final MessageHandler messageHandler; // not used
     private final CommandHandler commandHandler; // why
-    private Scanner input = new Scanner(System.in); // why3
     //private LogbackMDCAdapter commandMap;
 
     /**
@@ -56,6 +55,7 @@ public class ClientHandler implements Runnable{
                 String fromClient = in.readLine();
                 if (fromClient == null || fromClient.trim().equalsIgnoreCase("END")) {
                     terminate();
+                    log.info("Client connection ended ( id : "+ id+ ")");
                     break; // else runs recursively
                 }
                 //commandHandler.get(fromClient.trim()).execute();

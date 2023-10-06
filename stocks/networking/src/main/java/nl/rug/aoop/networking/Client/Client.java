@@ -45,7 +45,7 @@ public class Client implements Runnable{
      */
     public void initSocket(InetSocketAddress address) throws IOException{
         this.socket = new Socket();
-        this.socket.connect(address, TIMEOUT);// issue here when running client main connection is refused
+        this.socket.connect(address, TIMEOUT);
         if(!this.socket.isConnected()){
             log.error("Socket didn't connect with the port" + address.getPort());
             throw new IOException("Error: Socket didn't connect");
@@ -59,8 +59,7 @@ public class Client implements Runnable{
     public void run(){
         running = true;
         String fromServer = null;
-        Scanner input = new Scanner(System.in); // why are we using a scanner??
-        // we can just use in (BufferReader)
+        Scanner input = new Scanner(System.in);
         while(running){
             try {
                 fromServer = in.readLine();
@@ -73,11 +72,10 @@ public class Client implements Runnable{
                 //capture input from the user
                 //send it to the server
                 out.println(fromServer);
-                messageHandler.handleMessage(fromServer); // shouldn't this again be inside the try
+                messageHandler.handleMessage(fromServer);
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);
             }
-            // shouldn't this be inside the try??
         }
         input.close();
     }

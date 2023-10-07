@@ -66,7 +66,6 @@ public class Server implements Runnable{
         running = false;
         this.service.shutdown();
     }
-
     /**
      * method to know if server is running based on a boolean which changes when server runs or is terminated.
      * @return bool

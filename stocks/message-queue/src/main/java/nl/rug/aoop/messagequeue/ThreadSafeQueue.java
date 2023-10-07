@@ -1,5 +1,7 @@
 package nl.rug.aoop.messagequeue;
 import lombok.Getter;
+
+import java.util.Comparator;
 import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.concurrent.locks.Lock;
@@ -7,12 +9,22 @@ import java.util.concurrent.locks.Lock;
 public class ThreadSafeQueue implements MessageQueue{
     //I made both Queue be PriorityBlocking because they should both be thread safe
     //The messages are ordered by the queue because I implement the Comparable interface in the Message Class and have a method that compares them
-    private PriorityBlockingQueue<PriorityBlockingQueue<Message>> queue;
+    private final PriorityBlockingQueue<PriorityBlockingQueue<Message>> queue;
     private final Lock lock = new ReentrantLock();
 
     public ThreadSafeQueue() {
-        this.queue = new PriorityBlockingQueue();
+        this.queue = new PriorityBlockingQueue<>(11, innerQueueComparator);
     }
+
+    // Comparator for the outer PriorityBlockingQueue
+    private final Comparator<PriorityBlockingQueue<Message>> innerQueueComparator =
+            (q1, q2) -> {
+                if(q1.isEmpty() && q2.isEmpty()) return 0;
+                if(q1.isEmpty()) return -1;
+                if(q2.isEmpty()) return 1;
+                return q1.peek().compareTo(q2.peek());
+            };
+
     @Override
     public void enqueue(Message message) {
         // I found on the internet that with this lock you can ensure that only one thread can access the method at a time

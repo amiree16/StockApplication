@@ -1,5 +1,6 @@
 package nl.rug.aoop.messagequeue;
 
+import com.google.gson.Gson;
 import lombok.Getter;
 import java.time.LocalDateTime;
 
@@ -26,5 +27,14 @@ public class Message implements Comparable<Message>{
     @Override
     public int compareTo(Message other) {
         return this.timestamp.compareTo(other.timestamp);
+    }
+
+    public static Message fromJson(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, Message.class);
+    }
+    public String toJson() {
+        Gson gson = new Gson();
+        return gson.toJson(this);
     }
 }

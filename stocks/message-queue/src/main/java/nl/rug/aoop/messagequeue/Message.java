@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
  */
 
 @Getter
-public class Message {
+public class Message implements Comparable<Message>{
     private final String header;
     private final String body;
     private final LocalDateTime timestamp;
@@ -22,5 +22,9 @@ public class Message {
         this.header = messageHeader;
         this.body = messageBody;
         this.timestamp = LocalDateTime.now();
+    }
+    @Override
+    public int compareTo(Message other) {
+        return this.timestamp.compareTo(other.timestamp);
     }
 }

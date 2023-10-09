@@ -1,14 +1,12 @@
 package nl.rug.aoop.messagequeue;
 
 import lombok.Getter;
-
 /**
  * Message QueueProducer class, where producer has ability to put messages in a message queue.
  */
 @Getter
 public class Producer implements MQProducer{
     private MessageQueue messageQueue;
-
     /**
      * Constructor method.
      * @param messageQueue queue
@@ -16,7 +14,6 @@ public class Producer implements MQProducer{
     public Producer(MessageQueue messageQueue) {
         this.messageQueue = messageQueue;
     }
-
     /**
      * Put method.
      * @param message message

@@ -16,7 +16,7 @@ import java.net.Socket;
  */
 
 @Slf4j
-public class ClientHandler implements Runnable{
+public class ClientHandler implements Runnable, HandlingIncomingMessages{
     private Socket socket;
     private final BufferedReader in;
     private final PrintWriter out;
@@ -77,5 +77,10 @@ public class ClientHandler implements Runnable{
         } catch (IOException e) {
             log.error("Could not close the socket", e);
         }
+    }
+
+    @Override
+    public void sendMessages(String message, ) {
+
     }
 }

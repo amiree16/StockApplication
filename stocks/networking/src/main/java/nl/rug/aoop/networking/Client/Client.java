@@ -38,7 +38,6 @@ public class Client implements Runnable{
         this.messageHandler = messageHandler;
         initSocket(address);
     }
-
     /**
      * initSocket method.
      * @param address address

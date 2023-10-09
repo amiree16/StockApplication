@@ -1,8 +1,13 @@
 package nl.rug.aoop.messagequeue;
 
-import com.google.gson.Gson;
-import lombok.Getter;
+import com.google.gson.*;
+
+import java.lang.reflect.Type;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
+import lombok.Getter;
 
 /**
  * Message class.
@@ -24,17 +29,43 @@ public class Message implements Comparable<Message>{
         this.body = messageBody;
         this.timestamp = LocalDateTime.now();
     }
+
     @Override
     public int compareTo(Message other) {
-        return this.timestamp.compareTo(other.timestamp);
+        return this.timestamp.compareTo(other.getTimestamp());
     }
 
-    public static Message fromJson(String json) {
-        Gson gson = new Gson();
+    public String toJson(){
+        Gson gson = new GsonBuilder()
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
+                .create();
+        return gson.toJson(this);
+    }
+
+    public Message fromJson(String json){
+        Gson gson = new GsonBuilder()
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
+                .create();
         return gson.fromJson(json, Message.class);
     }
-    public String toJson() {
-        Gson gson = new Gson();
-        return gson.toJson(this);
+
+    private class LocalDateTimeSerializer implements JsonSerializer<LocalDateTime> {
+        private static final DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+
+        @Override
+        public JsonElement serialize(LocalDateTime localDateTime, Type type, JsonSerializationContext jsonSerializationContext) {
+            return new JsonPrimitive(formatter.format(localDateTime));
+        }
+    }
+
+    private class LocalDateTimeDeserializer implements JsonDeserializer<LocalDateTime> {
+        private static final DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+
+        @Override
+        public LocalDateTime deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
+            return LocalDateTime.parse(jsonElement.getAsString(), formatter);
+        }
     }
 }

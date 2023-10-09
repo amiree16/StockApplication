@@ -39,4 +39,11 @@ public class TestMessage {
             assertTrue(Modifier.isFinal(field.getModifiers()), field.getName() + " is not final");
         });
     }
+
+    @Test
+    void testJsonMethods(){
+        String json = message.toJson();
+        Message message1 = message.fromJson(json);
+        assertEquals(message1, message);
+    }
 }

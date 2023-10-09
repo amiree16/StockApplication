@@ -70,6 +70,7 @@ public class Server implements Runnable{
      * method to know if server is running based on a boolean which changes when server runs or is terminated.
      * @return bool
      */
+
     public boolean isRunning(){
         return this.running;
     }

@@ -1,23 +1,23 @@
 package nl.rug.aoop.messagequeue;
 
 import com.google.gson.*;
-
 import java.lang.reflect.Type;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
-
 import lombok.Getter;
 
 /**
  * Message class.
  */
-
 @Getter
-public class Message implements Comparable<Message>{
+public class Message implements Comparable<Message> {
     private final String header;
     private final String body;
     private final LocalDateTime timestamp;
+    private static final Gson GSON = new GsonBuilder()
+            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
+            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
+            .create();
 
     /**
      * Constructor method.
@@ -35,37 +35,40 @@ public class Message implements Comparable<Message>{
         return this.timestamp.compareTo(other.getTimestamp());
     }
 
+    /**
+     * method to return a message class as a json string.
+     * @return json
+     */
     public String toJson(){
-        Gson gson = new GsonBuilder()
-                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
-                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
-                .create();
-        return gson.toJson(this);
+        return GSON.toJson(this);
     }
 
-    public Message fromJson(String json){
-        Gson gson = new GsonBuilder()
-                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
-                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
-                .create();
-        return gson.fromJson(json, Message.class);
+    /**
+     * static method to be able to create message objects given a json string.
+     * @param json json
+     * @return message
+     */
+    public static Message fromJson(String json){
+        return GSON.fromJson(json, Message.class);
     }
 
-    private class LocalDateTimeSerializer implements JsonSerializer<LocalDateTime> {
-        private static final DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+    private static class LocalDateTimeSerializer implements JsonSerializer<LocalDateTime> {
+        private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 
         @Override
-        public JsonElement serialize(LocalDateTime localDateTime, Type type, JsonSerializationContext jsonSerializationContext) {
-            return new JsonPrimitive(formatter.format(localDateTime));
+        public JsonElement serialize(LocalDateTime localDateTime, Type type,
+                                     JsonSerializationContext jsonSerializationContext) {
+            return new JsonPrimitive(FORMATTER.format(localDateTime));
         }
     }
 
-    private class LocalDateTimeDeserializer implements JsonDeserializer<LocalDateTime> {
-        private static final DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+    private static class LocalDateTimeDeserializer implements JsonDeserializer<LocalDateTime> {
+        private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 
         @Override
-        public LocalDateTime deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
-            return LocalDateTime.parse(jsonElement.getAsString(), formatter);
+        public LocalDateTime deserialize(JsonElement jsonElement, Type type, JsonDeserializationContext
+                jsonDeserializationContext) throws JsonParseException {
+            return LocalDateTime.parse(jsonElement.getAsString(), FORMATTER);
         }
     }
 }

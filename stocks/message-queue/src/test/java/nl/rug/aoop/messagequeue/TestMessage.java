@@ -43,7 +43,9 @@ public class TestMessage {
     @Test
     void testJsonMethods(){
         String json = message.toJson();
-        Message message1 = message.fromJson(json);
-        assertEquals(message1, message);
+        Message message1 = Message.fromJson(json);
+        assertEquals(message1.getHeader(), message.getHeader());
+        assertEquals(message1.getBody(), message.getBody());
+        assertEquals(message1.getTimestamp(), message.getTimestamp());
     }
 }

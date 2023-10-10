@@ -4,6 +4,10 @@ import nl.rug.aoop.messagequeue.MessageQueue.Message;
 import nl.rug.aoop.networking.Server.Communicator;
 import nl.rug.aoop.command.CommandHandler;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
 import static nl.rug.aoop.messagequeue.MessageQueue.Message.fromJson;
 
 public class HandleCommand implements MessageHandler {
@@ -14,8 +18,14 @@ public class HandleCommand implements MessageHandler {
     }
 
     @Override
-    public void handleMessage(String message, Communicator handle) {
+    public void handleMessage(String message, Communicator communicator) {
         Message message1 = fromJson(message);
-        commandHandler.execute(message1.getHeader());
+
+        Map<String, Object> params= new HashMap<>();
+        params.put("header", message1.getHeader());
+        params.put("body", message1.getBody());
+        params.put("response", communicator);
+
+        commandHandler.handleCommand(message1.getHeader(), params);
     }
 }

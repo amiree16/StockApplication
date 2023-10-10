@@ -9,6 +9,6 @@ public interface Command {
     /**
      * execute method.
      */
-    void execute();
+    void execute(Map<String, Object> params);
 }
 

@@ -28,10 +28,10 @@ public class CommandHandler {
      * @return string
      */
     //The map is used for the command and the interface that implements the command
-    public void execute(String command){
+    public void handleCommand(String command, Map<String, Object> params){
         if(commandMap.containsKey(command)){
             Command command1 = commandMap.get(command);
-            command1.execute();
+            command1.execute(params);
 
         }
         log.info("Client asked for command but it doesn't exist" + command);

@@ -27,7 +27,7 @@ public class Client implements Runnable, Communicator {
     private boolean running = false;
     private boolean connected = false;
     private MessageHandler messageHandler;
-    private Communicator handlingIncomingMessages;
+    private Communicator communicator;
 
     /**
      * Constructor method.
@@ -35,9 +35,10 @@ public class Client implements Runnable, Communicator {
      * @param messageHandler messageHandler
      *
      */
-    public Client(InetSocketAddress address, MessageHandler messageHandler) throws IOException {
+    public Client(InetSocketAddress address, MessageHandler messageHandler, Communicator communicator) throws IOException {
         this.address = address;
         this.messageHandler = messageHandler;
+        this.communicator = communicator;
         initSocket(address);
     }
 

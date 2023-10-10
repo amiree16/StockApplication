@@ -3,6 +3,7 @@ package nl.rug.aoop.networking;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Client.MessageHandler;
+import nl.rug.aoop.networking.Server.Communicator;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
@@ -73,11 +74,14 @@ public class ClientTest {
         startTempServer();
         InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
         MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
-        Client client = new Client(address, mockHandler);
+        Communicator mockCommunicator = Mockito.mock(Communicator.class);
+        Client client = new Client(address, mockHandler, mockCommunicator);
+        await().atMost(Duration.ofSeconds(1)).until(() -> client.isRunning());
         assertTrue(client.isConnected());
+        assertTrue(client.isRunning());
         String message = "hello";
         serverOut.println(message);
-        //Mockito.verify(mockHandler).handleMessage(message,);
+        Mockito.verify(mockHandler).handleMessage(message, mockCommunicator);
     }
 
 }

@@ -8,8 +8,8 @@ import java.util.Map;
  * CommandHandler class.
  */
 @Slf4j
-public class CommandHandler implements CommandInterface{
-    private Map<String, CommandInterface> commandMap;
+public class CommandHandler implements Command {
+    private Map<String, Command> commandMap;
     /**
      * Constructor method.
      */
@@ -19,7 +19,7 @@ public class CommandHandler implements CommandInterface{
      * @param command command
      * @param commandClass commandClass
      */
-    public void registerCommand(String command, CommandInterface commandClass){
+    public void registerCommand(String command, Command commandClass){
         this.commandMap.put(command, commandClass);
     }
     /**
@@ -31,7 +31,7 @@ public class CommandHandler implements CommandInterface{
     @Override
     public void execute(String command, Map<String, Object> parameter){
         if(commandMap.containsKey(command)){
-            CommandInterface command1 = commandMap.get(command);
+            Command command1 = commandMap.get(command);
             command1.execute(parameter);
 
         }

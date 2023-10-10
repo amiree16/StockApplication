@@ -1,6 +1,9 @@
-package nl.rug.aoop.messagequeue;
+package nl.rug.aoop.messagequeue.Producer;
 
 import lombok.Getter;
+import nl.rug.aoop.messagequeue.MessageQueue.Message;
+import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
+
 /**
  * Message QueueProducer class, where producer has ability to put messages in a message queue.
  */

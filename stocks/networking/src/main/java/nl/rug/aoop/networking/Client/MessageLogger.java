@@ -1,7 +1,7 @@
 package nl.rug.aoop.networking.Client;
 
 import lombok.extern.slf4j.Slf4j;
-import nl.rug.aoop.networking.Server.HandlingIncomingMessages;
+import nl.rug.aoop.networking.Server.Communicator;
 
 /**
  * Message Logger class.
@@ -13,7 +13,7 @@ public class MessageLogger implements MessageHandler {
      * @param message message
      */
     @Override
-    public void handleMessage(String message, HandlingIncomingMessages handlingIncomingMessages) {
+    public void handleMessage(String message, Communicator handlingIncomingMessages) {
         log.info("Got message: " + message);
     }
 }

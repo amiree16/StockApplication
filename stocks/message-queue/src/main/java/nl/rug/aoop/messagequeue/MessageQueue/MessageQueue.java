@@ -1,4 +1,4 @@
-package nl.rug.aoop.messagequeue;
+package nl.rug.aoop.messagequeue.MessageQueue;
 
 /**
  * MessageQueue interface with basic queue function signatures.

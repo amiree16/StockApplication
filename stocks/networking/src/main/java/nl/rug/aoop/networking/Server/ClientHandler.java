@@ -16,7 +16,7 @@ import java.net.Socket;
  */
 
 @Slf4j
-public class ClientHandler implements Runnable, HandlingIncomingMessages{
+public class ClientHandler implements Runnable, Communicator {
     private Socket socket;
     private final BufferedReader in;
     private final PrintWriter out;

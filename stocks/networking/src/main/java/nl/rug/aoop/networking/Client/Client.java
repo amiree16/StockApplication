@@ -1,7 +1,7 @@
 package nl.rug.aoop.networking.Client;
 
 import lombok.extern.slf4j.Slf4j;
-import nl.rug.aoop.networking.Server.HandlingIncomingMessages;
+import nl.rug.aoop.networking.Server.Communicator;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -15,7 +15,7 @@ import java.util.Scanner;
  * Client class.
  */
 @Slf4j
-public class Client implements Runnable,HandlingIncomingMessages{
+public class Client implements Runnable, Communicator {
     private InetSocketAddress address;
     /**
      * TIMEOUT.
@@ -27,7 +27,7 @@ public class Client implements Runnable,HandlingIncomingMessages{
     private boolean running = false;
     private boolean connected = false;
     private MessageHandler messageHandler;
-    private HandlingIncomingMessages handlingIncomingMessages;
+    private Communicator handlingIncomingMessages;
 
     /**
      * Constructor method.

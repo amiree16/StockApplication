@@ -1,4 +1,7 @@
 package nl.rug.aoop.messagequeue;
+import nl.rug.aoop.messagequeue.MessageQueue.Message;
+import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
+import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

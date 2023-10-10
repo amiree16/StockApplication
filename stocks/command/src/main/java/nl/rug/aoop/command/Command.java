@@ -5,7 +5,7 @@ import java.util.Map;
 /**
  * Command interface.
  */
-public interface CommandInterface {
+public interface Command {
     /**
      * execute method.
      */

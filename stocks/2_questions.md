@@ -47,9 +47,140 @@ ___
 
 **Answer**:
 
+This code makes me angry due to all the if statements to execute different commands of a car. A better approach would be to use a command pattern.
+This is when Commands are classes which implement a Command interface hence you could just call execute and depending on the class, different commands will be
+executed. Then, so we don't have to build a set of command classes every time, we create a command handler class, which builds the functionality of a specific object,
+and then ...
+
 Improved code:
 
 ```java
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public interface Command {
+	void execute(Map<String, Command> params);
+}
+
+public class CommandHandler implements Command {
+	private Map<String, Command> commandMap;
+
+	public CommandHandler() {
+		this.commandMap = new HashMap<>();
+	}
+
+	public void registerCommand(String command, Command command) {
+		this.commandMap.put(command, commandClass);
+	}
+
+	@Override
+	public void execute(String command, Map<String, object> params) {
+		if (commandMap.containsKey(command)) {
+			commandMap.get(command).execute(params);
+		} else {
+			System.out.println("Error");
+		}
+	}
+
+}
+
+public class SteerLeft implements Command {
+	private Car car;
+
+	public SteerLeft(Car car) {
+		this.car = car;
+	}
+
+	@Override
+	public void execute() {
+		this.car.steerLeft();
+	}
+}
+
+public class SteerRight implements Command {
+	private Car car;
+
+	public SteerRight(Car car) {
+		this.car = car;
+	}
+
+	@Override
+	public void execute() {
+		this.car.steerRight();
+	}
+}
+
+public class StartEngine implements Command {
+	private Car car;
+
+	public StartEngine(Car car) {
+		this.car = car;
+	}
+
+	@Override
+	public void execute() {
+		this.car.startEnigne();
+	}
+}
+
+public class StopEngine implements Command {
+	private Car car;
+
+	public StopEngine(Car car) {
+		this.car = car;
+	}
+
+	@Override
+	public void execute() {
+		this.car.stopEngine();
+	}
+}
+
+public class Accelerate implements Command {
+	private Car car;
+
+	public Accelerate(Car car) {
+		this.car = car;
+	}
+
+	@Override
+	public void execute() {
+		this.car.accelerate();
+	}
+}
+
+public class Brake implements Command {
+	private Car car;
+
+	public Brake(Car car) {
+		this.car = car;
+	}
+
+	@Override
+	public void execute() {
+		this.car.brake();
+	}
+}
+
+public class Main {
+	public static void main() {
+		Car car = new Car(/*car constructor parameters*/);
+		CommandHandler carCommandHandler = new CommandHandler();
+		carCommandHandler.registerCommand("steerLeft", new SteerLeft(car));
+		carCommandHandler.registerCommand("steerRight", new SteerRight(car));
+		carCommandHandler.registerCommand("startEngine", new StartEngine(car));
+		carCommandHandler.registerCommand("stopEngine", new StopEngine(car));
+		carCommandHandler.registerCommand("accelerate", new Accelerate(car));
+		carCommandHandler.registerCommand("brake", new Brake(car));
+
+		Scanner scanner = new Scanner(System.in);
+		String command = scanner.nextLine();
+        	carCommandHandler.execute("command");
+        
+	}
+}
+
 ```
 ___
 

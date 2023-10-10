@@ -1,11 +1,14 @@
 package nl.rug.aoop.messagequeue;
 
+import lombok.SneakyThrows;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.OrderedQueue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -69,10 +72,13 @@ public class TestOrderedQueue {
         assertEquals(0, queue.getSize());
     }
 
+    @SneakyThrows
     @Test
     void testOrderedQueuePriority(){ // issue
         Message message1 = new Message("header", "body");
+        TimeUnit.SECONDS.sleep(1);
         Message message2 = new Message("header", "body");
+        TimeUnit.SECONDS.sleep(1);
         Message message3 = new Message("header", "body");
 
         queue.enqueue(message3);

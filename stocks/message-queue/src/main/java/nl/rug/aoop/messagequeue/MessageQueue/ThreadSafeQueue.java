@@ -79,6 +79,8 @@ public class ThreadSafeQueue implements MessageQueue {
             //I add the updated inner queue back to the outer queue
             if (!topInnerQueue.isEmpty()) {
                 queue.add(topInnerQueue);
+            }else{
+                queue.remove(topInnerQueue);
             }
             return message;
         } finally {

@@ -13,21 +13,27 @@ public class CommandHandler {
     /**
      * Constructor method.
      */
-    public CommandHandler(){this.commandMap = new HashMap<>();}
+
+    public CommandHandler(){
+        this.commandMap = new HashMap<>();
+    }
     /**
      * registerCommand method.
      * @param command command
      * @param commandClass commandClass
      */
+
     public void registerCommand(String command, Command commandClass){
         this.commandMap.put(command, commandClass);
     }
+
     /**
-     * execute method.
+     * handleCommand method.
      * @param command command
-     * @return string
+     * @param params params
      */
     //The map is used for the command and the interface that implements the command
+
     public void handleCommand(String command, Map<String, Object> params){
         if(commandMap.containsKey(command)){
             Command command1 = commandMap.get(command);

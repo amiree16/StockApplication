@@ -1,6 +1,8 @@
 package nl.rug.aoop.messagequeue.MessageQueue;
 
 import lombok.Getter;
+import nl.rug.aoop.messagequeue.Message.Message;
+
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.SortedMap;

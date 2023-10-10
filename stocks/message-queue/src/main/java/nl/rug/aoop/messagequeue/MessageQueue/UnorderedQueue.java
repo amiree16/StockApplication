@@ -1,6 +1,7 @@
 package nl.rug.aoop.messagequeue.MessageQueue;
 
 import lombok.Getter;
+import nl.rug.aoop.messagequeue.Message.Message;
 
 import java.util.LinkedList;
 

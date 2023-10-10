@@ -1,7 +1,7 @@
 package nl.rug.aoop.messagequeue.Producer;
 
 import lombok.Getter;
-import nl.rug.aoop.messagequeue.MessageQueue.Message;
+import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 
 /**
@@ -14,6 +14,7 @@ public class Producer implements MQProducer{
      * Constructor method.
      * @param messageQueue queue
      */
+
     public Producer(MessageQueue messageQueue) {
         this.messageQueue = messageQueue;
     }
@@ -21,6 +22,7 @@ public class Producer implements MQProducer{
      * Put method.
      * @param message message
      */
+
     @Override
     public void put(Message message) {
         if(message != null){

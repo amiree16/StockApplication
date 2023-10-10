@@ -1,18 +1,24 @@
 package nl.rug.aoop.networking.Client;
 
-import nl.rug.aoop.messagequeue.MessageQueue.Message;
+import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.networking.Server.Communicator;
 import nl.rug.aoop.command.CommandHandler;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
-import static nl.rug.aoop.messagequeue.MessageQueue.Message.fromJson;
+import static nl.rug.aoop.messagequeue.Message.Message.fromJson;
 
+/**
+ * Handle command class.
+ */
 public class HandleCommand implements MessageHandler {
     private CommandHandler commandHandler;
 
+    /**
+     * constructor method.
+     * @param commandHandler commandHandler
+     */
     public HandleCommand(CommandHandler commandHandler) {
         this.commandHandler = commandHandler;
     }

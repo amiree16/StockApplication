@@ -1,5 +1,7 @@
 package nl.rug.aoop.messagequeue.MessageQueue;
 
+import nl.rug.aoop.messagequeue.Message.Message;
+
 /**
  * MessageQueue interface with basic queue function signatures.
  */

@@ -1,6 +1,6 @@
 package nl.rug.aoop.networking.Client;
 
-//import nl.rug.aoop.messagequeue.MessageQueue.Message;
+//import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.networking.Server.Communicator;
 
 /**
@@ -8,8 +8,9 @@ import nl.rug.aoop.networking.Server.Communicator;
  */
 public interface MessageHandler {
     /**
-     * handle message method.
+     * handleMessage method.
      * @param message message
+     * @param handle handle
      */
     void handleMessage(String message, Communicator handle);
 }

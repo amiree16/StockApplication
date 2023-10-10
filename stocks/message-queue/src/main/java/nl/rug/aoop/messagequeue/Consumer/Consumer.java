@@ -1,7 +1,7 @@
 package nl.rug.aoop.messagequeue.Consumer;
 
 import lombok.Getter;
-import nl.rug.aoop.messagequeue.MessageQueue.Message;
+import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 
 /**

@@ -8,6 +8,7 @@ import java.util.Map;
 public interface Command {
     /**
      * execute method.
+     * @param params params
      */
     void execute(Map<String, Object> params);
 }

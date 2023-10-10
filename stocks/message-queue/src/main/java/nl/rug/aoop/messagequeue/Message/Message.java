@@ -1,4 +1,4 @@
-package nl.rug.aoop.messagequeue.MessageQueue;
+package nl.rug.aoop.messagequeue.Message;
 
 import com.google.gson.*;
 import java.lang.reflect.Type;
@@ -36,6 +36,10 @@ public class Message implements Comparable<Message> {
 
     public String getBody() {
         return body;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
     }
 
     @Override

@@ -11,6 +11,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.net.BindException;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -58,8 +59,17 @@ public class ClientTest {
     }
 
     @Test
-    public void testConstructorWithoutRunningServer(){
-
+    public void testConstructorWithoutRunningServer() throws IOException{
+        boolean cantconnect = true;
+        try{
+            InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
+            MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
+            Client client = new Client(address, mockHandler);
+            assertTrue(!client.isConnected());
+        }catch (BindException e){
+            cantconnect = false;
+        }
+       assertTrue(!cantconnect);
     }
     @Test
     public void testConstructorInvalidPort(){

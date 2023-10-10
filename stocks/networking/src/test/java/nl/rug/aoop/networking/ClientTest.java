@@ -74,13 +74,19 @@ public class ClientTest {
         startTempServer();
         InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
         MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
+
         Client client = new Client(address, mockHandler);
-        //await().atMost(Duration.ofSeconds(1)).until(() -> client.isRunning());
-        //assertTrue(client.isRunning());
+        Thread thread = new Thread(client);
+        thread.start();
+
+        await().atMost(Duration.ofSeconds(1)).until(() -> client.isRunning());
+        assertTrue(client.isRunning());
         assertTrue(client.isConnected());
+
         String message = "hello";
         serverOut.println(message);
         Mockito.verify(mockHandler).handleMessage(message, client);
+        thread.interrupt();
     }
 
 }

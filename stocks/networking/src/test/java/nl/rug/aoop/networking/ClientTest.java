@@ -29,9 +29,9 @@ public class ClientTest {
         new Thread ( () -> {
             try{
                 ServerSocket serverSocket = new ServerSocket(0);
-                Socket socket = serverSocket.accept();
                 serverPort = serverSocket.getLocalPort();
                 serverStarted = true;
+                Socket socket = serverSocket.accept();
                 serverIn = new BufferedReader(new InputStreamReader(socket.getInputStream()));
                 serverOut = new PrintWriter(socket.getOutputStream(), true);
                 log.info("Server started");
@@ -40,7 +40,6 @@ public class ClientTest {
             }
         }).start();
         await().atMost(Duration.ofSeconds(1)).until(() -> serverStarted);
-
     }
 
     private Boolean serverStarted() {

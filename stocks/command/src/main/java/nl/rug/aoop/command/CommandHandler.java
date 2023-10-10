@@ -8,7 +8,7 @@ import java.util.Map;
  * CommandHandler class.
  */
 @Slf4j
-public class CommandHandler {
+public class CommandHandler implements CommandInterface{
     private Map<String, CommandInterface> commandMap;
     /**
      * Constructor method.
@@ -28,13 +28,13 @@ public class CommandHandler {
      * @return string
      */
     //The map is used for the command and the interface that implements the command
-    public String execute(String command, Map<String, Object> parameter){
+    @Override
+    public void execute(String command, Map<String, Object> parameter){
         if(commandMap.containsKey(command)){
             CommandInterface command1 = commandMap.get(command);
             command1.execute(parameter);
-            return "Executed" + command;
+
         }
         log.info("Client asked for command but it doesn't exist" + command);
-        return "command not found";
     }
 }

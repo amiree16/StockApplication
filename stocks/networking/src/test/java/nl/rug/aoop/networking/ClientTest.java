@@ -76,8 +76,8 @@ public class ClientTest {
         MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
         Client client = new Client(address, mockHandler);
         //await().atMost(Duration.ofSeconds(1)).until(() -> client.isRunning());
-        //assertTrue(client.isConnected());
-        assertTrue(client.isRunning());
+        //assertTrue(client.isRunning());
+        assertTrue(client.isConnected());
         String message = "hello";
         serverOut.println(message);
         Mockito.verify(mockHandler).handleMessage(message, client);

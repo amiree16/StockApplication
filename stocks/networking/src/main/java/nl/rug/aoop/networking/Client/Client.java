@@ -35,7 +35,7 @@ public class Client implements Runnable, Communicator {
      * @param messageHandler messageHandler
      *
      */
-    public Client(InetSocketAddress address, MessageHandler messageHandler, Communicator communicator) throws IOException {
+    public Client(InetSocketAddress address, MessageHandler messageHandler) throws IOException {
         this.address = address;
         this.messageHandler = messageHandler;
         this.communicator = communicator;

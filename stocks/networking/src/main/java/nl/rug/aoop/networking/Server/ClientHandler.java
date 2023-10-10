@@ -2,7 +2,7 @@ package nl.rug.aoop.networking.Server;
 
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.networking.command.CommandHandler;
+import nl.rug.aoop.command.CommandHandler;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -80,7 +80,7 @@ public class ClientHandler implements Runnable, HandlingIncomingMessages{
     }
 
     @Override
-    public void sendMessages(String message, ) {
-
+    public void sendMessages(String message ){
+        out.println(message);
     }
 }

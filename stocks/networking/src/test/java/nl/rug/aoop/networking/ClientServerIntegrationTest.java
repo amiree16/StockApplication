@@ -3,7 +3,7 @@ package nl.rug.aoop.networking;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Client.MessageHandler;
 import nl.rug.aoop.networking.Server.Server;
-import nl.rug.aoop.networking.command.CommandHandler;
+import nl.rug.aoop.command.CommandHandler;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 

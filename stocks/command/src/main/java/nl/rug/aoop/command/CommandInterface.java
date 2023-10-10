@@ -1,11 +1,11 @@
-package nl.rug.aoop.command.command;
+package nl.rug.aoop.command;
 
 import java.util.Map;
 
 /**
  * Command interface.
  */
-public interface Command {
+public interface CommandInterface {
     /**
      * execute method.
      */

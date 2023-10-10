@@ -1,7 +1,6 @@
-package nl.rug.aoop.command.command;
+package nl.rug.aoop.command;
 
 import lombok.extern.slf4j.Slf4j;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -10,7 +9,7 @@ import java.util.Map;
  */
 @Slf4j
 public class CommandHandler {
-    private Map<String, Command> commandMap;
+    private Map<String, CommandInterface> commandMap;
     /**
      * Constructor method.
      */
@@ -20,8 +19,7 @@ public class CommandHandler {
      * @param command command
      * @param commandClass commandClass
      */
-    public void registerCommand(String command, Command commandClass){
-
+    public void registerCommand(String command, CommandInterface commandClass){
         this.commandMap.put(command, commandClass);
     }
     /**
@@ -29,9 +27,10 @@ public class CommandHandler {
      * @param command command
      * @return string
      */
+    //The map is used for the command and the interface that implements the command
     public String execute(String command, Map<String, Object> parameter){
         if(commandMap.containsKey(command)){
-            Command command1 = commandMap.get(command);
+            CommandInterface command1 = commandMap.get(command);
             command1.execute(parameter);
             return "Executed" + command;
         }

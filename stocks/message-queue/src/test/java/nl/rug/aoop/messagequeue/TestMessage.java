@@ -41,11 +41,24 @@ public class TestMessage {
     }
 
     @Test
-    void testJsonMethods(){
+    void testJsonMethods() {
         String json = message.toJson();
         Message message1 = Message.fromJson(json);
         assertEquals(message1.getHeader(), message.getHeader());
         assertEquals(message1.getBody(), message.getBody());
         assertEquals(message1.getTimestamp(), message.getTimestamp());
+    }
+
+    @Test
+    public void testToJsonAndFromJson() {
+        Message originalMessage = new Message("header", "body");
+
+        String json = originalMessage.toJson();
+        Message deserializedMessage = Message.fromJson(json);
+
+        assertNotNull(deserializedMessage);
+        assertEquals(originalMessage.getHeader(), deserializedMessage.getHeader());
+        assertEquals(originalMessage.getBody(), deserializedMessage.getBody());
+        assertEquals(originalMessage.getTimestamp(), deserializedMessage.getTimestamp());
     }
 }

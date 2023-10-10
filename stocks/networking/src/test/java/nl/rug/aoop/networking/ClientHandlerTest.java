@@ -1,6 +1,7 @@
 package nl.rug.aoop.networking;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.networking.command.CommandHandler;
+import nl.rug.aoop.command.CommandHandler;
+
 import nl.rug.aoop.networking.Server.ClientHandler;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

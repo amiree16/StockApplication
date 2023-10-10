@@ -1,6 +1,7 @@
 package nl.rug.aoop.networking.Client;
 
 import lombok.extern.slf4j.Slf4j;
+import nl.rug.aoop.networking.Server.HandlingIncomingMessages;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -14,7 +15,7 @@ import java.util.Scanner;
  * Client class.
  */
 @Slf4j
-public class Client implements Runnable{
+public class Client implements Runnable,HandlingIncomingMessages{
     private InetSocketAddress address;
     /**
      * TIMEOUT.
@@ -26,6 +27,7 @@ public class Client implements Runnable{
     private boolean running = false;
     private boolean connected = false;
     private MessageHandler messageHandler;
+    private HandlingIncomingMessages handlingIncomingMessages;
 
     /**
      * Constructor method.
@@ -70,8 +72,8 @@ public class Client implements Runnable{
                 }
                 //capture input from the user
                 //send it to the server
-                out.println(fromServer);
-                messageHandler.handleMessage(fromServer);
+                sendMessages(fromServer);
+
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);
             }
@@ -100,7 +102,6 @@ public class Client implements Runnable{
             log.error("Error closing client resources: ", e);
         }
     }
-
     /**
      * method to know if client is connected based on a boolean which changes when connection runs or is terminated.
      * @return bool
@@ -114,4 +115,9 @@ public class Client implements Runnable{
         return running;
     }
 
+    @Override
+    public void sendMessages(String message) {
+        out.println(message);
+
+    }
 }

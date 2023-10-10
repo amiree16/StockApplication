@@ -1,5 +1,6 @@
 package nl.rug.aoop.networking.Client;
 
+//import nl.rug.aoop.messagequeue.Message;
 import nl.rug.aoop.networking.Server.HandlingIncomingMessages;
 
 /**

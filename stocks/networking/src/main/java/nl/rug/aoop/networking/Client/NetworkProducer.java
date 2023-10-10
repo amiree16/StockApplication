@@ -1,6 +1,8 @@
-package nl.rug.aoop.messagequeue;
-import nl.rug.aoop.networking.Client;
-public class NetworkProducer implements MQProducer{
+package nl.rug.aoop.networking.Client;
+import nl.rug.aoop.messagequeue.MQProducer;
+import nl.rug.aoop.messagequeue.Message;
+import nl.rug.aoop.messagequeue.ThreadSafeQueue;
+public class NetworkProducer implements MQProducer {
 
     private Client client;
     private ThreadSafeQueue queue;

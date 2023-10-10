@@ -30,6 +30,14 @@ public class Message implements Comparable<Message> {
         this.timestamp = LocalDateTime.now();
     }
 
+    public String getHeader() {
+        return header;
+    }
+
+    public String getBody() {
+        return body;
+    }
+
     @Override
     public int compareTo(Message other) {
         return this.timestamp.compareTo(other.getTimestamp());

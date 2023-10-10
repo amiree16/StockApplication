@@ -36,7 +36,7 @@ public class ClientTest {
                 serverOut = new PrintWriter(socket.getOutputStream(), true);
                 log.info("Server started");
             } catch (Exception e) {
-                log.error("Cloud nost start server", e);
+                log.error("Cloud not start server", e);
             }
         }).start();
         await().atMost(Duration.ofSeconds(1)).until(() -> serverStarted);
@@ -77,9 +77,7 @@ public class ClientTest {
         assertTrue(client.isConnected());
         String message = "hello";
         serverOut.println(message);
-
         //Mockito.verify(mockHandler).handleMessage(message,);
-
     }
 
 }

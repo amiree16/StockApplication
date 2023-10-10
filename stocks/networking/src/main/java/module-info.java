@@ -5,14 +5,13 @@ module networking {
        //opens nl.rug.aoop.networking to messagequeue;
     // Again, sub-packages have to be explicitly opened as well. Any error messages should indicate this.
     // If you want to allow this module to be used in other modules, uncomment the following line:
-        exports nl.rug.aoop.networking.Client to messagequeue;
+        //exports nl.rug.aoop.networking.Client to messagequeue;
         //exports nl.rug.aoop.networking.Server ;
     // Note that this will not include any sub-level packages. If you want to export more, then add those as well:
         //exports nl.rug.aoop.networking.Client.Client;
     requires static lombok;
     requires org.slf4j;
     requires org.mockito;
-    requires ch.qos.logback.classic;
     requires messagequeue;
     requires command;
 }

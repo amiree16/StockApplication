@@ -21,7 +21,6 @@ public class ServerMain {
         CommandHandler commandHandler = new CommandHandler();
         // register server commands
         try{
-
             Server server = new Server(6200,commandHandler);
             log.info("Server started at port" + server.getPort());
             service.submit(server);

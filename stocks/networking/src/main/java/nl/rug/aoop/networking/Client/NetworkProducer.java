@@ -1,4 +1,4 @@
-package nl.rug.aoop.messagequeue.Producer;
+package nl.rug.aoop.networking.Client;
 import nl.rug.aoop.messagequeue.Producer.MQProducer;
 import nl.rug.aoop.messagequeue.MessageQueue.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;

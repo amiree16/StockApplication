@@ -1,7 +1,6 @@
 module messagequeue {
     requires static lombok;
     requires com.google.gson;
-    requires networking;
     opens nl.rug.aoop.messagequeue to com.google.gson;
     exports nl.rug.aoop.messagequeue.Consumer;
     opens nl.rug.aoop.messagequeue.Consumer to com.google.gson;

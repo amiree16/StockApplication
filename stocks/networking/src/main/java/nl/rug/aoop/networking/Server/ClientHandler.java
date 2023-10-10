@@ -22,9 +22,8 @@ public class ClientHandler implements Runnable, Communicator {
     private final PrintWriter out;
     private int id;
     private boolean running = false;
-    private final MessageHandler messageHandler; // not used
+    private final MessageHandler messageHandler;
     private final CommandHandler commandHandler;
-    //private LogbackMDCAdapter commandMap;
 
     /**
      * Constructor method.

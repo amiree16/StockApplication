@@ -19,6 +19,7 @@ public class ServerMain {
     public static void main(String[] args){
         ExecutorService service = Executors.newCachedThreadPool();
         CommandHandler commandHandler = new CommandHandler();
+        // register server commands
         try{
 
             Server server = new Server(6200,commandHandler);

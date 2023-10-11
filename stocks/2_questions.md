@@ -4,10 +4,11 @@ In the assignment, you had to create a `MessageHandler` interface. Please answer
 
 1. Describe the benefits of using this `MessageHandler` interface. (~50-100 words)
 2. Instead of creating an implementation of `MessageHandler` that invokes a command handler, we could also pass the command handler to the client/server directly without the middle man of the `MessageHandler` implementation. What are the implications of this? (~50-100 words)
-
 ___
 
 **Answer**:
+1. Using the handleMessage interface makes it clear what methods a client or server must implement for message handling. As your system grows, you can easily extend its functionality by creating new classes that implement the messageHandler interface. You can pass an implementation of the messageHandler interface to various parts of your application, allowing to easily switch between different implementations, which is useful for testing.
+2. Client and server become more interdependent. If you need to change something, it may require changes to both the client and server code. You may end up duplicating code for message handling across different parts of your application, when various parts of a project need to handle a message in the same way. As the system grows and changes, it might be difficult to adapt without making big changes.
 ___
 
 # Question 2
@@ -260,10 +261,12 @@ ___
 
 **Answer**:
 
-1.
+1. The builder pattern is also used in this code while instantiating the trainSVMCommand. If you have a large complex class and have very specific configurations of it, then it will prove to be benficial as you might not even need to use all the class fields. Furthermore subclasses could lead to undesirable differences between classes and many constructors, if you'd rather that alternative approach will make the code cluttered and unreadable. 
 
 2.
 	```java
-
+	public abstract class CommandHandler{
+ 		
+	}
 	```
 ___

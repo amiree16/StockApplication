@@ -1,6 +1,8 @@
 package nl.rug.aoop.messagequeue.Producer;
 
 import nl.rug.aoop.command.Command;
+import nl.rug.aoop.messagequeue.Message.Message;
+import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 
 import java.util.Map;
 
@@ -8,13 +10,18 @@ import java.util.Map;
  * MqPut command class.
  */
 public class MqPutCommand implements Command {
-    private Producer producer;
-    public MqPutCommand(Producer producer){
-        this.producer = producer;
+    private MessageQueue messageQueue;
+
+    public MqPutCommand(MessageQueue messageQueue){
+        this.messageQueue = messageQueue;
     }
     @Override
     public void execute(Map<String, Object> parameter) {
-        //producer.put(parameter.get());
 
+        String head = (String) parameter.get("head");
+        String body = (String) parameter.get("body");
+
+        Message message = new Message(head,body);
+        messageQueue.enqueue(message);
     }
 }

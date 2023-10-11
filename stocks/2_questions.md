@@ -265,8 +265,26 @@ ___
 
 2.
 	```java
-	public abstract class CommandHandler{
- 		
+	public abstract class CommandHandler {
+    private CommandHandler next;
+
+    public CommandHandler setNext(CommandHandler next) {
+        this.next = next;
+        return next;
+    }
+
+    public void handle(Config config) {
+        if (canHandle(config)) {
+            execute(config);
+        }
+
+        if (next != null) {
+            next.handle(config);
+        }
+    }
+    abstract boolean canHandle(Config config);
+    abstract void execute(Config config);
 	}
+
 	```
 ___

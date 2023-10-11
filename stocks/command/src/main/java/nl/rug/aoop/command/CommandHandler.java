@@ -8,7 +8,7 @@ import java.util.Map;
  * CommandHandler class.
  */
 @Slf4j
-public class CommandHandler {
+public class CommandHandler{
     private Map<String, Command> commandMap;
     /**
      * Constructor method.

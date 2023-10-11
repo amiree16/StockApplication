@@ -67,7 +67,7 @@ public class Client implements Runnable, Communicator {
             try {
                 fromServer = in.readLine();
                 log.info("Server sent: " + fromServer);
-                fromServer = input.nextLine();
+                //fromServer = input.nextLine();
                 if (fromServer == null || fromServer.trim().equalsIgnoreCase("END")){
                     terminate();
                     break;

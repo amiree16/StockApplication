@@ -176,7 +176,7 @@ public class Main {
 
 		Scanner scanner = new Scanner(System.in);
 		String command = scanner.nextLine();
-        	carCommandHandler.execute("command");
+        	carCommandHandler.execute(command);
         
 	}
 }

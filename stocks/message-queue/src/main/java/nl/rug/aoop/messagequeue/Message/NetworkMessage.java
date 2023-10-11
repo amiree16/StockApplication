@@ -14,13 +14,12 @@ public class NetworkMessage {
 
     /**
      * constructor method.
-     * @param header header
-     * @param json body
+     * @param message message
      */
 
-    public NetworkMessage(String header, String json){
-        this.header = header;
-        this.body = json;
+    public NetworkMessage(Message message){
+        this.header = "MqPut";
+        this.body = message.toJson();
     }
 
     /**

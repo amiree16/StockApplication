@@ -1,5 +1,7 @@
 package nl.rug.aoop.networking.Client;
 
+import nl.rug.aoop.messagequeue.Message.Message;
+import nl.rug.aoop.messagequeue.Producer.MQProducer;
 import nl.rug.aoop.networking.Server.Communicator;
 
 /**
@@ -8,7 +10,7 @@ import nl.rug.aoop.networking.Server.Communicator;
  * json with a message header "MqPut" and passes it
  * through to the server.
  */
-public class NetworkProducer implements MessageHandler{
+public class NetworkProducer implements MQProducer {
     private Client client;
 
     /**
@@ -20,7 +22,7 @@ public class NetworkProducer implements MessageHandler{
     }
 
     @Override
-    public void handleMessage(String message, Communicator handle) {
+    public void put(Message message) {
 
     }
 }

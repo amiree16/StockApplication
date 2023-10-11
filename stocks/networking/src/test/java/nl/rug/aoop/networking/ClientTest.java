@@ -81,7 +81,7 @@ public class ClientTest {
         assertTrue(invalidPort);
     }
 
-    @SneakyThrows
+
     @Test
     public void testConstructorInvalidHost(){
         boolean invalidHost = false;
@@ -89,6 +89,8 @@ public class ClientTest {
             Socket socket = new Socket("nonexistent.xys", 80);
         }catch(UnknownHostException e){
             invalidHost = true;
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
         assertTrue(invalidHost);
     }

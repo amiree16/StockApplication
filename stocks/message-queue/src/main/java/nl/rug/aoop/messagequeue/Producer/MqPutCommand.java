@@ -12,9 +12,15 @@ import java.util.Map;
 public class MqPutCommand implements Command {
     private MessageQueue messageQueue;
 
+    /**
+     * constructor method.
+     * @param messageQueue messageQueue
+     */
+
     public MqPutCommand(MessageQueue messageQueue){
         this.messageQueue = messageQueue;
     }
+
     @Override
     public void execute(Map<String, Object> parameter) {
 

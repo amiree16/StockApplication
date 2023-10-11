@@ -2,7 +2,6 @@ package nl.rug.aoop.networking.Client;
 
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.Producer.MQProducer;
-import nl.rug.aoop.networking.Server.Communicator;
 
 /**
  * NetworkProducer class.
@@ -23,6 +22,6 @@ public class NetworkProducer implements MQProducer {
 
     @Override
     public void put(Message message) {
-
+        client.sendMessages(message.toJson());
     }
 }

@@ -2,10 +2,12 @@ package nl.rug.aoop.messagequeue.Message;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import lombok.Getter;
 
 /**
  * network message class.
  */
+@Getter
 public class NetworkMessage {
     private final String header;
     private final String body;
@@ -13,12 +15,12 @@ public class NetworkMessage {
     /**
      * constructor method.
      * @param header header
-     * @param body body
+     * @param json body
      */
 
-    public NetworkMessage(String header, String body){
+    public NetworkMessage(String header, String json){
         this.header = header;
-        this.body = body;
+        this.body = json;
     }
 
     /**

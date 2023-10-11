@@ -1,15 +1,15 @@
 package nl.rug.aoop.networking.Client;
 
-import nl.rug.aoop.messagequeue.Producer.MQProducer;
-import nl.rug.aoop.messagequeue.Message.Message;
-import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
+import nl.rug.aoop.networking.Server.Communicator;
 
 /**
  * NetworkProducer class.
+ * This class gets the user input makes it a
+ * json with a message header "MqPut" and passes it
+ * through to the server.
  */
-public class NetworkProducer implements MQProducer {
+public class NetworkProducer implements MessageHandler{
     private Client client;
-    private ThreadSafeQueue queue;
 
     /**
      * constructor method.
@@ -17,11 +17,10 @@ public class NetworkProducer implements MQProducer {
      */
     public NetworkProducer(Client client) {
         this.client = client;
-        queue = new ThreadSafeQueue();
     }
 
     @Override
-    public void put(Message message) {
-        queue.enqueue(message);
+    public void handleMessage(String message, Communicator handle) {
+
     }
 }

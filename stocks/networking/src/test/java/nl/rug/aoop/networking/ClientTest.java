@@ -57,7 +57,6 @@ public class ClientTest {
 
     @Test
     public void testConstructorWithoutRunningServer() throws IOException{
-        /*
         boolean cantconnect = false;
         try{
             InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
@@ -68,7 +67,6 @@ public class ClientTest {
             cantconnect = true;
         }
        assertTrue(cantconnect);
-         */
     }
     @Test
     public void testConstructorInvalidPort(){
@@ -110,7 +108,7 @@ public class ClientTest {
 
         String message = "hello";
         serverOut.println(message);
-        //Mockito.verify(mockHandler).handleMessage(message, client);
+        Mockito.verify(mockHandler).handleMessage(message, client);
         thread.interrupt();
     }
 

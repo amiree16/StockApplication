@@ -86,7 +86,7 @@ public class Client implements Runnable, Communicator {
     /**
      * terminate connection to server.
      */
-
+    @Override
     public void terminate(){
         running = false;
         connected = false;

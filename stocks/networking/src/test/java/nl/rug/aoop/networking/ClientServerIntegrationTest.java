@@ -3,7 +3,6 @@ package nl.rug.aoop.networking;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Client.MessageHandler;
 import nl.rug.aoop.networking.Server.Server;
-import nl.rug.aoop.command.CommandHandler;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
@@ -16,8 +15,7 @@ import static org.awaitility.Awaitility.await;
 public class ClientServerIntegrationTest {
     @Test
     public void testIntegration() throws IOException {
-        CommandHandler commandHandler = Mockito.mock(CommandHandler.class);
-        Server server = new Server(0, commandHandler);
+        Server server = new Server(0);
         new Thread(server).start();
         await().atMost(Duration.ofSeconds(5)).until(() -> server.isRunning());
 

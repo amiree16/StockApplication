@@ -1,10 +1,8 @@
 package nl.rug.aoop.networking;
 
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.networking.Server.Communicator;
 import org.awaitility.core.ConditionTimeoutException;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

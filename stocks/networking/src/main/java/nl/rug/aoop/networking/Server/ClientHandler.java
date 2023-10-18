@@ -2,8 +2,6 @@ package nl.rug.aoop.networking.Server;
 
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.command.CommandHandler;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -23,23 +21,20 @@ public class ClientHandler implements Runnable, Communicator {
     private int id;
     private boolean running = false;
     private final MessageHandler messageHandler;
-    private final CommandHandler commandHandler;
 
     /**
      * Constructor method.
      * @param socket socket
      * @param id id
      * @param messageHandler messageHandler
-     * @param commandHandler commandHandler
      */
-    public ClientHandler(Socket socket, int id, MessageHandler messageHandler, CommandHandler commandHandler)
+    public ClientHandler(Socket socket, int id, MessageHandler messageHandler)
             throws IOException {
         this.socket = socket;
         this.id = id;
         this.messageHandler = messageHandler;
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         out = new PrintWriter(socket.getOutputStream(), true);
-        this.commandHandler = commandHandler;
     }
 
     @Override
@@ -69,6 +64,7 @@ public class ClientHandler implements Runnable, Communicator {
      * terminates a connection to a server and closes the socket.
      *
      */
+    @Override
     public void terminate(){
         running = false;
         try {

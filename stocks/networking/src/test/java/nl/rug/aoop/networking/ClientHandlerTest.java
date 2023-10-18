@@ -1,6 +1,5 @@
 package nl.rug.aoop.networking;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.command.CommandHandler;
 
 import nl.rug.aoop.networking.Server.ClientHandler;
 import org.junit.jupiter.api.AfterEach;
@@ -50,9 +49,8 @@ public class ClientHandlerTest {
         Socket serverSideClientSocket = serverSocket.accept();
 
         MessageHandler mockMessageHandler = null;  // You can mock this if needed
-        CommandHandler mockCommandHandler = null;  // You can mock this if needed
 
-        ClientHandler clientHandler = new ClientHandler(serverSideClientSocket, 1, mockMessageHandler, mockCommandHandler);
+        ClientHandler clientHandler = new ClientHandler(serverSideClientSocket, 1, mockMessageHandler);
         Thread clientHandlerThread = new Thread(clientHandler);
         clientHandlerThread.start();
 

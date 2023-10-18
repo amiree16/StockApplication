@@ -2,7 +2,6 @@ package nl.rug.aoop.networking.Server;
 
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.command.CommandHandler;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -21,18 +20,15 @@ public class Server implements Runnable{
     private int id = 0;
     private ExecutorService service;
     private MessageHandler messageHandler; // not initialised
-    private final CommandHandler commandHandler;
-
     /**
      * Constructor method.
      * @param port port
-     * @param commandHandler commandHandler
      */
-    public Server(int port, CommandHandler commandHandler) throws IOException {
+
+    public Server(int port) throws IOException {
         serverSocket = new ServerSocket(port);
         this.port = port;
         this.service = Executors.newCachedThreadPool();
-        this.commandHandler = commandHandler;
     }
 
     public int getPort(){
@@ -48,7 +44,7 @@ public class Server implements Runnable{
                 Socket socket = this.serverSocket.accept();
                 //Every time we have a new connection, we create a new ClientHandler
                 log.info("New connection from client" + id);
-                ClientHandler clientHandler = new ClientHandler(socket, id, messageHandler, commandHandler);
+                ClientHandler clientHandler = new ClientHandler(socket, id, messageHandler);
                 this.service.submit(clientHandler); // submits with a thread pole and will start it
                 id++;
             } catch (IOException e) {

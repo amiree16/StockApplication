@@ -1,6 +1,8 @@
-package nl.rug.aoop.networking.Client;
+package nl.rug.aoop.messagequeue.Mains;
 
 import lombok.extern.slf4j.Slf4j;
+import nl.rug.aoop.networking.Client.Client;
+import nl.rug.aoop.networking.Client.MessageLogger;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;

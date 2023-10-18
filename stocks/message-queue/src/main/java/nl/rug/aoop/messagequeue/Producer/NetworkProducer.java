@@ -1,7 +1,7 @@
-package nl.rug.aoop.networking.Client;
+package nl.rug.aoop.messagequeue.Producer;
 
 import nl.rug.aoop.messagequeue.Message.Message;
-import nl.rug.aoop.messagequeue.Producer.MQProducer;
+import nl.rug.aoop.networking.Client.Client;
 
 /**
  * NetworkProducer class.

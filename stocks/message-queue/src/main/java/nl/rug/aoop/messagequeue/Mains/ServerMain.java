@@ -1,7 +1,7 @@
-package nl.rug.aoop.networking.Server;
+package nl.rug.aoop.messagequeue.Mains;
 
 import lombok.extern.slf4j.Slf4j;
-import nl.rug.aoop.command.CommandHandler;
+import nl.rug.aoop.networking.Server.Server;
 
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
@@ -18,10 +18,8 @@ public class ServerMain {
      */
     public static void main(String[] args){
         ExecutorService service = Executors.newCachedThreadPool();
-        CommandHandler commandHandler = new CommandHandler();
-        // register server commands
         try{
-            Server server = new Server(6200,commandHandler);
+            Server server = new Server(6200);
             log.info("Server started at port" + server.getPort());
             service.submit(server);
         } catch(IOException e){

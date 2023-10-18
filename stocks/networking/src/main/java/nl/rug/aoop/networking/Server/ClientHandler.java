@@ -51,9 +51,9 @@ public class ClientHandler implements Runnable, Communicator {
                     log.info("Client connection ended ( id : "+ id+ ")");
                     break; // else runs recursively
                 }
-
                 out.println(fromClient);
                 log.info("Received from client with id " + id + ": " + fromClient);
+                messageHandler.handleMessage(fromClient, this);
             } catch (IOException e) {
                 log.error("Error reading string from client ", id);
             }

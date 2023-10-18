@@ -2,8 +2,6 @@ package nl.rug.aoop.networking.Server;
 
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.networking.Client.MessageLogger;
-
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -25,6 +23,7 @@ public class Server implements Runnable{
     /**
      * Constructor method.
      * @param port port
+     * @param messageHandler messageHandler
      */
 
     public Server(int port, MessageHandler messageHandler) throws IOException {

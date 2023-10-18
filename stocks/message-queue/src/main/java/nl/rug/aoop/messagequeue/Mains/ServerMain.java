@@ -20,8 +20,8 @@ public class ServerMain {
     public static void main(String[] args){
         ExecutorService service = Executors.newCachedThreadPool();
         try{
-
-            Server server = new Server(6200, new MessageLogger()); // change message handler implementation to handle command
+            // change message handler implementation to handle command
+            Server server = new Server(6200, new MessageLogger());
             log.info("Server started at port" + server.getPort());
             service.submit(server);
         } catch(IOException e){

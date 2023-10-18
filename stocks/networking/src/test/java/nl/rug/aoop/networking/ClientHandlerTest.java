@@ -5,6 +5,7 @@ import nl.rug.aoop.networking.Server.ClientHandler;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -48,7 +49,7 @@ public class ClientHandlerTest {
     public void testClientHandlerInteraction() throws Exception {
         Socket serverSideClientSocket = serverSocket.accept();
 
-        MessageHandler mockMessageHandler = null;  // You can mock this if needed
+        MessageHandler mockMessageHandler = Mockito.mock(MessageHandler.class);;  // You can mock this if needed
 
         ClientHandler clientHandler = new ClientHandler(serverSideClientSocket, 1, mockMessageHandler);
         Thread clientHandlerThread = new Thread(clientHandler);

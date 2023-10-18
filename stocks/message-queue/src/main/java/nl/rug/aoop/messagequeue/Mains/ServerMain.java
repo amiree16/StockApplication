@@ -1,7 +1,10 @@
 package nl.rug.aoop.messagequeue.Mains;
 
 import lombok.extern.slf4j.Slf4j;
-import nl.rug.aoop.networking.Client.MessageLogger;
+import nl.rug.aoop.command.CommandHandler;
+import nl.rug.aoop.messagequeue.HandleCommand;
+import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
+import nl.rug.aoop.messagequeue.Producer.MqPutCommand;
 import nl.rug.aoop.networking.Server.Server;
 
 import java.io.IOException;
@@ -20,8 +23,14 @@ public class ServerMain {
     public static void main(String[] args){
         ExecutorService service = Executors.newCachedThreadPool();
         try{
+
+            ThreadSafeQueue queue = new ThreadSafeQueue();
+            CommandHandler commandHandler = new CommandHandler();
+            commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
+            HandleCommand handleCommand = new HandleCommand(commandHandler);
+
             // change message handler implementation to handle command
-            Server server = new Server(6200, new MessageLogger());
+            Server server = new Server(6200, handleCommand);
             log.info("Server started at port" + server.getPort());
             service.submit(server);
         } catch(IOException e){

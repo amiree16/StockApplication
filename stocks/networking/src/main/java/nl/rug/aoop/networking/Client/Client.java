@@ -26,19 +26,13 @@ public class Client implements Runnable, Communicator {
     private PrintWriter out;
     private boolean running = false;
     private boolean connected = false;
-    private MessageHandler messageHandler;
-    private Communicator communicator;
 
     /**
      * Constructor method.
      * @param address address
-     * @param messageHandler messageHandler
-     *
      */
-    public Client(InetSocketAddress address, MessageHandler messageHandler) throws IOException {
+    public Client(InetSocketAddress address) throws IOException {
         this.address = address;
-        this.messageHandler = messageHandler;
-        this.communicator = communicator;
         initSocket(address);
     }
 
@@ -75,7 +69,6 @@ public class Client implements Runnable, Communicator {
                 //capture input from the user
                 //send it to the server
                 sendMessages(fromServer);
-
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);
             }

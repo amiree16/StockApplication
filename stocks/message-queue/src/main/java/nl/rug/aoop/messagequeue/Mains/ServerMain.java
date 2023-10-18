@@ -1,6 +1,7 @@
 package nl.rug.aoop.messagequeue.Mains;
 
 import lombok.extern.slf4j.Slf4j;
+import nl.rug.aoop.networking.Client.MessageLogger;
 import nl.rug.aoop.networking.Server.Server;
 
 import java.io.IOException;
@@ -19,7 +20,8 @@ public class ServerMain {
     public static void main(String[] args){
         ExecutorService service = Executors.newCachedThreadPool();
         try{
-            Server server = new Server(6200);
+
+            Server server = new Server(6200, new MessageLogger()); // change message handler implementation to handle command
             log.info("Server started at port" + server.getPort());
             service.submit(server);
         } catch(IOException e){

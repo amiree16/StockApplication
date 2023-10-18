@@ -1,8 +1,7 @@
 package nl.rug.aoop.messagequeue.Mains;
 
 import lombok.extern.slf4j.Slf4j;
-import nl.rug.aoop.networking.Client.Client;
-import nl.rug.aoop.networking.Client.MessageLogger;
+import nl.rug.aoop.networking.Client.*;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -21,7 +20,7 @@ public class ClientMain {
     public static void main(String[] args){
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try{
-            Client client = new Client(new InetSocketAddress("localhost", 6200), new MessageLogger());
+            Client client = new Client(new InetSocketAddress("localhost", 6200));
             // This will run your client in a new thread
             log.info("Client connected to server");
             client.run();

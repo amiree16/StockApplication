@@ -1,5 +1,8 @@
 package nl.rug.aoop.messagequeue;
 
+import nl.rug.aoop.messagequeue.Message.Message;
+import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
+import nl.rug.aoop.messagequeue.Producer.Producer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

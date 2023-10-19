@@ -1,4 +1,6 @@
-package nl.rug.aoop.messagequeue;
+package nl.rug.aoop.messagequeue.Producer;
+
+import nl.rug.aoop.messagequeue.Message.Message;
 
 /**
  * MQProducer interface should  be able to put().

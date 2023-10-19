@@ -1,6 +1,10 @@
 package nl.rug.aoop.messagequeue;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import nl.rug.aoop.messagequeue.Consumer.Consumer;
+import nl.rug.aoop.messagequeue.Message.Message;
+import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

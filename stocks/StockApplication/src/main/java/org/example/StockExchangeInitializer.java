@@ -22,7 +22,7 @@ public class StockExchangeInitializer implements StockExchangeDataModel, MQConsu
         ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
         mapper.findAndRegisterModules();
         try{
-            YamlLoader yamlLoader = new YamlLoader(Path.of("C:\\Users\\Amir\\Desktop\\2023_Team_064\\stocks\\StockApplication\\src\\main\\resources\\stocks.yaml"));
+            YamlLoader yamlLoader = new YamlLoader(Path.of("stocks/StockApplication/src/main/resources/stocks.yaml"));
             StockWrapper stockWrapper = yamlLoader.load(StockWrapper.class);
             Map<String, Stock> stockMap = stockWrapper.getStocks();
             if(stockMap != null){

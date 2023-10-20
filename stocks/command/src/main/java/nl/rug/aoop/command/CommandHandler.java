@@ -1,5 +1,6 @@
 package nl.rug.aoop.command;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import java.util.HashMap;
 import java.util.Map;
@@ -8,6 +9,7 @@ import java.util.Map;
  * CommandHandler class.
  */
 @Slf4j
+@Getter
 public class CommandHandler{
     private Map<String, Command> commandMap;
     /**

@@ -21,10 +21,6 @@ public class Server implements Runnable{
     private ExecutorService service;
     private MessageHandler messageHandler;
 
-    public int getId() {
-        return id;
-    }
-
     /**
      * Constructor method.
      * @param port port
@@ -40,6 +36,10 @@ public class Server implements Runnable{
 
     public int getPort(){
         return this.serverSocket.getLocalPort();
+    }
+
+    public int getId() {
+        return id;
     }
 
     @Override

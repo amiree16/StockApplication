@@ -1,23 +1,62 @@
 package org.example;
 
-// other imports...
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import nl.rug.aoop.messagequeue.Consumer.MQConsumer;
+import nl.rug.aoop.messagequeue.Message.Message;
+import nl.rug.aoop.model.StockDataModel;
+import nl.rug.aoop.model.StockExchangeDataModel;
+import nl.rug.aoop.model.TraderDataModel;
+import nl.rug.aoop.util.YamlLoader;
 
-import org.yaml.snakeyaml.Yaml;
-import org.yaml.snakeyaml.constructor.Constructor;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
-import java.io.FileNotFoundException;
-import java.io.InputStream;
+public class StockExchangeInitializer implements StockExchangeDataModel, MQConsumer {
+    private List<Stock> listOfStocks;
 
-public class StockExchangeInitializer {
-
-    // Change the parameter from String to InputStream
-    public StockList loadYamlData(InputStream yamlStream) throws FileNotFoundException {
-        if (yamlStream == null) {
-            throw new FileNotFoundException("YAML file not provided");
+    public StockExchangeInitializer() {
+        listOfStocks = new ArrayList<>();
+        ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        mapper.findAndRegisterModules();
+        try{
+            YamlLoader yamlLoader = new YamlLoader(Path.of("C:\\Users\\Amir\\Desktop\\2023_Team_064\\stocks\\StockApplication\\src\\main\\resources\\stocks.yaml"));
+            StockWrapper stockWrapper = yamlLoader.load(StockWrapper.class);
+            Map<String, Stock> stockMap = stockWrapper.getStocks();
+            if(stockMap != null){
+                listOfStocks.addAll(stockMap.values());
+            }
+        }catch (Exception e) {
+            e.printStackTrace();
         }
-
-        Yaml yaml = new Yaml(new Constructor(StockList.class));
-        // Load YAML data from the provided InputStream
-        return yaml.load(yamlStream);
     }
+
+    @Override
+    public StockDataModel getStockByIndex(int index) {
+        return listOfStocks.get(index);
+    }
+
+    @Override
+    public int getNumberOfStocks() {
+        return listOfStocks.size();
+    }
+
+    @Override
+    public TraderDataModel getTraderByIndex(int index) {
+        return null;
+    }
+
+    @Override
+    public int getNumberOfTraders() {
+        return 0;
+    }
+
+    @Override
+    public Message poll() {
+        return null;
+    }
+
+
 }

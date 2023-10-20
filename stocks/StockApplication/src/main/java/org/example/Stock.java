@@ -1,18 +1,26 @@
 package org.example; // Change this to your actual package name
 
+import nl.rug.aoop.model.StockDataModel;
+
 import java.math.BigDecimal;
 
-public class Stock {
+public class Stock implements StockDataModel {
     private String symbol;
     private String name;
     private long sharesOutstanding;
     private double initialPrice;
+    private int index;
 
     // No-args constructor
     public Stock() {
     }
 
     // Getters and setters
+
+
+    public int getIndex() {
+        return index;
+    }
 
     public String getSymbol() {
         return symbol;
@@ -32,6 +40,16 @@ public class Stock {
 
     public long getSharesOutstanding() {
         return sharesOutstanding;
+    }
+
+    @Override
+    public double getMarketCap() {
+        return sharesOutstanding*initialPrice;
+    }
+
+    @Override
+    public double getPrice() {
+        return initialPrice;
     }
 
     public void setSharesOutstanding(long sharesOutstanding) {

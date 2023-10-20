@@ -6,14 +6,8 @@ import nl.rug.aoop.initialization.SimpleViewFactory;
 import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.messagequeue.Producer.MqPutCommand;
-import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.networking.Server.Server;
-import org.yaml.snakeyaml.Yaml;
-import org.yaml.snakeyaml.constructor.Constructor;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
 import java.io.FileNotFoundException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -49,10 +43,10 @@ public class Main {
 
             // Load the YAML configuration\
             try {
-                StockApp stockApp = new StockApp();
+                StockExchangeInitializer stockExchangeInitializer = new StockExchangeInitializer();
                 // Create and display the view
                 SimpleViewFactory simpleViewFactory = new SimpleViewFactory();
-                simpleViewFactory.createView(stockApp);
+                simpleViewFactory.createView(stockExchangeInitializer);
 
             } catch (Exception e) { // other exceptions...
                 log.error("Could not start application", e);

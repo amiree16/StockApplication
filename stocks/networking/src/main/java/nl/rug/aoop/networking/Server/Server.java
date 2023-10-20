@@ -20,6 +20,11 @@ public class Server implements Runnable{
     private int id = 0;
     private ExecutorService service;
     private MessageHandler messageHandler;
+
+    public int getId() {
+        return id;
+    }
+
     /**
      * Constructor method.
      * @param port port

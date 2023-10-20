@@ -27,7 +27,6 @@ public class YamlLoader {
      * The path to the yaml file (including the file name + extension itself).
      */
     private final Path path;
-
     /**
      * Creates a new loader for a specified path.
      *

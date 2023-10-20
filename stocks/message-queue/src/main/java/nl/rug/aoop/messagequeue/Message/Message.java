@@ -11,13 +11,9 @@ import lombok.Getter;
  */
 @Getter
 public class Message implements Comparable<Message> {
-    private final String header;
+    private final  String header;
     private final String body;
     private final LocalDateTime timestamp;
-    private static final Gson GSON = new GsonBuilder()
-            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
-            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
-            .create();
 
     /**
      * Constructor method.
@@ -52,6 +48,10 @@ public class Message implements Comparable<Message> {
      * @return json
      */
     public String toJson(){
+        Gson GSON = new GsonBuilder()
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
+                .create();
         return GSON.toJson(this);
     }
 
@@ -61,6 +61,10 @@ public class Message implements Comparable<Message> {
      * @return message
      */
     public static Message fromJson(String json){
+        Gson GSON = new GsonBuilder()
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeSerializer())
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeDeserializer())
+                .create();
         return GSON.fromJson(json, Message.class);
     }
 

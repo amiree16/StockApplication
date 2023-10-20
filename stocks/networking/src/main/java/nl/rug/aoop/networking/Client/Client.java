@@ -66,9 +66,6 @@ public class Client implements Runnable, Communicator {
                     terminate();
                     break;
                 }
-                //capture input from the user
-                //send it to the server
-                sendMessages(fromServer);
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);
             }

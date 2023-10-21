@@ -1,7 +1,16 @@
 package org.example;
+
 import lombok.extern.slf4j.Slf4j;
+
+/**
+ * main class.
+ */
 @Slf4j
 public class Main {
+    /**
+     * main method.
+     * @param args args
+     */
     public static void main(String[] args) {
         StockApp stockApp = new StockApp();
     }

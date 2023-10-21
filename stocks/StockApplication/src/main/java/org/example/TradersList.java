@@ -1,8 +1,10 @@
 package org.example;
 
 import java.util.List;
-import java.util.Map;
 
+/**
+ * TradersList class.
+ */
 public class TradersList {
     private List<Trader> traders;
 

@@ -32,6 +32,7 @@ public class YamlLoader {
      *
      * @param path The path to the yaml file (including the file name + extension itself).
      */
+
     public YamlLoader(Path path) {
         this.path = path;
     }

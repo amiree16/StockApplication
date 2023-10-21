@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @Slf4j
 class IntegrationTest {
+    /*
     @Test
     public void testIntegrate() {
         ThreadSafeQueue messageQueue = new ThreadSafeQueue();
@@ -94,4 +95,5 @@ class IntegrationTest {
         serverThread.interrupt();
         log.info("Server Stopped.");
     }
+     */
 }

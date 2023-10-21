@@ -2,6 +2,9 @@ package org.example;
 
 import java.util.Map;
 
+/**
+ * StockWrapper class.
+ */
 public class StockWrapper {
     private Map<String, Stock> stocks;
 

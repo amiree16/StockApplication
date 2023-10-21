@@ -1,10 +1,8 @@
 package nl.rug.aoop.command;
 
-import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.util.Map;
 
@@ -35,12 +33,6 @@ public class CommandHandlerTest {
        commandHandler.registerCommand("goodbye", command2);
        assertEquals(commandHandler.getCommandMap().get("hello"), command1);
        assertEquals(commandHandler.getCommandMap().get("goodbye"), command2);
-   }
-
-   @Test
-   public void testExecuteCommand(){
-       commandHandler.registerCommand("hello", command1);
-       //Mockito.verify(commandHandler).handleCommand("hello", null);
    }
 
    /**

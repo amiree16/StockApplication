@@ -4,6 +4,9 @@ import nl.rug.aoop.command.Command;
 
 import java.util.Map;
 
+/**
+ * BuyStock class.
+ */
 public class BuyStock implements Command {
 
     @Override

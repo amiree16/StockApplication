@@ -10,6 +10,9 @@ import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * Stock app.
+ */
 @Slf4j
 public class StockApp {
     private ExecutorService service;
@@ -20,7 +23,11 @@ public class StockApp {
     private StockExchange stockExchange;
     private SimpleViewFactory simpleViewFactory;
     private int id;
-    public StockApp () {
+
+    /**
+     * constructor method.
+     */
+    public StockApp(){
         service = Executors.newCachedThreadPool();
         queue = new ThreadSafeQueue();
         commandHandler = new CommandHandler();
@@ -43,9 +50,13 @@ public class StockApp {
         simpleViewFactory = new SimpleViewFactory();
         simpleViewFactory.createView(stockExchange);
     }
+
+    /**
+     * start method.
+     */
     public void start(){
        while(server.isRunning()){
-           id = server.getId();
+           //id = server.getId();
        }
     }
 }

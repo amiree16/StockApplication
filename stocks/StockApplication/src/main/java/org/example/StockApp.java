@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.command.CommandHandler;
 import nl.rug.aoop.initialization.SimpleViewFactory;
 import nl.rug.aoop.messagequeue.HandleCommand;
+import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.networking.Server.Server;
 import java.io.IOException;
@@ -16,7 +17,7 @@ import java.util.concurrent.Executors;
 @Slf4j
 public class StockApp {
     private ExecutorService service;
-    private ThreadSafeQueue queue;
+    private MessageQueue queue;
     private CommandHandler commandHandler;
     private HandleCommand handleCommand;
     private Server server;

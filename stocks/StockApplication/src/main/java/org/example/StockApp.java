@@ -19,6 +19,7 @@ public class StockApp {
     private Server server;
     private StockExchange stockExchange;
     private SimpleViewFactory simpleViewFactory;
+    private int id;
     public StockApp () {
         service = Executors.newCachedThreadPool();
         queue = new ThreadSafeQueue();
@@ -43,9 +44,9 @@ public class StockApp {
         simpleViewFactory.createView(stockExchange);
     }
     public void start(){
-        while(server.isRunning()){
-            queue.dequeue();
-        }
+       while(server.isRunning()){
+           id = server.getId();
+       }
     }
 }
 

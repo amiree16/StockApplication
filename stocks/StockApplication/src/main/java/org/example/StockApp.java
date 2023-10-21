@@ -49,18 +49,15 @@ public class StockApp {
         } catch (IOException e) {
             log.error("Could not start application");
         }
-
-
-
     }
 
     /**
      * start method.
      */
     public void start(){
-       while(server.isRunning()){
-           //id = server.getId();
-       }
+        while(server.isRunning()){
+            id = server.getId();
+        }
     }
 }
 

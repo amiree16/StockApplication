@@ -3,29 +3,32 @@ package org.example;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import nl.rug.aoop.messagequeue.Consumer.MQConsumer;
-import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.model.StockDataModel;
 import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.model.TraderDataModel;
 import nl.rug.aoop.util.YamlLoader;
-
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * StockExchange class.
+ */
 public class StockExchange implements StockExchangeDataModel {
     private List<Stock> listOfStocks;
-
     private List<Trader> listOfTraders;
 
+    /**
+     * constructor method.
+     */
     public StockExchange() {
         listOfStocks = new ArrayList<>();
         ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
         mapper.findAndRegisterModules();
         try{
-            YamlLoader yamlLoader = new YamlLoader(Path.of("stocks/StockApplication/src/main/resources/stocks.yaml"));
+            YamlLoader yamlLoader =
+                    new YamlLoader(Path.of("stocks/StockApplication/src/main/resources/stocks.yaml"));
             StockWrapper stockWrapper = yamlLoader.load(StockWrapper.class);
             Map<String, Stock> stockMap = stockWrapper.getStocks();
             if(stockMap != null){
@@ -35,7 +38,8 @@ public class StockExchange implements StockExchangeDataModel {
             e.printStackTrace();
         }
         listOfTraders = new ArrayList<>();
-        //YamlLoader yamlLoader = new YamlLoader(Path.of("stocks/StockApplication/src/main/resources/data/traders.yaml"))
+        //YamlLoader yamlLoader = new YamlLoader
+        // (Path.of("stocks/StockApplication/src/main/resources/data/traders.yaml"))
         try {
             // Read the traders.yaml file into a List of Trader objects
             List<Trader> traders = mapper.readValue(
@@ -47,7 +51,6 @@ public class StockExchange implements StockExchangeDataModel {
             e.printStackTrace();
         }
     }
-
 
     @Override
     public StockDataModel getStockByIndex(int index) {

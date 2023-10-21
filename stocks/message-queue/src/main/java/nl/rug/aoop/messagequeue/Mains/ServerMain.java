@@ -1,13 +1,10 @@
 package nl.rug.aoop.messagequeue.Mains;
 
 import lombok.extern.slf4j.Slf4j;
-import nl.rug.aoop.command.CommandHandler;
 import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.messagequeue.QueueCommands.MqProducerCommandHandler;
-import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import nl.rug.aoop.networking.Server.Server;
-
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

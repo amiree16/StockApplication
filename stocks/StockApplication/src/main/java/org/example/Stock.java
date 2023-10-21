@@ -2,8 +2,9 @@ package org.example; // Change this to your actual package name
 
 import nl.rug.aoop.model.StockDataModel;
 
-import java.math.BigDecimal;
-
+/**
+ * Stock class.
+ */
 public class Stock implements StockDataModel {
     private String symbol;
     private String name;
@@ -11,7 +12,9 @@ public class Stock implements StockDataModel {
     private double price;
     private int index;
 
-    // No-args constructor
+    /**
+     * constructor method.
+     */
     public Stock() {
     }
 

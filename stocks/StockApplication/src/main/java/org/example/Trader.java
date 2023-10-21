@@ -1,24 +1,38 @@
 package org.example;
-import nl.rug.aoop.model.TraderDataModel;
 
+import nl.rug.aoop.model.TraderDataModel;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
+/**
+ * Trader class.
+ */
 public class Trader implements TraderDataModel {
     private String id;
     private String name;
     private double funds;
     private StockPortfolio stockPortfolio;
 
-    // Constructor
+    /**
+     * Constructor method.
+     */
     public Trader() {
 
     }
+
+    /**
+     * getStockPortfolio method.
+     * @return stockPortfolio
+     */
     public StockPortfolio getStockPortfolio() {
         return stockPortfolio;
     }
+
+    /**
+     * setStockPortfolio method.
+     * @param stockPortfolio stockPortfolio
+     */
     public void setStockPortfolio(StockPortfolio stockPortfolio) {
         this.stockPortfolio = stockPortfolio;
     }
@@ -57,8 +71,6 @@ public class Trader implements TraderDataModel {
     public void setFunds(double funds) {
         this.funds = funds;
     }
-
-
 
     // Other methods like 'buyStock', 'sellStock' could be implemented here depending on your logic
 

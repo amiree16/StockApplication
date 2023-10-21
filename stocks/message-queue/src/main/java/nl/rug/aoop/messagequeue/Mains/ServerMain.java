@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.command.CommandHandler;
 import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
+import nl.rug.aoop.messagequeue.QueueCommands.MqProducerCommandHandler;
 import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import nl.rug.aoop.networking.Server.Server;
 
@@ -23,11 +24,9 @@ public class ServerMain {
     public static void main(String[] args){
         ExecutorService service = Executors.newCachedThreadPool();
         try{
-
             ThreadSafeQueue queue = new ThreadSafeQueue();
-            CommandHandler commandHandler = new CommandHandler();
-            commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
-            HandleCommand handleCommand = new HandleCommand(commandHandler);
+            MqProducerCommandHandler commandHandler = new MqProducerCommandHandler(queue);
+            HandleCommand handleCommand = new HandleCommand(commandHandler.createCommandHandler());
 
             // change message handler implementation to handle command
             Server server = new Server(6200, handleCommand);

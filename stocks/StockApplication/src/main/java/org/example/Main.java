@@ -5,7 +5,7 @@ import nl.rug.aoop.command.CommandHandler;
 import nl.rug.aoop.initialization.SimpleViewFactory;
 import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
-import nl.rug.aoop.messagequeue.Producer.MqPutCommand;
+import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import nl.rug.aoop.networking.Server.Server;
 
 import java.io.FileNotFoundException;

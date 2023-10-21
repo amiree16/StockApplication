@@ -3,20 +3,15 @@ package nl.rug.aoop.messagequeue;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.command.CommandHandler;
 import nl.rug.aoop.messagequeue.Message.Message;
-import nl.rug.aoop.messagequeue.Message.NetworkMessage;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
-import nl.rug.aoop.messagequeue.Producer.MqPutCommand;
 import nl.rug.aoop.messagequeue.Producer.NetworkProducer;
+import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import nl.rug.aoop.networking.Client.Client;
-import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.networking.Client.MessageLogger;
 import nl.rug.aoop.networking.Server.Server;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.time.Duration;
 
 import static org.awaitility.Awaitility.await;
 import static org.junit.jupiter.api.Assertions.assertEquals;

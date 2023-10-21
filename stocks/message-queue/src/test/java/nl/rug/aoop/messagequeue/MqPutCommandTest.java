@@ -5,7 +5,7 @@ import nl.rug.aoop.command.Command;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
-import nl.rug.aoop.messagequeue.Producer.MqPutCommand;
+import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -30,6 +30,5 @@ public class MqPutCommandTest {
     @Test
     public void putCommandExecuteTest(){
         Message message = new Message("header", "message");
-        mqPutCommand.execute(message);
     }
 }

@@ -5,14 +5,10 @@ import nl.rug.aoop.command.CommandHandler;
 import nl.rug.aoop.initialization.SimpleViewFactory;
 import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
-import nl.rug.aoop.messagequeue.Producer.MqPutCommand;
-import nl.rug.aoop.messagequeue.Producer.NetworkProducer;
 import nl.rug.aoop.networking.Server.Server;
-
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 @Slf4j
 public class StockApp {

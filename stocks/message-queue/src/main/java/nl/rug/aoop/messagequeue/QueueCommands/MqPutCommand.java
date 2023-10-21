@@ -1,6 +1,5 @@
 package nl.rug.aoop.messagequeue.QueueCommands;
 
-import nl.rug.aoop.command.Command;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 

@@ -1,5 +1,6 @@
 package org.example;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import nl.rug.aoop.messagequeue.Consumer.MQConsumer;
@@ -14,10 +15,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class StockExchangeInitializer implements StockExchangeDataModel, MQConsumer {
+public class StockExchange implements StockExchangeDataModel {
     private List<Stock> listOfStocks;
 
-    public StockExchangeInitializer() {
+    private List<Trader> listOfTraders;
+
+    public StockExchange() {
         listOfStocks = new ArrayList<>();
         ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
         mapper.findAndRegisterModules();
@@ -31,7 +34,20 @@ public class StockExchangeInitializer implements StockExchangeDataModel, MQConsu
         }catch (Exception e) {
             e.printStackTrace();
         }
+        listOfTraders = new ArrayList<>();
+        //YamlLoader yamlLoader = new YamlLoader(Path.of("stocks/StockApplication/src/main/resources/data/traders.yaml"))
+        try {
+            // Read the traders.yaml file into a List of Trader objects
+            List<Trader> traders = mapper.readValue(
+                    Path.of("stocks/StockApplication/src/main/resources/data/traders.yaml").toFile(),
+                    new TypeReference<List<Trader>>() {}
+            );
+            listOfTraders.addAll(traders); // Add all traders from the file to your list
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
+
 
     @Override
     public StockDataModel getStockByIndex(int index) {
@@ -45,18 +61,11 @@ public class StockExchangeInitializer implements StockExchangeDataModel, MQConsu
 
     @Override
     public TraderDataModel getTraderByIndex(int index) {
-        return null;
+        return listOfTraders.get(index);
     }
 
     @Override
     public int getNumberOfTraders() {
-        return 0;
+        return listOfTraders.size();
     }
-
-    @Override
-    public Message poll() {
-        return null;
-    }
-
-
 }

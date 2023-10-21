@@ -1,0 +1,74 @@
+package org.example;
+import nl.rug.aoop.model.TraderDataModel;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+
+public class Trader implements TraderDataModel {
+    private String id;
+    private String name;
+    private double funds;
+    private StockPortfolio stockPortfolio;
+
+    // Constructor
+    public Trader() {
+
+    }
+    public StockPortfolio getStockPortfolio() {
+        return stockPortfolio;
+    }
+    public void setStockPortfolio(StockPortfolio stockPortfolio) {
+        this.stockPortfolio = stockPortfolio;
+    }
+
+    // Getters and setters
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public double getFunds() {
+        return funds;
+    }
+
+    // Overriding the getOwnedStocks method
+    @Override
+    public List<String> getOwnedStocks() {
+        if (stockPortfolio != null && stockPortfolio.getOwnedShares() != null) {
+            return new ArrayList<>(stockPortfolio.getOwnedShares().keySet());
+        }
+        return Collections.emptyList();
+    }
+
+    public void setFunds(double funds) {
+        this.funds = funds;
+    }
+
+
+
+    // Other methods like 'buyStock', 'sellStock' could be implemented here depending on your logic
+
+    @Override
+    public String toString() {
+        return "Trader{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", funds=" + funds +
+                ", stockPortfolio=" + stockPortfolio +
+                '}';
+    }
+}

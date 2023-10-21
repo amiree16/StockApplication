@@ -7,6 +7,8 @@ import nl.rug.aoop.model.StockDataModel;
 import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.model.TraderDataModel;
 import nl.rug.aoop.util.YamlLoader;
+
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +36,7 @@ public class StockExchange implements StockExchangeDataModel {
             if(stockMap != null){
                 listOfStocks.addAll(stockMap.values());
             }
-        }catch (Exception e) {
+        }catch (IOException e) {
             e.printStackTrace();
         }
         listOfTraders = new ArrayList<>();
@@ -47,7 +49,7 @@ public class StockExchange implements StockExchangeDataModel {
                     new TypeReference<List<Trader>>() {}
             );
             listOfTraders.addAll(traders); // Add all traders from the file to your list
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }

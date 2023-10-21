@@ -39,16 +39,18 @@ public class StockApp {
         server = null;
         try {
             server = new Server(6200, handleCommand);
+            log.info("Server started at port " + server.getPort());
+            service.submit(server);
+            stockExchange = new StockExchange();
+            // Create and display the view
+            simpleViewFactory = new SimpleViewFactory();
+            simpleViewFactory.createView(stockExchange);
         } catch (IOException e) {
             log.error("Could not start application");
         }
-        log.info("Server started at port " + server.getPort());
-        service.submit(server);
 
-        stockExchange = new StockExchange();
-        // Create and display the view
-        simpleViewFactory = new SimpleViewFactory();
-        simpleViewFactory.createView(stockExchange);
+
+
     }
 
     /**

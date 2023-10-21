@@ -8,7 +8,7 @@ public class Stock implements StockDataModel {
     private String symbol;
     private String name;
     private long sharesOutstanding;
-    private double initialPrice;
+    private double price;
     private int index;
 
     // No-args constructor
@@ -16,11 +16,6 @@ public class Stock implements StockDataModel {
     }
 
     // Getters and setters
-
-
-    public int getIndex() {
-        return index;
-    }
 
     public String getSymbol() {
         return symbol;
@@ -44,12 +39,12 @@ public class Stock implements StockDataModel {
 
     @Override
     public double getMarketCap() {
-        return sharesOutstanding*initialPrice;
+        return sharesOutstanding*price;
     }
 
     @Override
     public double getPrice() {
-        return initialPrice;
+        return price;
     }
 
     public void setSharesOutstanding(long sharesOutstanding) {
@@ -57,10 +52,10 @@ public class Stock implements StockDataModel {
     }
 
     public double getInitialPrice() {
-        return initialPrice;
+        return price;
     }
 
     public void setInitialPrice(Double initialPrice) {
-        this.initialPrice = initialPrice;
+        this.price = initialPrice;
     }
 }

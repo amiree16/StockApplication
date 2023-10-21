@@ -1,0 +1,18 @@
+package org.example;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.Map;
+
+public class StockPortfolio {
+    @JsonProperty("ownedShares")
+    private Map<String, Integer> ownedShares;
+
+    public Map<String, Integer> getOwnedShares() {
+        return ownedShares;
+    }
+
+    public void setOwnedShares(Map<String, Integer> ownedShares) {
+        this.ownedShares = ownedShares;
+    }
+}

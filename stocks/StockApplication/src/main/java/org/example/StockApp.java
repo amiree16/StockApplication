@@ -7,6 +7,9 @@ import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.networking.Server.Server;
+import org.example.StockCommands.BuyStock;
+import org.example.StockCommands.StockApplicationCommandHandler;
+
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -31,8 +34,8 @@ public class StockApp {
     public StockApp(){
         service = Executors.newCachedThreadPool();
         queue = new ThreadSafeQueue();
-        commandHandler = new CommandHandler();
-        commandHandler.registerCommand("Buy", new BuyStock());
+        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler();
+        commandHandler = stockApplicationCommandHandler.createCommandHandler();
         handleCommand = new HandleCommand(commandHandler);
         //NetworkProducer networkProducer = new NetworkProducer();
 

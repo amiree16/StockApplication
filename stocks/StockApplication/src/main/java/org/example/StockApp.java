@@ -7,9 +7,7 @@ import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.networking.Server.Server;
-import org.example.StockCommands.BuyStock;
 import org.example.StockCommands.StockApplicationCommandHandler;
-
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

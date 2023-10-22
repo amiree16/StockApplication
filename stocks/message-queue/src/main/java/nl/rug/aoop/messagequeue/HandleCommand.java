@@ -27,7 +27,7 @@ public class HandleCommand implements MessageHandler {
     }
 
     @Override
-    public void handleMessage(String message, Communicator communicator) {
+    public void handleMessage(String message, Communicator communicator) { // Dodgy
         log.info("Got message: " + message);
 
         Message message1 = fromJson(message);

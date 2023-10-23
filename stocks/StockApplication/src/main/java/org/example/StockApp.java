@@ -9,6 +9,8 @@ import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.networking.Server.Server;
 import org.example.StockCommands.StockApplicationCommandHandler;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -32,7 +34,8 @@ public class StockApp {
     public StockApp(){
         service = Executors.newCachedThreadPool();
         queue = new ThreadSafeQueue();
-        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(new StockList()); // stock list to add
+        List <Stock> stockList = new ArrayList<>();
+        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(stockList); // stock list to add
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
         handleCommand = new HandleCommand(commandHandler);
         //NetworkProducer networkProducer = new NetworkProducer();

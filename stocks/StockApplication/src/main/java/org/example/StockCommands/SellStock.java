@@ -1,8 +1,8 @@
 package org.example.StockCommands;
 
 import org.example.Stock;
-import org.example.StockList;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -12,7 +12,7 @@ public class SellStock extends AbstractStockCommand{
     /**
      * Constructor method.
      */
-    public SellStock(StockList stock){
+    public SellStock(List<Stock> stock){
         super(stock);
     }
 

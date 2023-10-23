@@ -2,17 +2,18 @@ package org.example.StockCommands;
 
 import nl.rug.aoop.command.Command;
 import org.example.Stock;
-import org.example.StockList;
+
+import java.util.List;
 
 /**
  * AbstractStockCommand class.
  */
 public abstract class AbstractStockCommand implements Command {
-    private StockList stockList;
+    private List<Stock> stockList;
     /**
      * Constructor method.
      */
-    public AbstractStockCommand(StockList stockList){
+    public AbstractStockCommand(List<Stock> stockList){
         this.stockList = stockList;
     }
 }

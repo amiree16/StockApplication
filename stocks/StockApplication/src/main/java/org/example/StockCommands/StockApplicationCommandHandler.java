@@ -3,17 +3,18 @@ package org.example.StockCommands;
 import nl.rug.aoop.command.AbstractCommandHandlerFactory;
 import nl.rug.aoop.command.CommandHandler;
 import org.example.Stock;
-import org.example.StockList;
+
+import java.util.List;
 
 /**
  * StockApplicationCommandHandler class.
  */
 public class StockApplicationCommandHandler implements AbstractCommandHandlerFactory {
-    private StockList stockList;
+    private List<Stock> stockList;
     /**
      * Constructor method.
      */
-    public StockApplicationCommandHandler(StockList stockList){
+    public StockApplicationCommandHandler(List<Stock> stockList){
         this.stockList = stockList;
     }
 

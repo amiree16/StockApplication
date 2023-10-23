@@ -1,11 +1,10 @@
 package org.example;
 
 public abstract class Observer {
-    private Object Subject;
+    private Object subject;
 
-    public Observer(Object Subject){
-
+    public Observer(Object subject){
+        this.subject = subject;
     }
-
     public abstract void update();
 }

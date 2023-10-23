@@ -1,4 +1,4 @@
-package org.example;
+package rug.nl.aoop.stockapplication;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;

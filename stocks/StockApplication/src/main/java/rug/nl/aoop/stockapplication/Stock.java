@@ -1,4 +1,4 @@
-package org.example; // Change this to your actual package name
+package rug.nl.aoop.stockapplication; // Change this to your actual package name
 
 import nl.rug.aoop.model.StockDataModel;
 

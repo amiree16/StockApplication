@@ -1,8 +1,8 @@
-package org.example.StockCommands;
+package rug.nl.aoop.stockapplication.StockCommands;
 
 import nl.rug.aoop.command.AbstractCommandHandlerFactory;
 import nl.rug.aoop.command.CommandHandler;
-import org.example.Stock;
+import rug.nl.aoop.stockapplication.Stock;
 
 import java.util.List;
 

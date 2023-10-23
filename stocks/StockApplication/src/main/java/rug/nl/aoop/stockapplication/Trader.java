@@ -1,4 +1,4 @@
-package org.example;
+package rug.nl.aoop.stockapplication;
 
 import nl.rug.aoop.model.TraderDataModel;
 import java.util.ArrayList;

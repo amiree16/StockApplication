@@ -1,19 +1,19 @@
-package org.example.StockCommands;
+package rug.nl.aoop.stockapplication.StockCommands;
 
-import org.example.Stock;
+import rug.nl.aoop.stockapplication.Stock;
 
 import java.util.List;
 import java.util.Map;
 
 /**
- * Sell Stock class.
+ * BuyStock class.
  */
-public class SellStock extends AbstractStockCommand{
+public class BuyStock extends AbstractStockCommand {
     /**
      * Constructor method.
      */
-    public SellStock(List<Stock> stock){
-        super(stock);
+    public BuyStock(List<Stock> stockList){
+        super(stockList);
     }
 
     /**

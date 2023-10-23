@@ -1,4 +1,4 @@
-package org.example;
+package nl.rug.aoop.traderapplication;
 
 public abstract class Observer {
     private Object subject;

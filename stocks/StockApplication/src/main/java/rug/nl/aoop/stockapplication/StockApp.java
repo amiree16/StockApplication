@@ -1,4 +1,4 @@
-package org.example;
+package rug.nl.aoop.stockapplication;
 
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.command.CommandHandler;
@@ -7,7 +7,7 @@ import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.networking.Server.Server;
-import org.example.StockCommands.StockApplicationCommandHandler;
+import rug.nl.aoop.stockapplication.StockCommands.StockApplicationCommandHandler;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

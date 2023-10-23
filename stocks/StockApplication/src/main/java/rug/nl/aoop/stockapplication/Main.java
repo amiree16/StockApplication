@@ -1,4 +1,4 @@
-package org.example;
+package rug.nl.aoop.stockapplication;
 
 import lombok.extern.slf4j.Slf4j;
 

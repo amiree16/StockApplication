@@ -1,0 +1,52 @@
+package nl.rug.aoop.traderapplication;
+
+import rug.nl.aoop.stockapplication.Stock;
+import rug.nl.aoop.stockapplication.Trader;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class TradeStrategy {
+    private List<Stock> stocks;
+
+    private Trader trader;
+
+    public TradeStrategy(List<Stock> stocks, Trader trader){
+        this.stocks = stocks;
+        this.trader = trader;
+    }
+
+    public Map<String, Object> generateTradeStrategy(){
+        Map<String, Object> randomTradeStrategy = new HashMap<>();
+
+        String command = randomCommand();
+        Stock stock = randomStock();
+        double amount = randomAmount();
+
+        randomTradeStrategy.put("command", command);
+        randomTradeStrategy.put("stock", stock);
+        randomTradeStrategy.put("amount", amount);
+
+        return randomTradeStrategy;
+    }
+
+    private String randomCommand(){
+        int order = 1 + (int)Math.random()*((2-1)-1);
+        if(order == 1){
+            return "Buy";
+        }else{
+            return "Sell";
+        }
+    }
+
+    private Stock randomStock(){
+        int stock = (int)Math.random()*(stocks.size()-1);
+        return stocks.get(stock);
+    }
+
+    private double randomAmount(){
+        return Math.random()*(trader.getFunds() - 1);
+    }
+
+}

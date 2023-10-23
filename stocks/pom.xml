@@ -21,6 +21,7 @@
         <module>stock-market-ui</module>
         <module>util</module>
         <module>StockApplication</module>
+        <module>TraderApplication</module>
     </modules>
 
     <build>

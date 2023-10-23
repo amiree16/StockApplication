@@ -111,6 +111,5 @@ public class Client implements Runnable, Communicator {
     @Override
     public void sendMessages(String message) {
         out.println(message);
-
     }
 }

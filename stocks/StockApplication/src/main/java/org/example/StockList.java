@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -13,6 +14,7 @@ public class StockList {
      */
     // No-args constructor
     public StockList() {
+        stocks = new HashMap<>();
     }
 
     // Getter and setter

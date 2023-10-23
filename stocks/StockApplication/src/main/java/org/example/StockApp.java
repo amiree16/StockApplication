@@ -32,7 +32,7 @@ public class StockApp {
     public StockApp(){
         service = Executors.newCachedThreadPool();
         queue = new ThreadSafeQueue();
-        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler();
+        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(new StockList()); // stock list to add
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
         handleCommand = new HandleCommand(commandHandler);
         //NetworkProducer networkProducer = new NetworkProducer();

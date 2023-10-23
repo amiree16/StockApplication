@@ -13,5 +13,6 @@ public class Main {
      */
     public static void main(String[] args) {
         StockApp stockApp = new StockApp();
+        stockApp.start();
     }
 }

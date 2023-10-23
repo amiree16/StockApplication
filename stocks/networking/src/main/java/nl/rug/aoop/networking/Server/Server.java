@@ -5,6 +5,8 @@ import nl.rug.aoop.networking.Client.MessageHandler;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -20,6 +22,7 @@ public class Server implements Runnable{
     private int id = 0;
     private ExecutorService service;
     private MessageHandler messageHandler;
+    private List<ConnectionListener> listeners = new ArrayList<>();
 
     /**
      * Constructor method.
@@ -51,6 +54,9 @@ public class Server implements Runnable{
                 Socket socket = this.serverSocket.accept();
                 //Every time we have a new connection, we create a new ClientHandler
                 log.info("New connection from client " + id);
+                for (ConnectionListener listener : listeners) {
+                    listener.onNewConnection(id);
+                }
                 ClientHandler clientHandler = new ClientHandler(socket, id, messageHandler);
                 this.service.submit(clientHandler); // submits with a thread pole and will start it
                 id++;
@@ -72,8 +78,12 @@ public class Server implements Runnable{
      * method to know if server is running based on a boolean which changes when server runs or is terminated.
      * @return bool
      */
+    public void addConnectionListener(ConnectionListener listener) {
+        listeners.add(listener);
+    }
 
     public boolean isRunning(){
         return this.running;
     }
+
 }

@@ -6,6 +6,7 @@ import nl.rug.aoop.initialization.SimpleViewFactory;
 import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
+import nl.rug.aoop.networking.Server.ConnectionListener;
 import nl.rug.aoop.networking.Server.Server;
 import org.example.StockCommands.StockApplicationCommandHandler;
 import java.io.IOException;
@@ -18,7 +19,7 @@ import java.util.concurrent.Executors;
  * Stock app.
  */
 @Slf4j
-public class StockApp {
+public class StockApp implements ConnectionListener {
     private ExecutorService service;
     private MessageQueue queue;
     private CommandHandler commandHandler;
@@ -60,8 +61,15 @@ public class StockApp {
      */
     public void start(){
         while(server.isRunning()){
-            id = server.getId();
+            server.addConnectionListener(this);
         }
     }
+
+    @Override
+    public void onNewConnection(int clientId) {
+        System.out.println("New client connected: " + clientId);
+        // Additional logic goes here...
+    }
+
 }
 

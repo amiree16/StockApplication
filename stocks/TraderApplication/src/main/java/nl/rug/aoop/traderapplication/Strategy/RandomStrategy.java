@@ -1,4 +1,4 @@
-package nl.rug.aoop.traderapplication;
+package nl.rug.aoop.traderapplication.Strategy;
 
 import rug.nl.aoop.stockapplication.Stock;
 import rug.nl.aoop.stockapplication.Trader;
@@ -7,16 +7,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TradeStrategy {
+public class RandomStrategy implements TradeStrategy{
     private List<Stock> stocks;
 
     private Trader trader;
 
-    public TradeStrategy(List<Stock> stocks, Trader trader){
+    public RandomStrategy(List<Stock> stocks, Trader trader){
         this.stocks = stocks;
         this.trader = trader;
     }
 
+    @Override
     public Map<String, Object> generateTradeStrategy(){
         Map<String, Object> randomTradeStrategy = new HashMap<>();
 

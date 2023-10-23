@@ -62,6 +62,7 @@ public class StockApp implements ConnectionListener {
     public void start(){
         while(server.isRunning()){
             server.addConnectionListener(this);
+            break;
         }
     }
 

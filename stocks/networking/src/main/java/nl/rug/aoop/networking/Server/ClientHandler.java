@@ -67,6 +67,7 @@ public class ClientHandler implements Runnable, Communicator {
      * terminates a connection to a server and closes the socket.
      *
      */
+
     @Override
     public void terminate(){
         running = false;

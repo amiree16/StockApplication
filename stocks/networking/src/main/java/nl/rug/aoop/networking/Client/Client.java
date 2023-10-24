@@ -119,8 +119,16 @@ public class Client implements Runnable, Communicator{
     public void sendMessages(String message) {
         out.println(message);
     }
+
+    /**
+     * convertId method.
+     * @param string string
+     * @return int
+     */
+
     public int convertID(String string){
-        Pattern pattern = Pattern.compile("\\d+$"); // \d is the regex for a digit, + means one or more, and $ signifies the end of the line
+        Pattern pattern = Pattern.compile("\\d+$");
+        // \d is the regex for a digit, + means one or more, and $ signifies the end of the line
         Matcher matcher = pattern.matcher(string);
         int number = Integer.parseInt(matcher.group());
         return number;

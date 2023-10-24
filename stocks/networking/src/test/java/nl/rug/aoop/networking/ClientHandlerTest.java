@@ -1,7 +1,7 @@
 package nl.rug.aoop.networking;
 import nl.rug.aoop.networking.Client.MessageHandler;
-
 import nl.rug.aoop.networking.Server.ClientHandler;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,6 +13,7 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ClientHandlerTest {
@@ -57,12 +58,12 @@ public class ClientHandlerTest {
 
         // Wait for the ClientHandler's welcome message
         String welcomeMessage = in.readLine();
-        assertTrue(welcomeMessage.equals("Hello, enter END to exit"));
+        assertEquals("Hello, enter END to exit", welcomeMessage);
 
         // Send a message from the client and expect an echo back
         out.println("test message");
         String echoedMessage = in.readLine();
-        assertTrue(echoedMessage.equals("test message"));
+        assertEquals("test message", echoedMessage);
 
         // End the connection
         out.println("END");

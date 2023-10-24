@@ -31,11 +31,7 @@ public class SellStock extends AbstractStockCommand{
         // execute
         for(Trader who : traderList){
             if(trader.equals(who.getName())){
-                for(Stock what : who.getListOfStocks()){
-                    if(stock.equals(what.getName())){
-                        // execute
-                    }
-                }
+                who.tradeOp(stock, amount, true);
             }
         }
     }

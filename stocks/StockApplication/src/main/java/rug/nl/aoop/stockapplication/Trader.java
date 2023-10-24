@@ -72,9 +72,12 @@ public class Trader implements TraderDataModel {
         this.listOfStocks = listOfStocks;
     }
 
-    public void makeStockData(){
-        for(Stock stock : listOfStocks){
-
+    public void tradeOp(String stock, double amount, boolean sell){
+        for(Stock what : listOfStocks) {
+            if (stock.equals(what.getName())) {
+                // execute
+            }
         }
     }
+
 }

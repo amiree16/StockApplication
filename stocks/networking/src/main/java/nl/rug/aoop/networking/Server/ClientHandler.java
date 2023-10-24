@@ -50,7 +50,7 @@ public class ClientHandler implements Runnable, Communicator {
                 String fromClient = in.readLine();
                 if (fromClient == null || fromClient.trim().equalsIgnoreCase("END")) {
                     terminate();
-                    log.info("Client connection ended ( id : "+ id+ ")");
+                    log.info("Client connection ended ( id : "+ id + ")");
                     break; // else runs recursively
                 }
                 //listOfID.add(id);

@@ -28,16 +28,16 @@ import java.util.concurrent.Executors;
  */
 @Slf4j
 public class StockApp implements ConnectionListener {
-    private ExecutorService service;
-    private MessageQueue queue;
-    private CommandHandler commandHandler;
-    private HandleCommand handleCommand;
+    private final ExecutorService service;
+    private final MessageQueue queue;
+    private final CommandHandler commandHandler;
+    private final HandleCommand handleCommand;
     private Server server;
-    private StockExchange stockExchange;
+    private final StockExchange stockExchange;
     private SimpleViewFactory simpleViewFactory;
     private int id;
-    private List<Stock> listOfStocks;
-    private List<Trader> listOfTrader;
+    private final List<Stock> listOfStocks;
+    private final List<Trader> listOfTrader;
 
     /**
      * constructor method.
@@ -49,9 +49,7 @@ public class StockApp implements ConnectionListener {
         listOfStocks = stockExchange.getListOfStocks();
         listOfTrader = stockExchange.getListOfTraders();
 
-        //System.out.println(listOfTrader.get(1).getOwnedStocks());
-
-        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfStocks); // stock list to add
+        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfTrader); // stock list to add
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
         commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
         handleCommand = new HandleCommand(commandHandler);
@@ -59,7 +57,6 @@ public class StockApp implements ConnectionListener {
         service = Executors.newCachedThreadPool();
 
         // Initialize and start the server
-        server = null;
         try {
             server = new Server(6200, handleCommand);
             log.info("Server started at port " + server.getPort());

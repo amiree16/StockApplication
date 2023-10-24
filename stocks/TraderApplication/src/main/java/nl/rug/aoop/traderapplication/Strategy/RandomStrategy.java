@@ -28,12 +28,13 @@ public class RandomStrategy implements TradeStrategy{
         randomTradeStrategy.put("command", command);
         randomTradeStrategy.put("stock", stock);
         randomTradeStrategy.put("amount", amount);
+        randomTradeStrategy.put("trader", trader.getName());
 
         return randomTradeStrategy;
     }
 
     private String randomCommand(){
-        int order = 1 + (int)Math.random()*((2-1)-1);
+        int order = 1 + (int) (Math.random() * ((2 - 1) - 1));
         if(order == 1){
             return "Buy";
         }else{
@@ -42,7 +43,7 @@ public class RandomStrategy implements TradeStrategy{
     }
 
     private Stock randomStock(){
-        int stock = (int)Math.random()*(stocks.size()-1);
+        int stock = (int) (Math.random() * (stocks.size() - 1));
         return stocks.get(stock);
     }
 

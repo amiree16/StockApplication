@@ -19,6 +19,7 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -47,6 +48,14 @@ public class StockApp implements ConnectionListener {
 
         listOfStocks = stockExchange.getListOfStocks();
         listOfTrader = stockExchange.getListOfTraders();
+
+
+        for(Trader trader : listOfTrader){
+            System.out.println(trader.getName());
+            for(Map.Entry<String,Object> entry : trader.getListOfStocks().entrySet()){
+                System.out.println(entry.getKey() + " : " +  entry.getValue());
+            }
+        }
         //System.out.println(listOfTrader.get(1).getOwnedStocks());
 
         StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfStocks); // stock list to add

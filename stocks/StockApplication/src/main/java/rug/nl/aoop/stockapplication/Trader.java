@@ -1,5 +1,6 @@
 package rug.nl.aoop.stockapplication;
 
+import lombok.Getter;
 import nl.rug.aoop.model.TraderDataModel;
 import rug.nl.aoop.stockapplication.Stock;
 import rug.nl.aoop.stockapplication.StockPortfolio;
@@ -7,28 +8,22 @@ import rug.nl.aoop.stockapplication.StockPortfolio;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Trader class.
  */
+@Getter
 public class Trader implements TraderDataModel {
     private String id;
     private String name;
     private double funds;
     private StockPortfolio stockPortfolio;
-    private List<Stock> listOfStocks;
+    private Map<String, Object> listOfStocks;
     /**
      * Constructor method.
      */
     public Trader() {
-    }
-
-    /**
-     * getStockPortfolio method.
-     * @return stockPortfolio
-     */
-    public StockPortfolio getStockPortfolio() {
-        return stockPortfolio;
     }
 
     /**
@@ -41,24 +36,12 @@ public class Trader implements TraderDataModel {
 
     // Getters and setters
 
-    public String getId() {
-        return id;
-    }
-
     public void setId(String id) {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
-    }
-
     public void setName(String name) {
         this.name = name;
-    }
-
-    public double getFunds() {
-        return funds;
     }
 
     // Overriding the getOwnedStocks method
@@ -85,12 +68,7 @@ public class Trader implements TraderDataModel {
                 ", stockPortfolio=" + stockPortfolio +
                 '}';
     }
-
-    public List<Stock> getListOfStocks() {
-        return listOfStocks;
-    }
-
-    public void setListOfStocks(List<Stock> listOfStocks) {
+    public void setListOfStocks(Map <String,Object> listOfStocks) {
         this.listOfStocks = listOfStocks;
     }
 }

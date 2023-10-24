@@ -107,7 +107,7 @@ public class StockApp implements ConnectionListener {
     public void testRead(){
         for(Trader trader : listOfTrader){
             System.out.println(trader.getName());
-            for(Map.Entry<String,Integer> entry : trader.getStockPortfolio().getOwnedShares().entrySet()){
+            for(Map.Entry<String,Double> entry : trader.getStockPortfolio().getOwnedShares().entrySet()){
                 System.out.println(entry.getKey() + " : " +  entry.getValue());
             }
         }

@@ -18,7 +18,7 @@ public class Main {
     public static void main(String[] args) throws IOException {
         StockApp stockApp = new StockApp();
         stockApp.testSend();
-        stockApp.testRead();
+        //stockApp.testRead();
         stockApp.start();
     }
 }

@@ -74,8 +74,15 @@ public class Trader implements TraderDataModel {
 
     public void tradeOp(String stock, double amount, boolean sell){
         for(Stock what : listOfStocks) {
-            if (stock.equals(what.getName())) {
-                // execute
+            if (stock.equals(what.getName())) { // change stock nº
+                Map<String, Double> ownedShares = stockPortfolio.getOwnedShares();
+                if(ownedShares.containsKey(what.getName())){ // update
+                    double amountAfterTrade = 0; // change price of stock
+                    ownedShares.put(what.getName(), amountAfterTrade);
+                }else{ // add stocks
+                    double amountAfterTrade = 0; // change price of stock
+                    ownedShares.put(what.getName(), amountAfterTrade);
+                }
             }
         }
     }

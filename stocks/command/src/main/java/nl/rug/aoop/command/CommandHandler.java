@@ -40,8 +40,7 @@ public class CommandHandler{
         if(commandMap.containsKey(command)){
             Command command1 = commandMap.get(command);
             command1.execute(params);
-        }
-        else {
+        } else {
             log.info("Client asked for command but it doesn't exist" + command);
         }
     }

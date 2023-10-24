@@ -52,7 +52,7 @@ public class StockExchange implements StockExchangeDataModel {
                     }
             );
             for (Trader trader : traders) {
-                Map<String, Integer> shares = trader.getStockPortfolio().getOwnedShares();
+                Map<String, Double> shares = trader.getStockPortfolio().getOwnedShares();
                 System.out.println(shares);
                 // Now do something with the shares...
             }

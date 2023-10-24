@@ -51,6 +51,7 @@ public class StockApp implements ConnectionListener {
 
         StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfStocks); // stock list to add
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
+        commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
         handleCommand = new HandleCommand(commandHandler);
 
         service = Executors.newCachedThreadPool();
@@ -68,18 +69,6 @@ public class StockApp implements ConnectionListener {
         } catch (IOException e) {
             log.error("Could not start application");
         }
-
-        try {
-            commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
-
-            Client client = new Client(new InetSocketAddress("localhost", 6200));
-            NetworkProducer networkProducer = new NetworkProducer(client);
-
-            Message message = new Message("MqPut", listOfStocks.get(2).getSymbol());
-            networkProducer.put(message);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**
@@ -89,7 +78,6 @@ public class StockApp implements ConnectionListener {
         while(server.isRunning()){
             //server.addConnectionListener(this);
             Message message = queue.dequeue();
-            System.out.println("SUgi pl" + message.getBody()); // null is being dequed so can't access body
             if (message == null) {
                 long waitTime = 4000;
                 try {
@@ -97,14 +85,30 @@ public class StockApp implements ConnectionListener {
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
+            }else{
+                System.out.println("SUgi pl" + message.getBody()); // null is being dequed so can't access body
             }
-            break;
+
         }
+    }
+
+    public void test(){
+        try {
+            Client client = new Client(new InetSocketAddress("localhost", 6200));
+            NetworkProducer networkProducer = new NetworkProducer(client);
+
+            Message message = new Message("MqPut", listOfStocks.get(2).getSymbol());
+            networkProducer.put(message);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     @Override
     public void onNewConnection(int clientId) {
         System.out.println("New client connected: " + clientId);
+
 
         //Additional logic goes here...
     }

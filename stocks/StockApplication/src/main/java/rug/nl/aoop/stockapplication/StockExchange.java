@@ -3,6 +3,7 @@ package rug.nl.aoop.stockapplication;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import lombok.Getter;
 import nl.rug.aoop.model.StockDataModel;
 import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.model.TraderDataModel;
@@ -17,6 +18,7 @@ import java.util.Map;
 /**
  * StockExchange class.
  */
+@Getter
 public class StockExchange implements StockExchangeDataModel {
     private List<Stock> listOfStocks;
     private List<Trader> listOfTraders;
@@ -79,14 +81,5 @@ public class StockExchange implements StockExchangeDataModel {
     public int getNumberOfTraders() {
         return listOfTraders.size();
     }
-
-    public List<Stock> getListOfStocks() {
-        return listOfStocks;
-    }
-
-    public List<Trader> getListOfTraders() {
-        return listOfTraders;
-    }
-
 
 }

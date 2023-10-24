@@ -1,5 +1,6 @@
 package nl.rug.aoop.networking.Server;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
 import java.io.IOException;
@@ -14,6 +15,7 @@ import java.util.concurrent.Executors;
  * Server class.
  */
 @Slf4j
+@Getter
 public class Server implements Runnable{
     private final int port;
     private ServerSocket serverSocket;
@@ -37,16 +39,8 @@ public class Server implements Runnable{
         this.service = Executors.newCachedThreadPool();
     }
 
-    public ServerSocket getServerSocket() {
-        return serverSocket;
-    }
-
     public int getPort(){
         return this.serverSocket.getLocalPort();
-    }
-
-    public int getId() {
-        return id;
     }
 
     @Override

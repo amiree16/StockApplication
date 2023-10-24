@@ -49,13 +49,6 @@ public class StockApp implements ConnectionListener {
         listOfStocks = stockExchange.getListOfStocks();
         listOfTrader = stockExchange.getListOfTraders();
 
-
-        for(Trader trader : listOfTrader){
-            System.out.println(trader.getName());
-            for(Map.Entry<String,Object> entry : trader.getListOfStocks().entrySet()){
-                System.out.println(entry.getKey() + " : " +  entry.getValue());
-            }
-        }
         //System.out.println(listOfTrader.get(1).getOwnedStocks());
 
         StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfStocks); // stock list to add
@@ -101,7 +94,7 @@ public class StockApp implements ConnectionListener {
         }
     }
 
-    public void test(){
+    public void testSend(){
         try {
             Client client = new Client(new InetSocketAddress("localhost", 6200));
             NetworkProducer networkProducer = new NetworkProducer(client);
@@ -112,6 +105,15 @@ public class StockApp implements ConnectionListener {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public void testRead(){
+        for(Trader trader : listOfTrader){
+            System.out.println(trader.getName());
+            for(Map.Entry<String,Integer> entry : trader.getStockPortfolio().getOwnedShares().entrySet()){
+                System.out.println(entry.getKey() + " : " +  entry.getValue());
+            }
+        }
     }
 
     @Override

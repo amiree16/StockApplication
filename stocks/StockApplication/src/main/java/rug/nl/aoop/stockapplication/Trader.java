@@ -20,7 +20,6 @@ public class Trader implements TraderDataModel {
     private double funds;
     private StockPortfolio stockPortfolio;
     private List<Stock> listOfStocks;
-    private Map<String, Integer> stockData;
     /**
      * Constructor method.
      */
@@ -69,7 +68,7 @@ public class Trader implements TraderDataModel {
                 ", stockPortfolio=" + stockPortfolio +
                 '}';
     }
-    public void setListOfStocks(Map <String,Object> listOfStocks) {
+    public void setListOfStocks(List<Stock> listOfStocks) {
         this.listOfStocks = listOfStocks;
     }
 

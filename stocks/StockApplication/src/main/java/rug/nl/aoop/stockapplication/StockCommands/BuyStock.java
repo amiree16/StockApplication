@@ -22,6 +22,9 @@ public class BuyStock extends AbstractStockCommand {
      */
     @Override
     public void execute(Map<String, Object> params) {
+        String stock = (String) params.get("stock");
+        Integer amount = (Integer) params.get("amount");
+
 
     }
 }

@@ -9,7 +9,7 @@ import java.util.List;
  * AbstractStockCommand class.
  */
 public abstract class AbstractStockCommand implements Command {
-    private List<Stock> stockList;
+    protected List<Stock> stockList;
     /**
      * Constructor method.
      */

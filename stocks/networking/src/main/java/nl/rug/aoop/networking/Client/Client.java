@@ -10,6 +10,8 @@ import java.io.PrintWriter;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Client class.
@@ -26,6 +28,7 @@ public class Client implements Runnable, Communicator{
     private PrintWriter out;
     private boolean running = false;
     private boolean connected = false;
+    private int id = -1;
 
     /**
      * Constructor method.
@@ -62,11 +65,13 @@ public class Client implements Runnable, Communicator{
                 fromServer = in.readLine();
                 log.info("Server sent: " + fromServer);
                 fromServer = input.nextLine();
+
+                id = convertID(fromServer);
                 if (fromServer == null || fromServer.trim().equalsIgnoreCase("END")){
                     terminate();
                     break;
                 }
-                sendMessages(fromServer);
+                sendMessages(fromServer+id);
                 break;
 
             }catch (IOException e){
@@ -113,5 +118,11 @@ public class Client implements Runnable, Communicator{
     @Override
     public void sendMessages(String message) {
         out.println(message);
+    }
+    public int convertID(String string){
+        Pattern pattern = Pattern.compile("\\d+$"); // \d is the regex for a digit, + means one or more, and $ signifies the end of the line
+        Matcher matcher = pattern.matcher(string);
+        int number = Integer.parseInt(matcher.group());
+        return number;
     }
 }

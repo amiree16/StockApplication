@@ -28,7 +28,7 @@ import java.util.concurrent.Executors;
 @Slf4j
 public class StockApp implements ConnectionListener {
     private ExecutorService service;
-    private UnorderedQueue queue;
+    private MessageQueue queue;
     private CommandHandler commandHandler;
     private HandleCommand handleCommand;
     private Server server;
@@ -41,13 +41,19 @@ public class StockApp implements ConnectionListener {
     /**
      * constructor method.
      */
-    public StockApp(){
-        service = Executors.newCachedThreadPool();
-        queue = new UnorderedQueue();
-        List <Stock> stockList = new ArrayList<>();
-        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(stockList); // stock list to add
+    public StockApp() throws IOException{
+        stockExchange = new StockExchange();
+        queue = new ThreadSafeQueue();
+
+        listOfStocks = stockExchange.getListOfStocks();
+        listOfTrader = stockExchange.getListOfTraders();
+        //System.out.println(listOfTrader.get(1).getOwnedStocks());
+
+        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfStocks); // stock list to add
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
         handleCommand = new HandleCommand(commandHandler);
+
+        service = Executors.newCachedThreadPool();
 
         // Initialize and start the server
         server = null;
@@ -55,25 +61,21 @@ public class StockApp implements ConnectionListener {
             server = new Server(6200, handleCommand);
             log.info("Server started at port " + server.getPort());
             service.submit(server);
-            stockExchange = new StockExchange();
+
             // Create and display the view
             simpleViewFactory = new SimpleViewFactory();
             simpleViewFactory.createView(stockExchange);
         } catch (IOException e) {
             log.error("Could not start application");
         }
-        listOfTrader = new ArrayList<>();
-        listOfStocks = new ArrayList<>();
-        listOfStocks = stockExchange.getListOfStocks();
-        listOfTrader = stockExchange.getListOfTraders();
-        //System.out.println(listOfTrader.get(1).getOwnedStocks());
 
         try {
-            MqPutCommand mqPutCommand = new MqPutCommand(queue);
-            commandHandler.registerCommand("BUY", mqPutCommand);
+            commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
+
             Client client = new Client(new InetSocketAddress("localhost", 6200));
             NetworkProducer networkProducer = new NetworkProducer(client);
-            Message message = new Message("BUY", listOfStocks.get(2).getSymbol());
+
+            Message message = new Message("MqPut", listOfStocks.get(2).getSymbol());
             networkProducer.put(message);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -86,10 +88,9 @@ public class StockApp implements ConnectionListener {
     public void start(){
         while(server.isRunning()){
             //server.addConnectionListener(this);
-            System.out.println("SUgi pl" + queue.dequeue().getBody());
             Message message = queue.dequeue();
-            if (message != null) {
-            } else {
+            System.out.println("SUgi pl" + message.getBody()); // null is being dequed so can't access body
+            if (message == null) {
                 long waitTime = 4000;
                 try {
                     Thread.sleep(waitTime);

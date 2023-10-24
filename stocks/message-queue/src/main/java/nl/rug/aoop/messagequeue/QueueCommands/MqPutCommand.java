@@ -11,16 +11,16 @@ import java.util.Map;
 /**
  * MqPut command class.
  */
-public class MqPutCommand implements Command {
-    private UnorderedQueue messageQueue;
+public class MqPutCommand extends AbstractQueueCommand {
+    private MessageQueue messageQueue;
 
     /**
      * constructor method.
-     * @param messageQueue messageQueue
+     * @param queue messageQueue
      */
 
-    public MqPutCommand(UnorderedQueue messageQueue){
-        this.messageQueue = messageQueue;
+    public MqPutCommand(MessageQueue queue){
+        super(queue);
     }
 
     @Override
@@ -31,6 +31,6 @@ public class MqPutCommand implements Command {
 
         Message message = new Message(head,body);
         System.out.println(message.getHeader()+"pula");
-        this.messageQueue.enqueue(message);
+        queue.enqueue(message);
     }
 }

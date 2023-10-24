@@ -1,22 +1,26 @@
 package nl.rug.aoop.messagequeue.QueueCommands;
 
+import nl.rug.aoop.command.Command;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
+import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
+import nl.rug.aoop.messagequeue.MessageQueue.UnorderedQueue;
 
 import java.util.Map;
 
 /**
  * MqPut command class.
  */
-public class MqPutCommand extends AbstractQueueCommand {
+public class MqPutCommand implements Command {
+    private UnorderedQueue messageQueue;
 
     /**
      * constructor method.
      * @param messageQueue messageQueue
      */
 
-    public MqPutCommand(MessageQueue messageQueue){
-        super(messageQueue);
+    public MqPutCommand(UnorderedQueue messageQueue){
+        this.messageQueue = messageQueue;
     }
 
     @Override
@@ -26,6 +30,7 @@ public class MqPutCommand extends AbstractQueueCommand {
         String body = (String) parameter.get("body");
 
         Message message = new Message(head,body);
-        queue.enqueue(message);
+        System.out.println(message.getHeader()+"pula");
+        this.messageQueue.enqueue(message);
     }
 }

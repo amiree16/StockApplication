@@ -33,7 +33,7 @@ public class HandleCommand implements MessageHandler {
         Message message1 = fromJson(message);
 
         Map<String, Object> params= new HashMap<>();
-        params.put("header", message1.getHeader());
+        params.put("head", message1.getHeader());
         params.put("body", message1.getBody());
         params.put("response", communicator);
 

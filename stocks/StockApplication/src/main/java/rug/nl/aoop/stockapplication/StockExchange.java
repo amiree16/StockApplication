@@ -73,4 +73,14 @@ public class StockExchange implements StockExchangeDataModel {
     public int getNumberOfTraders() {
         return listOfTraders.size();
     }
+
+    public List<Stock> getListOfStocks() {
+        return listOfStocks;
+    }
+
+    public List<Trader> getListOfTraders() {
+        return listOfTraders;
+    }
+
+
 }

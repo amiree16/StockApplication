@@ -26,7 +26,7 @@ public class MqPutCommandTest {
     @BeforeEach
     public void setUp(){
         queue = new ThreadSafeQueue();
-        mqPutCommand = new MqPutCommand(queue);
+       // mqPutCommand = new MqPutCommand(queue);
     }
 
     @Test

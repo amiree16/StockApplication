@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.util.ArrayList;
 
 /**
  * ClientHandler handles new connections in Server.
@@ -21,6 +22,7 @@ public class ClientHandler implements Runnable, Communicator {
     private int id;
     private boolean running = false;
     private final MessageHandler messageHandler;
+    private ArrayList<Integer> listOfID;
 
     /**
      * Constructor method.
@@ -51,15 +53,16 @@ public class ClientHandler implements Runnable, Communicator {
                     log.info("Client connection ended ( id : "+ id+ ")");
                     break; // else runs recursively
                 }
-                out.println(fromClient);
+                //listOfID.add(id);
+                //sendMessages(fromClient);
                 log.info("Received from client with id " + id + ": " + fromClient);
                 messageHandler.handleMessage(fromClient, this);
+                break;
             } catch (IOException e) {
                 log.error("Error reading string from client ", id);
             }
         }
     }
-
     /**
      * terminates a connection to a server and closes the socket.
      *

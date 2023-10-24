@@ -41,6 +41,8 @@ public class CommandHandler{
             Command command1 = commandMap.get(command);
             command1.execute(params);
         }
-        log.info("Client asked for command but it doesn't exist" + command);
+        else {
+            log.info("Client asked for command but it doesn't exist" + command);
+        }
     }
 }

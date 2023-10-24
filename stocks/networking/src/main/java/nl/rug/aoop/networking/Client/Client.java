@@ -15,7 +15,7 @@ import java.util.Scanner;
  * Client class.
  */
 @Slf4j
-public class Client implements Runnable, Communicator {
+public class Client implements Runnable, Communicator{
     private InetSocketAddress address;
     /**
      * TIMEOUT.
@@ -62,11 +62,12 @@ public class Client implements Runnable, Communicator {
                 fromServer = in.readLine();
                 log.info("Server sent: " + fromServer);
                 fromServer = input.nextLine();
-                sendMessages(fromServer);
                 if (fromServer == null || fromServer.trim().equalsIgnoreCase("END")){
                     terminate();
                     break;
                 }
+                sendMessages(fromServer);
+                break;
 
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);

@@ -37,6 +37,10 @@ public class Server implements Runnable{
         this.service = Executors.newCachedThreadPool();
     }
 
+    public ServerSocket getServerSocket() {
+        return serverSocket;
+    }
+
     public int getPort(){
         return this.serverSocket.getLocalPort();
     }

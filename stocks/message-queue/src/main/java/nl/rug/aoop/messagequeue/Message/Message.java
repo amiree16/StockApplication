@@ -11,9 +11,9 @@ import lombok.Getter;
  */
 @Getter
 public class Message implements Comparable<Message> {
-    private final  String header;
-    private final String body;
-    private final LocalDateTime timestamp;
+    public  String header;
+    public String body;
+    public LocalDateTime timestamp;
 
     /**
      * Constructor method.

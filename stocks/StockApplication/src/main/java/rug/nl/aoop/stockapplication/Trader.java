@@ -1,6 +1,9 @@
 package rug.nl.aoop.stockapplication;
 
 import nl.rug.aoop.model.TraderDataModel;
+import rug.nl.aoop.stockapplication.Stock;
+import rug.nl.aoop.stockapplication.StockPortfolio;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,12 +16,11 @@ public class Trader implements TraderDataModel {
     private String name;
     private double funds;
     private StockPortfolio stockPortfolio;
-
+    private List<Stock> listOfStocks;
     /**
      * Constructor method.
      */
     public Trader() {
-
     }
 
     /**
@@ -82,5 +84,13 @@ public class Trader implements TraderDataModel {
                 ", funds=" + funds +
                 ", stockPortfolio=" + stockPortfolio +
                 '}';
+    }
+
+    public List<Stock> getListOfStocks() {
+        return listOfStocks;
+    }
+
+    public void setListOfStocks(List<Stock> listOfStocks) {
+        this.listOfStocks = listOfStocks;
     }
 }

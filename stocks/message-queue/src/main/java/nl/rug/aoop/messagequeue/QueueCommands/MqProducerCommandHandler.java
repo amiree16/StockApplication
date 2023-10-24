@@ -7,20 +7,23 @@ import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 /**
  * MQProducer Command handler class.
  */
+/*
 public class MqProducerCommandHandler implements AbstractCommandHandlerFactory {
     private MessageQueue queue;
 
     /**
      * constructor method.
      * @param queue queue
-     */
+
     public MqProducerCommandHandler(MessageQueue queue){
         this.queue = queue;
     }
+
+
     /**
      * createCommandHandler method.
      * @return CommandHandler.
-     */
+
 
     @Override
     public CommandHandler createCommandHandler() {
@@ -29,3 +32,4 @@ public class MqProducerCommandHandler implements AbstractCommandHandlerFactory {
         return commandHandler;
     }
 }
+*/

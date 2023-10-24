@@ -25,6 +25,13 @@ public class BuyStock extends AbstractStockCommand {
         String stock = (String) params.get("stock");
         Integer amount = (Integer) params.get("amount");
 
+        // execute
+        for(Stock object : stockList){
+            if(stock.equals(object.getName())){
+                // execute command
 
+                return;
+            }
+        }
     }
 }

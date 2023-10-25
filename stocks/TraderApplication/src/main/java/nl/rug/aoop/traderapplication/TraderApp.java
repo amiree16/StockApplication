@@ -3,16 +3,9 @@ package nl.rug.aoop.traderapplication;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import lombok.extern.slf4j.Slf4j;
-import nl.rug.aoop.messagequeue.Message.Message;
-import nl.rug.aoop.messagequeue.Message.NetworkMessage;
-import nl.rug.aoop.messagequeue.Producer.NetworkProducer;
-import nl.rug.aoop.networking.Client.Client;
 import rug.nl.aoop.stockapplication.Trader;
-import rug.nl.aoop.stockapplication.TradersList;
 
 import java.io.IOException;
-import java.net.InetSocketAddress;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;

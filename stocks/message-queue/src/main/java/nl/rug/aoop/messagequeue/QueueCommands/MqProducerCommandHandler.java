@@ -20,19 +20,15 @@ public class MqProducerCommandHandler implements AbstractCommandHandlerFactory {
         this.queue = queue;
     }
 
-
     /**
      * createCommandHandler method.
      * @return CommandHandler.
      */
 
-
     @Override
     public CommandHandler createCommandHandler() {
         CommandHandler commandHandler = new CommandHandler();
-        //commandHandler.registerCommand("BuyMqPut", new MqPutCommand(queue));
-        ///commandHandler.registerCommand("SellMqPut", new MqPutCommand(queue));
-         commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
+        commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
         return commandHandler;
     }
 }

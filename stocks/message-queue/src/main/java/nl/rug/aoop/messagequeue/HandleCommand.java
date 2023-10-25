@@ -2,6 +2,7 @@ package nl.rug.aoop.messagequeue;
 
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.messagequeue.Message.Message;
+import nl.rug.aoop.messagequeue.Message.NetworkMessage;
 import nl.rug.aoop.networking.Client.MessageHandler;
 import nl.rug.aoop.networking.Server.Communicator;
 import nl.rug.aoop.command.CommandHandler;
@@ -12,6 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static nl.rug.aoop.messagequeue.Message.Message.fromJson;
+import static nl.rug.aoop.messagequeue.Message.NetworkMessage.fromJsonWrap;
 
 /**
  * Handle command class.
@@ -47,9 +49,10 @@ public class HandleCommand implements MessageHandler {
 
         log.info("Got message: " + message);
 
-        Message message1 = fromJson(message);
-        params.put("head", message1.getHeader());
-        params.put("body", message1.getBody());
+        NetworkMessage message1 = fromJsonWrap(message);
+        Message message2 = fromJson(message1.getBody());
+        params.put("head", message2.getHeader());
+        params.put("body", message2.getBody());
         params.put("response", communicator);
 
         commandHandler.handleCommand(message1.getHeader(), params);

@@ -26,7 +26,7 @@ public class StockApplicationCommandHandler implements AbstractCommandHandlerFac
     public CommandHandler createCommandHandler() {
         CommandHandler commandHandler = new CommandHandler();
         commandHandler.registerCommand("Buy", new BuyStock(traderList,stockList));
-        commandHandler.registerCommand("Sell", new SellStock(traderList));
+        commandHandler.registerCommand("Sell", new SellStock(traderList, stockList));
         return commandHandler;
     }
 }

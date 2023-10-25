@@ -14,8 +14,8 @@ public class SellStock extends AbstractStockCommand{
     /**
      * Constructor method.
      */
-    public SellStock(List <Trader> traderList){
-        super(traderList);
+    public SellStock(List <Trader> traderList, List <Stock> stockList){
+        super(traderList, stockList);
     }
 
     /**

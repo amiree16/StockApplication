@@ -32,7 +32,7 @@ public class MqPutCommand extends AbstractQueueCommand {
         body = body + " " + id;
 
         Message message = new Message(head,body);
-        System.out.println(message.getHeader()+"pula");
+
         queue.enqueue(message);
     }
 }

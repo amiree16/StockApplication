@@ -42,8 +42,6 @@ public class StockExchange implements StockExchangeDataModel {
             e.printStackTrace();
         }
         listOfTraders = new ArrayList<>();
-        //YamlLoader yamlLoader = new YamlLoader
-        // (Path.of("stocks/StockApplication/src/main/resources/data/traders.yaml"))
         try {
             // Read the traders.yaml file into a List of Trader objects
             List<Trader> traders = mapper.readValue(
@@ -51,11 +49,6 @@ public class StockExchange implements StockExchangeDataModel {
                     new TypeReference<>() {
                     }
             );
-            for (Trader trader : traders) {
-                Map<String, Double> shares = trader.getStockPortfolio().getOwnedShares();
-                System.out.println(shares);
-                // Now do something with the shares...
-            }
             listOfTraders.addAll(traders); // Add all traders from the file to your list
         } catch (IOException e) {
             e.printStackTrace();

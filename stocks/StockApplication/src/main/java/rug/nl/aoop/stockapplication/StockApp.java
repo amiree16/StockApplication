@@ -10,6 +10,7 @@ import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.UnorderedQueue;
 import nl.rug.aoop.messagequeue.Producer.NetworkProducer;
 import nl.rug.aoop.messagequeue.QueueCommands.MqPollCommand;
+import nl.rug.aoop.messagequeue.QueueCommands.MqProducerCommandHandler;
 import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Server.ConnectionListener;
@@ -49,15 +50,13 @@ public class StockApp implements ConnectionListener {
         stockExchange = new StockExchange();
         queue = new ThreadSafeQueue();
 
-
         listOfStocks = stockExchange.getListOfStocks();
         listOfTrader = stockExchange.getListOfTraders();
 
         StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfTrader,listOfStocks); // stock list to add
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
-        //CommandHandler commandHandler = new CommandHandler();
-        commandHandler.registerCommand("MqPut", new MqPutCommand(queue));
-        handleCommand = new HandleCommand(commandHandler);
+
+        handleCommand = new HandleCommand(new MqProducerCommandHandler(queue).createCommandHandler());
 
         service = Executors.newCachedThreadPool();
 
@@ -80,39 +79,24 @@ public class StockApp implements ConnectionListener {
     public void start(){
         while(server.isRunning()){
             Message message = queue.dequeue();
-            if (message == null) {
+            if (message != null) {
 
-            }else {
-                //I receive a message order. We need to do this because this is how the application is supposed to work.
-                //The trader sends an order that we enque to our queue of buys/sells
-                //Then we try to solve this order of either a buy or a sell
-                //Here I receive the order that was enqued and get all the parameters we need from the body
-                Message messageOrder;
-                if (message.getHeader().equals("BuyMqPut")) {
-                    messageOrder = new Message("Buy", message.getBody());
-                } else {
-                    messageOrder = new Message("Sell", message.getBody());
-                }
-                String[] parts = messageOrder.getBody().split(" ");
+                Map<String, Object> params = new HashMap<>();
+                /*
+                String[] parts = message.getBody().split(" ");
+
                 String symbol = parts[0];
                 double amount = Integer.parseInt(parts[1]);
                 double limit = Integer.parseInt(parts[2]);
                 Integer id = Integer.parseInt(parts[3]);
-                Map<String, Object> params = new HashMap<>();
-                params.put("head", messageOrder.getHeader());
                 params.put("symbol", symbol);
                 params.put("amount", amount);
                 params.put("limit", limit);
-                params.put("queue", queue);
                 params.put("id", id);
-                if(messageOrder.getHeader().equals("Buy")) {
-                    commandHandler.handleCommand("Buy", params);
-                }
-                else{
-                    commandHandler.handleCommand("Sell",params);
-                }
+                */
+                System.out.println(message.getHeader() + " : " +  message.getBody());
 
-                //System.out.println("SUgi pl" + message.getBody());// null is being dequed so can't access body
+                commandHandler.handleCommand(message.getHeader(), params);
             }
         }
     }
@@ -123,7 +107,7 @@ public class StockApp implements ConnectionListener {
             Client client = new Client(new InetSocketAddress("localhost", 6200));
             NetworkProducer networkProducer = new NetworkProducer(client);
 
-            Message message = new Message("MqPut", listOfStocks.get(2).getSymbol());
+            Message message = new Message("Buy", listOfStocks.get(2).getSymbol());
             networkProducer.put(message);
         } catch (IOException e) {
             throw new RuntimeException(e);

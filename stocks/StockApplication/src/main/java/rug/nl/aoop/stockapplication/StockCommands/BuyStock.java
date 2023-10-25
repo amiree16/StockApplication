@@ -28,6 +28,8 @@ public class BuyStock extends AbstractStockCommand {
      */
     @Override
     public void execute(Map<String, Object> params) {
+        System.out.println("COMMAND BEING FOUND");
+        /*
         String stockSymbol = (String) params.get("symbol");
         double amount = (double) params.get("amount");
         double limit = (double) params.get("limit");
@@ -71,5 +73,7 @@ public class BuyStock extends AbstractStockCommand {
             queue.enqueue(message);
             countIterations--;
         }
+
+         */
     }
 }

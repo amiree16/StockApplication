@@ -51,9 +51,9 @@ public class TraderApp {
             String head = (String)   strategyInfo.get("command");
             String symbol = (String) strategyInfo.get("symbol");
             double amount = (double) strategyInfo.get("amount");
-            double limit = (double) strategyInfo.get("limit");
+            double price = (double) strategyInfo.get("price");
 
-            String body = symbol + " " + limit + " " + amount;
+            String body = symbol + " " + price + " " + amount;
             */
 
             Message message = new Message("Buy", "body");

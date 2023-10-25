@@ -34,13 +34,13 @@ public class RandomStrategy implements TradeStrategy{
         String command = randomCommand();
         Stock stock = randomStock(command);
         double amount = randomAmount(stock, command);
-        double limit = stock.getPrice(); // to be defined later
+        double price = randomPrice(command, stock.getPrice(), amount); // to be defined later
 
         // need to check if trader can do this trade or not
         randomTradeStrategy.put("command", command);
         randomTradeStrategy.put("symbol", stock.getSymbol());
         randomTradeStrategy.put("amount", amount);
-        randomTradeStrategy.put("limit", limit); // price at which last sold or bought for
+        randomTradeStrategy.put("price", price); // price at which last sold or bought for
 
         return randomTradeStrategy;
     }
@@ -68,6 +68,16 @@ public class RandomStrategy implements TradeStrategy{
             amount = random.nextDouble(trader.getFunds() / stock.getPrice());
         }
         return amount;
+    }
+
+    private double randomPrice(String command, double price, double amount){
+        double bound = 1 - (trader.getFunds()/(amount*price));
+        double percentage = random.nextDouble(0,bound);
+        if(command.equals("Buy")){
+            return price*(1+percentage);
+        }else{
+            return  price*(1-percentage);
+        }
     }
 
 }

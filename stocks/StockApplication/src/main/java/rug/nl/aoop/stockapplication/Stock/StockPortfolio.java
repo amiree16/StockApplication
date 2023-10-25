@@ -27,7 +27,7 @@ public class StockPortfolio {
 
     public boolean isEmpty() {
         for(Map.Entry<String, Double> entry : ownedShares.entrySet()){
-            if(entry.getValue() != 0){
+            if(entry.getValue() > 0){
                 return false;
             }
         }

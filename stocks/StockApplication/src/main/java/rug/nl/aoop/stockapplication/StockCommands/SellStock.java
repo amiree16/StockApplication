@@ -26,5 +26,10 @@ public class SellStock extends AbstractStockCommand{
     @Override
     public void execute(Map<String, Object> params) {
         System.out.println("SELL COMMAND EXECUTING");
+        String head = (String)   params.get("command");
+        String symbol = (String) params.get("symbol");
+        double amount = (double) params.get("amount");
+        double price = (double) params.get("price");
+        int id = (int) params.get("id");
     }
 }

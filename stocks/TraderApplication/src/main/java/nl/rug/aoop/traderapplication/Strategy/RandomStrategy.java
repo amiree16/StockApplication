@@ -7,11 +7,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * random strategy class.
+ */
 public class RandomStrategy implements TradeStrategy{
     private List<Stock> stocks;
-
     private Trader trader;
 
+    /**
+     * constructor method.
+     * @param stocks stocks
+     * @param trader stocks
+     */
     public RandomStrategy(List<Stock> stocks, Trader trader){
         this.stocks = stocks;
         this.trader = trader;

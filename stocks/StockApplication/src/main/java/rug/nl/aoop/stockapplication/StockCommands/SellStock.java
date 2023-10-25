@@ -40,8 +40,8 @@ public class SellStock extends AbstractStockCommand{
         }
 
         for(Trader trader : traderList){ // update traderList
-            if(Integer.valueOf(trader.getId()) == id){
-                double previous = (double) trader.getStockPortfolio().getOwnedShares().get(symbol);
+            if(traderList.indexOf(trader) == id){
+                int previous = (int) trader.getStockPortfolio().getOwnedShares().get(symbol);
                 trader.getStockPortfolio().getOwnedShares().put(symbol, previous - amount);
                 break;
             }

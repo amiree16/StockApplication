@@ -56,6 +56,7 @@ public class ClientHandler implements Runnable, Communicator {
                 //listOfID.add(id);
                 //sendMessages(fromClient);
                 log.info("Received from client with id " + id + ": " + fromClient);
+                fromClient = fromClient + id;
                 messageHandler.handleMessage(fromClient, this);
                 break;
             } catch (IOException e) {

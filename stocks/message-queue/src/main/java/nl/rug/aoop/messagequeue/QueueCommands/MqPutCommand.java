@@ -28,6 +28,8 @@ public class MqPutCommand extends AbstractQueueCommand {
 
         String head = (String) parameter.get("head");
         String body = (String) parameter.get("body");
+        Integer id = (Integer) parameter.get("id");
+        body = body + " " + id;
 
         Message message = new Message(head,body);
         System.out.println(message.getHeader()+"pula");

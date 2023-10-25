@@ -11,10 +11,12 @@ import java.util.List;
  */
 public abstract class AbstractStockCommand implements Command {
     protected List<Trader> traderList;
+    protected List<Stock> stockList;
     /**
      * Constructor method.
      */
-    public AbstractStockCommand(List<Trader> traderList){
+    public AbstractStockCommand(List<Trader> traderList, List<Stock> stockList){
         this.traderList = traderList;
+        this.stockList = stockList;
     }
 }

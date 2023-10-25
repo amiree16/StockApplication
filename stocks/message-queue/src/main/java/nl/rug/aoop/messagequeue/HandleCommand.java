@@ -8,6 +8,8 @@ import nl.rug.aoop.command.CommandHandler;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static nl.rug.aoop.messagequeue.Message.Message.fromJson;
 
@@ -28,11 +30,24 @@ public class HandleCommand implements MessageHandler {
 
     @Override
     public void handleMessage(String message, Communicator communicator) { // Dodgy
+        Map<String, Object> params= new HashMap<>();
+        Pattern pattern = Pattern.compile("(\\d+)$");
+        Matcher matcher = pattern.matcher(message);
+        // Extract the integer at the end
+        if (matcher.find()) {
+            String integerPart = message.replaceAll("^.*?(\\d+)$", "$1");
+            int extractedInt = Integer.parseInt(integerPart);
+
+            // Remove the integer from the original string
+            String stringWithoutNumber = message.replaceAll("\\d+$", "");
+            message = stringWithoutNumber;
+            log.info("The id: " + extractedInt);
+            params.put("id", extractedInt);
+        }
+
         log.info("Got message: " + message);
 
         Message message1 = fromJson(message);
-
-        Map<String, Object> params= new HashMap<>();
         params.put("head", message1.getHeader());
         params.put("body", message1.getBody());
         params.put("response", communicator);

@@ -73,7 +73,6 @@ public class Client implements Runnable, Communicator{
                 }
                 sendMessages(fromServer+id);
                 break;
-
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);
             }

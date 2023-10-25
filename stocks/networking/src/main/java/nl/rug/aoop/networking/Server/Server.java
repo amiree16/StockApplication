@@ -8,6 +8,9 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -24,7 +27,7 @@ public class Server implements Runnable{
     private int id = 0;
     private ExecutorService service;
     private MessageHandler messageHandler;
-    private List<ConnectionListener> listeners = new ArrayList<>();
+    private Map<Integer, ClientHandler> clientHandlerMap = new ConcurrentHashMap<>();
 
     /**
      * Constructor method.
@@ -37,6 +40,7 @@ public class Server implements Runnable{
         this.port = port;
         this.messageHandler = messageHandler;
         this.service = Executors.newCachedThreadPool();
+
     }
 
     public int getPort(){
@@ -52,10 +56,9 @@ public class Server implements Runnable{
                 Socket socket = this.serverSocket.accept();
                 //Every time we have a new connection, we create a new ClientHandler
                 log.info("New connection from client " + id);
-                for (ConnectionListener listener : listeners) {
-                    listener.onNewConnection(id);
-                }
+
                 ClientHandler clientHandler = new ClientHandler(socket, id, messageHandler);
+                clientHandlerMap.put(id,clientHandler);
                 this.service.submit(clientHandler); // submits with a thread pole and will start it
                 id++;
             } catch (IOException e) {
@@ -73,17 +76,18 @@ public class Server implements Runnable{
         this.service.shutdown();
     }
 
-    /**
-     * addConnectionListener method.
-     * @param listener listener
-     */
-
-    public void addConnectionListener(ConnectionListener listener) {
-        listeners.add(listener);
-    }
-
     public boolean isRunning(){
         return this.running;
     }
+
+    public void sendMessageToAllClients(String message) {
+        for (ClientHandler handler : clientHandlerMap.values()) {
+            handler.sendMessages(message);
+        }
+    }
+    public void sendTrader(int idClientHandler,String message){
+        clientHandlerMap.get(idClientHandler).sendMessages(message);
+    }
+
 
 }

@@ -31,7 +31,7 @@ public class ServerMain {
             log.info("Server started at port" + server.getPort());
             service.submit(server);
         } catch(IOException e){
-          log.error("Could not start server ", e);
+            log.error("Could not start server ", e);
         }
     }
 }

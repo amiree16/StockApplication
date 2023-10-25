@@ -2,7 +2,6 @@ package rug.nl.aoop.stockapplication.StockCommands;
 
 import nl.rug.aoop.command.AbstractCommandHandlerFactory;
 import nl.rug.aoop.command.CommandHandler;
-import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import rug.nl.aoop.stockapplication.Stock;
 import rug.nl.aoop.stockapplication.Trader;
 
@@ -14,8 +13,11 @@ import java.util.List;
 public class StockApplicationCommandHandler implements AbstractCommandHandlerFactory {
     private List<Trader> traderList;
     private List<Stock> stockList;
+
     /**
-     * Constructor method.
+     * constructor method.
+     * @param traderList traderList
+     * @param stockList stockList
      */
     public StockApplicationCommandHandler(List<Trader> traderList, List<Stock> stockList){
         this.traderList = traderList;

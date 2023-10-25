@@ -1,10 +1,7 @@
 package nl.rug.aoop.messagequeue.QueueCommands;
 
-import nl.rug.aoop.command.Command;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
-import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
-import nl.rug.aoop.messagequeue.MessageQueue.UnorderedQueue;
 
 import java.util.Map;
 

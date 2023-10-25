@@ -5,16 +5,17 @@ import rug.nl.aoop.stockapplication.Trader;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * Sell Stock class.
  */
 public class SellStock extends AbstractStockCommand{
     /**
-     * Constructor method.
+     * constructor method.
+     * @param traderList traderlist
+     * @param stockList stocklist
      */
-    public SellStock(List <Trader> traderList, List <Stock> stockList){
+    public SellStock(List<Trader> traderList, List<Stock> stockList){
         super(traderList, stockList);
     }
 

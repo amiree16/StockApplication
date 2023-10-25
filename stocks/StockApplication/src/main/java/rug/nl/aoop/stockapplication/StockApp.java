@@ -7,20 +7,14 @@ import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
-import nl.rug.aoop.messagequeue.MessageQueue.UnorderedQueue;
 import nl.rug.aoop.messagequeue.Producer.NetworkProducer;
-import nl.rug.aoop.messagequeue.QueueCommands.MqPollCommand;
 import nl.rug.aoop.messagequeue.QueueCommands.MqProducerCommandHandler;
-import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Server.ConnectionListener;
 import nl.rug.aoop.networking.Server.Server;
-import rug.nl.aoop.stockapplication.StockCommands.BuyStock;
 import rug.nl.aoop.stockapplication.StockCommands.StockApplicationCommandHandler;
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -53,7 +47,8 @@ public class StockApp implements ConnectionListener {
         listOfStocks = stockExchange.getListOfStocks();
         listOfTrader = stockExchange.getListOfTraders();
 
-        StockApplicationCommandHandler stockApplicationCommandHandler = new StockApplicationCommandHandler(listOfTrader,listOfStocks); // stock list to add
+        StockApplicationCommandHandler stockApplicationCommandHandler =
+                new StockApplicationCommandHandler(listOfTrader,listOfStocks); // stock list to add
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
 
         handleCommand = new HandleCommand(new MqProducerCommandHandler(queue).createCommandHandler());
@@ -76,6 +71,7 @@ public class StockApp implements ConnectionListener {
     /**
      * start method.
      */
+
     public void start(){
         while(server.isRunning()){
             Message message = queue.dequeue();
@@ -101,7 +97,9 @@ public class StockApp implements ConnectionListener {
         }
     }
 
-
+    /**
+     * test send method.
+     */
     public void testSend(){
         try {
             Client client = new Client(new InetSocketAddress("localhost", 6200));
@@ -111,15 +109,6 @@ public class StockApp implements ConnectionListener {
             networkProducer.put(message);
         } catch (IOException e) {
             throw new RuntimeException(e);
-        }
-    }
-
-    public void testRead(){
-        for(Trader trader : listOfTrader){
-            System.out.println(trader.getName());
-            for(Map.Entry<String,Double> entry : trader.getStockPortfolio().getOwnedShares().entrySet()){
-                System.out.println(entry.getKey() + " : " +  entry.getValue());
-            }
         }
     }
 

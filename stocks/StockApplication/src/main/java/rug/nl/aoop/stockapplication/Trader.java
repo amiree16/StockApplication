@@ -2,9 +2,6 @@ package rug.nl.aoop.stockapplication;
 
 import lombok.Getter;
 import nl.rug.aoop.model.TraderDataModel;
-import rug.nl.aoop.stockapplication.Stock;
-import rug.nl.aoop.stockapplication.StockPortfolio;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,9 +17,11 @@ public class Trader implements TraderDataModel {
     private double funds;
     private StockPortfolio stockPortfolio;
     private List<Stock> listOfStocks;
+
     /**
      * Constructor method.
      */
+
     public Trader() {
     }
 
@@ -68,17 +67,25 @@ public class Trader implements TraderDataModel {
                 ", stockPortfolio=" + stockPortfolio +
                 '}';
     }
+
     public void setListOfStocks(List<Stock> listOfStocks) {
         this.listOfStocks = listOfStocks;
     }
 
+    /**
+     * tradeOp method.
+     * @param stock stock
+     * @param amount amount
+     * @param sell sell
+     */
     public void tradeOp(String stock, double amount, boolean sell) {
         if (sell) {
             for (Stock what : listOfStocks) {
                 if (stock.equals(what.getName())) { // change stock nº
                     Map<String, Double> ownedShares = stockPortfolio.getOwnedShares();
                     if (ownedShares.containsKey(what.getName())) { // update
-                        double amountAfterTradeInTrader = ownedShares.get(what.getName()) - amount; // change amount of stock
+                        double amountAfterTradeInTrader = ownedShares.get(what.getName()) - amount;
+                        // change amount of stock
                         ownedShares.put(what.getName(), amountAfterTradeInTrader);
                     } else { // add stocks
                         double amountAfterTrade = 0; // change price of stock

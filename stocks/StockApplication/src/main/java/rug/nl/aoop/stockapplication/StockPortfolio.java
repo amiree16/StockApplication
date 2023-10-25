@@ -14,6 +14,9 @@ public class StockPortfolio {
     @JsonProperty("ownedShares")
     private Map<String, Double> ownedShares;
 
+    /**
+     * contructor method.
+     */
     public StockPortfolio(){
         ownedShares = new HashMap<>();
     }

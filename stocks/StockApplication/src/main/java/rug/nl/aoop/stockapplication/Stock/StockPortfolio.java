@@ -12,7 +12,7 @@ import java.util.Map;
 @Getter
 public class StockPortfolio {
     @JsonProperty("ownedShares")
-    private Map<String, Double> ownedShares;
+    private Map<String, Object> ownedShares;
 
     /**
      * contructor method.
@@ -21,13 +21,13 @@ public class StockPortfolio {
         ownedShares = new HashMap<>();
     }
 
-    public void setOwnedShares(Map<String, Double> ownedShares) {
+    public void setOwnedShares(Map<String, Object> ownedShares) {
         this.ownedShares = ownedShares;
     }
 
     public boolean isEmpty() {
-        for(Map.Entry<String, Double> entry : ownedShares.entrySet()){
-            if(entry.getValue() > 0){
+        for(Map.Entry<String, Object> entry : ownedShares.entrySet()){
+            if((double)entry.getValue() > 0){
                 return false;
             }
         }
@@ -39,6 +39,6 @@ public class StockPortfolio {
     }
 
     public double haveToSell(String stock){
-        return ownedShares.get(stock);
+        return (double)ownedShares.get(stock);
     }
 }

@@ -64,7 +64,8 @@ public class RandomStrategy implements TradeStrategy{
 
     private double randomAmount(Stock stock, String command){ // take into consideration if Buy need to have funds
         double amount = random.nextDouble(trader.getFunds() / stock.getPrice());
-        while (command.equals("Sell") && (amount > trader.getStockPortfolio().haveToSell(stock.getSymbol())) ){
+        double afford = (double) trader.getStockPortfolio().getOwnedShares().get(stock.getSymbol());
+        while (command.equals("Sell") && (amount > afford) ){
             amount = random.nextDouble(trader.getFunds() / stock.getPrice());
         }
         return amount;

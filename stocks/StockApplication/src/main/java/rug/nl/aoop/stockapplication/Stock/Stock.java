@@ -54,10 +54,6 @@ public class Stock implements StockDataModel {
         this.sharesOutstanding = sharesOutstanding;
     }
 
-    public double getInitialPrice() {
-        return price;
-    }
-
     public void setInitialPrice(Double initialPrice) {
         this.price = initialPrice;
     }

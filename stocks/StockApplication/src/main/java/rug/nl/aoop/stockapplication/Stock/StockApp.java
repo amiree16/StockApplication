@@ -80,18 +80,18 @@ public class StockApp implements ConnectionListener {
             if (message != null) {
 
                 Map<String, Object> params = new HashMap<>();
-                /*
-                String[] parts = message.getBody().split(" ");
 
+                String[] parts = message.getBody().split(" ");
+                // error with parsing doubles
                 String symbol = parts[0];
-                double amount = Integer.parseInt(parts[1]);
-                double limit = Integer.parseInt(parts[2]);
-                Integer id = Integer.parseInt(parts[3]);
+                double amount = Double.parseDouble(parts[1]);
+                double price = Double.parseDouble(parts[2]);
+                int id = Integer.parseInt(parts[3]);
                 params.put("symbol", symbol);
                 params.put("amount", amount);
-                params.put("limit", limit);
+                params.put("price", price);
                 params.put("id", id);
-                */
+
                 System.out.println("Command -> " + message.getHeader() + " : " +  message.getBody());
 
                 commandHandler.handleCommand(message.getHeader(), params);

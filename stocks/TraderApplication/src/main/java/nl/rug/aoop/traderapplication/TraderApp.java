@@ -60,7 +60,7 @@ public class TraderApp {
                 String body = symbol + " " + price + " " + amount;
                 */
 
-                String body = listOfStocks.get(0).getSymbol() + " " + listOfStocks.get(0).getPrice() + " " + 100;
+                String body = listOfStocks.get(0).getSymbol() + " " + listOfStocks.get(0).getPrice() + " " + 100.0;
 
                 Message message = new Message("Buy", body);
                 bot.getNetworkProducer().put(message);

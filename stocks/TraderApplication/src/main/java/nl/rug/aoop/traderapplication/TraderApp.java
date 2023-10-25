@@ -1,6 +1,9 @@
 package nl.rug.aoop.traderapplication;
 
+import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.networking.Client.Client;
+import nl.rug.aoop.traderapplication.Strategy.RandomStrategy;
+import nl.rug.aoop.traderapplication.Strategy.TradeStrategy;
 import rug.nl.aoop.stockapplication.Stock;
 import rug.nl.aoop.stockapplication.StockExchange;
 import rug.nl.aoop.stockapplication.Trader;
@@ -8,6 +11,7 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Trader app class.
@@ -30,7 +34,6 @@ public class TraderApp {
             try{
                 Client client = new Client(new InetSocketAddress("localhost", 6200));
                 TraderBot traderBot = new TraderBot(client, trader);
-                traderBot.getClient().run();
                 traderBotList.add(traderBot);
             }catch (IOException e){
                 e.printStackTrace();
@@ -43,18 +46,27 @@ public class TraderApp {
      * start method.
      */
     public void start() {
-        while(tradersRunning()){
-            for(TraderBot bot : traderBotList){
-                System.out.println("hello");
-                // generate strategy
-                // send strategy as command message through the network producer of the bot
-            }
+        for(TraderBot bot : traderBotList){
+            /*
+            TradeStrategy strategy = new RandomStrategy(listOfStocks, bot.getTrader());
+            Map<String, Object> strategyInfo = strategy.generateTradeStrategy();
+
+            String head = (String)   strategyInfo.get("command");
+            String symbol = (String) strategyInfo.get("symbol");
+            double amount = (double) strategyInfo.get("amount");
+            double limit = (double) strategyInfo.get("limit");
+
+            String body = symbol + " " + limit + " " + amount;
+            */
+
+            Message message = new Message("head", "body");
+            bot.getNetworkProducer().put(message);
         }
     }
 
-    private boolean tradersRunning(){
+    private boolean tradersConnected(){
         for(TraderBot bot : traderBotList){
-            if (bot.getClient().isRunning()) {
+            if (bot.getClient().isConnected()) {
                 return true;
             }
         }

@@ -31,11 +31,13 @@ public class RandomStrategy implements TradeStrategy{
         String command = randomCommand();
         Stock stock = randomStock();
         double amount = randomAmount();
+        double limit = 100000; // to be defined later
 
+        // need to check if trader can do this trade or not
         randomTradeStrategy.put("command", command);
-        randomTradeStrategy.put("stock", stock);
+        randomTradeStrategy.put("symbol", stock.getSymbol());
         randomTradeStrategy.put("amount", amount);
-        randomTradeStrategy.put("trader", trader.getName());
+        randomTradeStrategy.put("limit", limit);
 
         return randomTradeStrategy;
     }

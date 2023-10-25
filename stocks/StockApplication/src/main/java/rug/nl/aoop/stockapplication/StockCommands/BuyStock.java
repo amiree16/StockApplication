@@ -40,8 +40,12 @@ public class BuyStock extends AbstractStockCommand {
 
         for(Trader trader : traderList){ // update traderList
             if(traderList.indexOf(trader) == id){
-                double previous = (double) trader.getStockPortfolio().getOwnedShares().get(symbol);
-                trader.getStockPortfolio().getOwnedShares().put(symbol, previous + amount);
+                if(trader.getStockPortfolio().getOwnedShares().containsKey(symbol)){
+                    int previous = (int) trader.getStockPortfolio().getOwnedShares().get(symbol);
+                    trader.getStockPortfolio().getOwnedShares().put(symbol, previous + amount);
+                }else{
+                    trader.getStockPortfolio().getOwnedShares().put(symbol, amount);
+                }
                 break;
             }
         }

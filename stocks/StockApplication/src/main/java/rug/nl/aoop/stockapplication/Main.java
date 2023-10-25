@@ -1,6 +1,8 @@
 package rug.nl.aoop.stockapplication;
 
 import lombok.extern.slf4j.Slf4j;
+import rug.nl.aoop.stockapplication.Stock.StockApp;
+
 import java.io.IOException;
 
 /**

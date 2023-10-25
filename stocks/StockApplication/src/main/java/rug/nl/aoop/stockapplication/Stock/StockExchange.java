@@ -1,4 +1,4 @@
-package rug.nl.aoop.stockapplication;
+package rug.nl.aoop.stockapplication.Stock;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,6 +8,7 @@ import nl.rug.aoop.model.StockDataModel;
 import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.model.TraderDataModel;
 import nl.rug.aoop.util.YamlLoader;
+import rug.nl.aoop.stockapplication.Trader;
 
 import java.io.IOException;
 import java.nio.file.Path;

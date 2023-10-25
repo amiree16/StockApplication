@@ -1,6 +1,6 @@
 package rug.nl.aoop.stockapplication.StockCommands;
 
-import rug.nl.aoop.stockapplication.Stock;
+import rug.nl.aoop.stockapplication.Stock.Stock;
 import rug.nl.aoop.stockapplication.Trader;
 import java.util.List;
 import java.util.Map;

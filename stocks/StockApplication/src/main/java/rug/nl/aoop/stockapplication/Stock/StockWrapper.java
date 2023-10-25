@@ -1,4 +1,4 @@
-package rug.nl.aoop.stockapplication;
+package rug.nl.aoop.stockapplication.Stock;
 
 import java.util.Map;
 

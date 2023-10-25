@@ -1,4 +1,4 @@
-package rug.nl.aoop.stockapplication;
+package rug.nl.aoop.stockapplication.Stock;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
@@ -25,4 +25,20 @@ public class StockPortfolio {
         this.ownedShares = ownedShares;
     }
 
+    public boolean isEmpty() {
+        for(Map.Entry<String, Double> entry : ownedShares.entrySet()){
+            if(entry.getValue() != 0){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean haveStock(String stock){
+        return ownedShares.containsKey(stock);
+    }
+
+    public double haveToSell(String stock){
+        return ownedShares.get(stock);
+    }
 }

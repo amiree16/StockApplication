@@ -11,4 +11,6 @@ module StockApplication {
     requires util;
     requires org.slf4j;
     opens rug.nl.aoop.stockapplication to com.fasterxml.jackson.databind;
+    exports rug.nl.aoop.stockapplication.Stock;
+    opens rug.nl.aoop.stockapplication.Stock to com.fasterxml.jackson.databind;
 }

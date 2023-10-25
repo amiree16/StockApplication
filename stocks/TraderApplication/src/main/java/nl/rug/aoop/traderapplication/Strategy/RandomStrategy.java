@@ -1,11 +1,12 @@
 package nl.rug.aoop.traderapplication.Strategy;
 
-import rug.nl.aoop.stockapplication.Stock;
+import rug.nl.aoop.stockapplication.Stock.Stock;
 import rug.nl.aoop.stockapplication.Trader;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /**
  * random strategy class.
@@ -13,6 +14,7 @@ import java.util.Map;
 public class RandomStrategy implements TradeStrategy{
     private List<Stock> stocks;
     private Trader trader;
+    private Random random;
 
     /**
      * constructor method.
@@ -22,6 +24,7 @@ public class RandomStrategy implements TradeStrategy{
     public RandomStrategy(List<Stock> stocks, Trader trader){
         this.stocks = stocks;
         this.trader = trader;
+        random = new Random();
     }
 
     @Override
@@ -29,35 +32,42 @@ public class RandomStrategy implements TradeStrategy{
         Map<String, Object> randomTradeStrategy = new HashMap<>();
 
         String command = randomCommand();
-        Stock stock = randomStock();
-        double amount = randomAmount();
-        double limit = 100000; // to be defined later
+        Stock stock = randomStock(command);
+        double amount = randomAmount(stock, command);
+        double limit = stock.getPrice(); // to be defined later
 
         // need to check if trader can do this trade or not
         randomTradeStrategy.put("command", command);
         randomTradeStrategy.put("symbol", stock.getSymbol());
         randomTradeStrategy.put("amount", amount);
-        randomTradeStrategy.put("limit", limit);
+        randomTradeStrategy.put("limit", limit); // price at which last sold or bought for
 
         return randomTradeStrategy;
     }
 
-    private String randomCommand(){
-        int order = 1 + (int) (Math.random() * ((2 - 1) - 1));
-        if(order == 1){
+    private String randomCommand(){ // take into consideration if stock portfolio is empty
+        if(trader.getStockPortfolio().isEmpty()){
             return "Buy";
         }else{
-            return "Sell";
+            boolean order = random.nextBoolean();
+            return (order ? "Buy" : "Sell");
         }
     }
 
-    private Stock randomStock(){
-        int stock = (int) (Math.random() * (stocks.size() - 1));
+    private Stock randomStock(String command){ // take into consideration if Sell need to have stock
+        int stock = random.nextInt(0, stocks.size());
+        while(command.equals("Sell") && trader.getStockPortfolio().haveStock(stocks.get(stock).getSymbol())){
+            stock = random.nextInt(0, stocks.size());
+        }
         return stocks.get(stock);
     }
 
-    private double randomAmount(){
-        return Math.random()*(trader.getFunds() - 1);
+    private double randomAmount(Stock stock, String command){ // take into consideration if Buy need to have funds
+        double amount = random.nextDouble(trader.getFunds() / stock.getPrice());
+        while (command.equals("Sell") && (amount > trader.getStockPortfolio().haveToSell(stock.getSymbol())) ){
+            amount = random.nextDouble(trader.getFunds() / stock.getPrice());
+        }
+        return amount;
     }
 
 }

@@ -2,6 +2,9 @@ package rug.nl.aoop.stockapplication;
 
 import lombok.Getter;
 import nl.rug.aoop.model.TraderDataModel;
+import rug.nl.aoop.stockapplication.Stock.Stock;
+import rug.nl.aoop.stockapplication.Stock.StockPortfolio;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;

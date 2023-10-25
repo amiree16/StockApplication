@@ -1,4 +1,4 @@
-package rug.nl.aoop.stockapplication;
+package rug.nl.aoop.stockapplication.Stock;
 
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.command.CommandHandler;
@@ -13,6 +13,8 @@ import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Server.ConnectionListener;
 import nl.rug.aoop.networking.Server.Server;
 import rug.nl.aoop.stockapplication.StockCommands.StockApplicationCommandHandler;
+import rug.nl.aoop.stockapplication.Trader;
+
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.util.HashMap;
@@ -40,7 +42,7 @@ public class StockApp implements ConnectionListener {
     /**
      * constructor method.
      */
-    public StockApp() throws IOException{
+    public StockApp(){
         stockExchange = new StockExchange();
         queue = new ThreadSafeQueue();
 

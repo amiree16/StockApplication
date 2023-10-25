@@ -2,7 +2,7 @@ package rug.nl.aoop.stockapplication.StockCommands;
 
 import nl.rug.aoop.command.AbstractCommandHandlerFactory;
 import nl.rug.aoop.command.CommandHandler;
-import rug.nl.aoop.stockapplication.Stock;
+import rug.nl.aoop.stockapplication.Stock.Stock;
 import rug.nl.aoop.stockapplication.Trader;
 
 import java.util.List;

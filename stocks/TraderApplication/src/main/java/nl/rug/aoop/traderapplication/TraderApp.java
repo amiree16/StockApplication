@@ -2,16 +2,13 @@ package nl.rug.aoop.traderapplication;
 
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.networking.Client.Client;
-import nl.rug.aoop.traderapplication.Strategy.RandomStrategy;
-import nl.rug.aoop.traderapplication.Strategy.TradeStrategy;
-import rug.nl.aoop.stockapplication.Stock;
-import rug.nl.aoop.stockapplication.StockExchange;
+import rug.nl.aoop.stockapplication.Stock.Stock;
+import rug.nl.aoop.stockapplication.Stock.StockExchange;
 import rug.nl.aoop.stockapplication.Trader;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Trader app class.

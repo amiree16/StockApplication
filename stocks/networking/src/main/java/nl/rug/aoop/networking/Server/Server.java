@@ -19,7 +19,7 @@ import java.util.concurrent.Executors;
  */
 @Slf4j
 @Getter
-public class Server implements Runnable{
+public class Server implements Runnable {
     private final int port;
     private ServerSocket serverSocket;
 
@@ -31,7 +31,8 @@ public class Server implements Runnable{
 
     /**
      * Constructor method.
-     * @param port port
+     *
+     * @param port           port
      * @param messageHandler messageHandler
      */
 
@@ -43,22 +44,22 @@ public class Server implements Runnable{
 
     }
 
-    public int getPort(){
+    public int getPort() {
         return this.serverSocket.getLocalPort();
     }
 
     @Override
-    public void run(){
+    public void run() {
         //Start the server:
         running = true;
-        while(running){
+        while (running) {
             try {
                 Socket socket = this.serverSocket.accept();
                 //Every time we have a new connection, we create a new ClientHandler
                 log.info("New connection from client " + id);
 
                 ClientHandler clientHandler = new ClientHandler(socket, id, messageHandler);
-                clientHandlerMap.put(id,clientHandler);
+                clientHandlerMap.put(id, clientHandler);
                 this.service.submit(clientHandler); // submits with a thread pole and will start it
                 id++;
             } catch (IOException e) {
@@ -70,13 +71,13 @@ public class Server implements Runnable{
     /**
      * method to terminate server.
      */
-    public void terminate(){
+    public void terminate() {
         //Terminate the server
         running = false;
         this.service.shutdown();
     }
 
-    public boolean isRunning(){
+    public boolean isRunning() {
         return this.running;
     }
 
@@ -85,9 +86,12 @@ public class Server implements Runnable{
             handler.sendMessages(message);
         }
     }
-    public void sendTrader(int idClientHandler,String message){
-        clientHandlerMap.get(idClientHandler).sendMessages(message);
+
+    public void sendTrader(int idClientHandler, String message) {
+        for (ClientHandler handler : clientHandlerMap.values()) {
+            clientHandlerMap.get(idClientHandler).equals(handler.getId());
+            handler.sendMessages(message);
+            break;
+        }
     }
-
-
 }

@@ -48,7 +48,7 @@ public class StockApp implements ConnectionListener {
         listOfTrader = stockExchange.getListOfTraders();
 
         StockApplicationCommandHandler stockApplicationCommandHandler =
-                new StockApplicationCommandHandler(listOfTrader,listOfStocks); // stock list to add
+                new StockApplicationCommandHandler(listOfTrader,listOfStocks);
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
 
         handleCommand = new HandleCommand(new MqProducerCommandHandler(queue).createCommandHandler());
@@ -90,7 +90,7 @@ public class StockApp implements ConnectionListener {
                 params.put("limit", limit);
                 params.put("id", id);
                 */
-                System.out.println(message.getHeader() + " : " +  message.getBody());
+                System.out.println("Command -> " + message.getHeader() + " : " +  message.getBody());
 
                 commandHandler.handleCommand(message.getHeader(), params);
             }
@@ -117,5 +117,10 @@ public class StockApp implements ConnectionListener {
         System.out.println("New client connected: " + clientId);
         //Additional logic goes here...
     }
+
+    public void terminate(){
+        server.terminate();
+    }
+
 }
 

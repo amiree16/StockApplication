@@ -24,6 +24,6 @@ public class BuyStock extends AbstractStockCommand {
      */
     @Override
     public void execute(Map<String, Object> params) {
-        System.out.println("COMMAND BEING FOUND");
+        System.out.println("BUY COMMAND EXECUTING");
     }
 }

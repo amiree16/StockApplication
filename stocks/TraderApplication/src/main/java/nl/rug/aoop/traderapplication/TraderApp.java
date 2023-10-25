@@ -59,7 +59,7 @@ public class TraderApp {
             String body = symbol + " " + limit + " " + amount;
             */
 
-            Message message = new Message("head", "body");
+            Message message = new Message("Buy", "body");
             bot.getNetworkProducer().put(message);
         }
     }

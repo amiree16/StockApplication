@@ -78,6 +78,7 @@ public class TraderApp {
                 }
                  */
             }
+            // print updated stock list
             // add delay of x seconds
             break;
         }

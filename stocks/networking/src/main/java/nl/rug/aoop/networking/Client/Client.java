@@ -1,5 +1,6 @@
 package nl.rug.aoop.networking.Client;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Server.Communicator;
 
@@ -17,6 +18,7 @@ import java.util.regex.Pattern;
  * Client class.
  */
 @Slf4j
+@Getter
 public class Client implements Runnable, Communicator{
     private InetSocketAddress address;
     /**

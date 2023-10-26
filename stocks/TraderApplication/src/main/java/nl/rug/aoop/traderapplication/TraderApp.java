@@ -2,6 +2,7 @@ package nl.rug.aoop.traderapplication;
 
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.networking.Client.Client;
+import rug.nl.aoop.stockapplication.Order.Order;
 import rug.nl.aoop.stockapplication.Stock.StockExchange;
 import rug.nl.aoop.stockapplication.Transaction.Transaction;
 import rug.nl.aoop.stockapplication.Trader;
@@ -62,19 +63,20 @@ public class TraderApp {
 
                 bot.getNetworkProducer().put(message);
 
-                System.out.println(bot.getClient().getLatestMessage());
+                String echo = bot.getClient().getLatestMessage();
 
-                /*
-
-                try{
-                    Transaction transaction = Transaction.fromJson(bot.getClient().getLatestMessage());
-                    System.out.println("transaction occured");
-                }catch(IllegalStateException e){
-                    System.out.println("Execution");
+                while (echo == null) {
+                    echo = bot.getClient().getLatestMessage();
                 }
+                System.out.println(echo);
 
+                Transaction transaction = Transaction.fromJson(echo);
+                /*
+                if(transaction.getBuy() != null){
+                    stockExchange.updateViaTransaction(transaction); // updates trader stockExchange
+
+                }
                  */
-                //stockExchange.updateViaTransaction(transaction); // updates trader stockExchange
             }
             // add delay of x seconds
             break;

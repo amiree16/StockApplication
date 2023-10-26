@@ -33,9 +33,9 @@ public class BuyStock extends AbstractStockCommand {
         ClientHandler clientHandler = server.getClientHandlerMap().get(order.getTraderId());
 
         if(transaction != null){
-            clientHandler.sendMessages("A Buy");
+            clientHandler.sendMessages(transaction.toJson());
         }else{
-            clientHandler.sendMessages("B Buy");
+            clientHandler.sendMessages(new Transaction(null, null, null, false, true).toJson());
         }
     }
 }

@@ -55,9 +55,9 @@ public class Client implements Runnable, Communicator{
             throw new IOException("Error: Socket didn't connect");
         }
         connected = true;
-        startListening();
         in = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
         out = new PrintWriter(this.socket.getOutputStream(),true);
+        startListening();
     }
 
     @Override

@@ -8,6 +8,7 @@ import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.model.StockDataModel;
 import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.model.TraderDataModel;
+import nl.rug.aoop.networking.Server.Server;
 import nl.rug.aoop.util.YamlLoader;
 import rug.nl.aoop.stockapplication.Trader;
 
@@ -24,7 +25,6 @@ import java.util.Map;
 public class StockExchange implements StockExchangeDataModel {
     private List<Stock> listOfStocks;
     private List<Trader> listOfTraders;
-    private List<Message> orders;
     private List<Message> bids;
     private List<Message> asks;
     private List<Message> history;
@@ -59,7 +59,6 @@ public class StockExchange implements StockExchangeDataModel {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        orders = new ArrayList<>();
         asks = new ArrayList<>();
         bids = new ArrayList<>();
         history = new ArrayList<>();
@@ -85,11 +84,6 @@ public class StockExchange implements StockExchangeDataModel {
         return listOfTraders.size();
     }
 
-    public void addOrder(Message message){
-        // find match
-        // if no match found add to bids or orders
-    }
-
     public void addBid(Message message){
         bids.add(message);
     }
@@ -98,11 +92,17 @@ public class StockExchange implements StockExchangeDataModel {
         asks.add(message);
     }
 
-    public Message findBidMatch(Message message){
+    public Message findBuyMatch(Message message){ // finding lowest sell order
+        if(bids.isEmpty()){
+            return null;
+        }
         return message;
     }
 
-    public Message findAskMatch(Message message){
+    public Message findSellMatch(Message message){ // finding the highest buy order
+        if(asks.isEmpty()){
+            return null;
+        }
         return message;
     }
 

@@ -13,4 +13,9 @@ module StockApplication {
     opens rug.nl.aoop.stockapplication to com.fasterxml.jackson.databind;
     exports rug.nl.aoop.stockapplication.Stock;
     opens rug.nl.aoop.stockapplication.Stock to com.fasterxml.jackson.databind;
+    requires com.google.gson;
+    opens rug.nl.aoop.stockapplication.Transaction to com.google.gson;
+    opens rug.nl.aoop.stockapplication.Order to com.google.gson;
+    exports rug.nl.aoop.stockapplication.Transaction;
+    exports rug.nl.aoop.stockapplication.Order;
 }

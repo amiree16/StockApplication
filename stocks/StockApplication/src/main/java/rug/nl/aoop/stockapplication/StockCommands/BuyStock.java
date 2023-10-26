@@ -2,11 +2,10 @@ package rug.nl.aoop.stockapplication.StockCommands;
 
 import nl.rug.aoop.networking.Server.ClientHandler;
 import nl.rug.aoop.networking.Server.Server;
-import rug.nl.aoop.stockapplication.Stock.Order;
-import rug.nl.aoop.stockapplication.Stock.Stock;
+import rug.nl.aoop.stockapplication.Order.Order;
 import rug.nl.aoop.stockapplication.Stock.StockExchange;
-import rug.nl.aoop.stockapplication.Trader;
-import java.util.List;
+import rug.nl.aoop.stockapplication.Transaction.Transaction;
+
 import java.util.Map;
 
 /**
@@ -30,9 +29,13 @@ public class BuyStock extends AbstractStockCommand {
         System.out.println("BUY COMMAND EXECUTING");
         Order order = (Order) params.get("order");
 
-        stockExchange.resolveBuy(order);
-
+        Transaction transaction = stockExchange.resolveBuy(order);
         ClientHandler clientHandler = server.getClientHandlerMap().get(order.getTraderId());
-        clientHandler.sendMessagesBack("Your buy order: " + order.getSymbol() + " " + order.getAmount() + " " + order.getPrice()+ " " + order.getTraderId());
+
+        if(transaction != null){
+            clientHandler.sendMessages("A Buy");
+        }else{
+            clientHandler.sendMessages("B Buy");
+        }
     }
 }

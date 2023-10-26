@@ -1,5 +1,6 @@
 package nl.rug.aoop.networking.Server;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
 import java.io.BufferedReader;
@@ -15,6 +16,7 @@ import java.util.ArrayList;
  */
 
 @Slf4j
+@Getter
 public class ClientHandler implements Runnable, Communicator {
     private Socket socket;
     private final BufferedReader in;
@@ -43,7 +45,7 @@ public class ClientHandler implements Runnable, Communicator {
     public void run(){
         running = true;
         //write output to the user
-        out.println("Hello, enter END to exit");
+        //out.println("Hello, enter END to exit");
         //read input and echo it back
         while(running){
             try {
@@ -54,7 +56,7 @@ public class ClientHandler implements Runnable, Communicator {
                     break; // else runs recursively
                 }
                 log.info("Received from client with id " + id + ": " + fromClient);
-                //sendMessages(fromClient);
+                sendMessages(fromClient);
                 fromClient = fromClient + id;
                 messageHandler.handleMessage(fromClient, this);
                 break;
@@ -79,13 +81,7 @@ public class ClientHandler implements Runnable, Communicator {
     }
 
     @Override
-    public void sendMessages(String message ){
+    public void sendMessages(String message){
         out.println(message);
-    }
-    public void sendMessagesBack(String message ){
-        out.println(message);
-    }
-    public int getId(){
-        return id;
     }
 }

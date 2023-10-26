@@ -8,7 +8,6 @@ import rug.nl.aoop.stockapplication.Stock.StockPortfolio;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Trader class.
@@ -20,6 +19,9 @@ public class Trader implements TraderDataModel {
     private double funds;
     private StockPortfolio stockPortfolio;
     private List<Stock> listOfStocks;
+    //private List<Order> sellTranscationHistory;
+    //private List<Order> buyTransactionHistory;
+
 
     /**
      * Constructor method.

@@ -77,21 +77,4 @@ public class Server implements Runnable {
     public boolean isRunning() {
         return this.running;
     }
-/*
-    public void sendMessageToAllClients(String message) {
-        for (ClientHandler handler : clientHandlerMap.values()) {
-            handler.sendMessages(message);
-        }
-    }
-
-    public void sendTrader(int idClientHandler, String message) {
-        for (ClientHandler handler : clientHandlerMap.values()) {
-            if(clientHandlerMap.get(idClientHandler).equals(handler.getId()) {
-                handler.sendMessages(message);
-                break;
-            }
-        }
-    }
-
- */
 }

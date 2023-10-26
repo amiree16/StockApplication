@@ -93,7 +93,7 @@ public class Client implements Runnable, Communicator{
                         log.info("Server sent: " + fromServer);
                         latestMessage = fromServer;
                     }
-                } catch (IOException e) {
+                } catch (IOException | NullPointerException e) {
                     log.error("Error reading message from server", e);
                 }
             }

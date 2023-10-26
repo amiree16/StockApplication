@@ -8,9 +8,10 @@ import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.model.StockDataModel;
 import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.model.TraderDataModel;
-import nl.rug.aoop.networking.Server.Server;
 import nl.rug.aoop.util.YamlLoader;
+import rug.nl.aoop.stockapplication.Order.Order;
 import rug.nl.aoop.stockapplication.Trader;
+import rug.nl.aoop.stockapplication.Transaction.Transaction;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -146,12 +147,12 @@ public class StockExchange implements StockExchangeDataModel {
         return mostExpensiveBid;
     }
 
-    public void resolveBuy(Order order){
+    public Transaction resolveBuy(Order order){
         Order ask = findBuyMatch(order);
 
         if(ask == null){
             addBid(ask);
-            return;
+            return null;
         }
 
         for(Stock stock : listOfStocks){
@@ -174,23 +175,27 @@ public class StockExchange implements StockExchangeDataModel {
         }
 
         Order sell = new Order(order.getSymbol(), ask.getPrice(), order.getAmount(), ask.getTraderId());
+        boolean partial = false;
 
         if(ask.getAmount() - order.getAmount() > 0){
             ask.setAmount(ask.getAmount() - order.getAmount());
+            partial = true;
         }else{
             asks.remove(ask);
         }
 
         AddHistoryBuy(order);
         AddHistorySell(sell);
+
+        return new Transaction(sell, order, ask, false, partial);
     }
 
-    public void resolveSell(Order order){
+    public Transaction resolveSell(Order order){
         Order bid = findSellMatch(order);
 
         if(bid == null){
             addAsk(bid);
-            return;
+            return null;
         }
 
         for(Stock stock : listOfStocks){
@@ -213,15 +218,19 @@ public class StockExchange implements StockExchangeDataModel {
         }
 
         Order buy = new Order(order.getSymbol(), bid.getPrice(), order.getAmount(), bid.getTraderId());
+        boolean partial = false;
 
         if(bid.getAmount() - order.getAmount() > 0){ // buyer match still needs more
             bid.setAmount(bid.getAmount() - order.getAmount());
+            partial = true;
         }else{
             bids.remove(bid);
         }
 
         AddHistorySell(order);
         AddHistoryBuy(buy);
+
+        return new Transaction(order, buy, bid, true, partial);
     }
 
     public Order toOrder(Message message){
@@ -237,6 +246,36 @@ public class StockExchange implements StockExchangeDataModel {
         Order order = new Order(symbol, price, amount, id);
 
         return order;
+    }
+
+    public void updateViaTransaction(Transaction transaction){
+        Order buy = Order.fromJson(transaction.getBuy());
+        Order sell = Order.fromJson(transaction.getSell());
+        Order extra = Order.fromJson(transaction.getLeftover());
+
+        for(Stock stock : listOfStocks){
+            if(stock.getSymbol().equals(buy.getSymbol())){
+                stock.setInitialPrice(stock.getPrice());
+            }
+        }
+
+        Trader seller = listOfTraders.get(sell.getTraderId());
+        Trader buyer = listOfTraders.get(buy.getTraderId());
+
+        if(transaction.isSellTransaction()){
+            if(transaction.isPartial()){
+
+            }else{
+
+            }
+        }else{
+            if(transaction.isPartial()){
+
+            }else{
+
+            }
+        }
+
     }
 
 }

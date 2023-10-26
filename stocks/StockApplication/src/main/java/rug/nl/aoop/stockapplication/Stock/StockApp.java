@@ -10,15 +10,13 @@ import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
 import nl.rug.aoop.messagequeue.Producer.NetworkProducer;
 import nl.rug.aoop.messagequeue.QueueCommands.MqProducerCommandHandler;
 import nl.rug.aoop.networking.Client.Client;
-import nl.rug.aoop.networking.Server.ConnectionListener;
 import nl.rug.aoop.networking.Server.Server;
+import rug.nl.aoop.stockapplication.Order.Order;
 import rug.nl.aoop.stockapplication.StockCommands.StockApplicationCommandHandler;
-import rug.nl.aoop.stockapplication.Trader;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

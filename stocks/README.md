@@ -4,6 +4,7 @@
 
   <p align="center">
     < add a very short description here (1 sentence)>
+smdbgdsj
   </p>
 </p>
 
@@ -23,6 +24,8 @@
 ## About The Project
 
 <!-- Add short description about the project here -->
+The project is attempting to recreate a basic stock application and a basic trader application. The two applications
+are linked together using a basic implementation of the network.
 
 ## Getting Started
 
@@ -45,13 +48,33 @@ mvn install
 
 <!--
 Describe how to run your program here. These should be a few very simple steps.
+Only you need to do to run our application is to start the main for both applications, but make sure that you start the stock application first.
 -->
 
 ## Modules
 
 <!--
 Describe each module in the project, what their purpose is and how they are used in your program. Try to aim for at least 100 words per module.
+
+Command module:
+
+The command module implements the Command Pattern. We use this pattern in our code to make it easier to add more commands if we wish to in our application. 
+The pattern works by having an interface with an "execute" method that executes any command we would create. We map a key word with a class that implements the logic behind the command and the "execute" interface. 
+This way, we can execute any command using a single method which makes it very easy to maintain, the readability of the program.
+
+Message Queue module:
+
+The message queue module is used to implement the queue that we are going to use in this assignment. We implement a queue that is thread safe which means that it is impossible
+for multiple threads to access it at the same time. We also implement a producer and consumer which are two classes that are able to add elements to the queue, respectively to take elements from the queue.
+One of the most important classes of this module is the HandleCommand class which handles when a command is put in the queue by breaking it down in parameters and passing it to the command module.
 -->
+
+Networking module:
+
+The networking module is created to have the behaviour of a library. Just like the command module, it does not have any dependency to other modules. We use the networking
+to create a basic implementation of a server which interacts with different users that connect to it. Whenever a new user connects to the server we create a client and a client handler.
+The client is used to handle the user and the client handler is used to handle the server. The reason for this is that the server and user are not allowed to communicate directly with one another for security reasons.
+
 
 ## Design
 

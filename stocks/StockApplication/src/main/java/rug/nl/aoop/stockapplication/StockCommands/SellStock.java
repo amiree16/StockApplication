@@ -34,6 +34,6 @@ public class SellStock extends AbstractStockCommand{
         stockExchange.resolveSell(order);
 
         ClientHandler clientHandler = server.getClientHandlerMap().get(order.getTraderId());
-        clientHandler.sendMessages("Your sell order: " + order.getSymbol() + " " + order.getAmount() + " " + order.getPrice());
+        clientHandler.sendMessages("Your sell order: " + order.getSymbol() + " " + order.getAmount() + " " + order.getPrice() + " " + order.getTraderId());
     }
 }

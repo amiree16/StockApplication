@@ -64,6 +64,8 @@ public class TraderApp {
 
                 Message message = new Message("Buy", body);
                 bot.getNetworkProducer().put(message);
+                System.out.println(bot.getClient().getLatestMessage());
+
 
             }
         //}

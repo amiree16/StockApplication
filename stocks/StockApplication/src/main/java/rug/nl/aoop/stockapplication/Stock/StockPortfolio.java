@@ -20,15 +20,11 @@ public class StockPortfolio {
     public StockPortfolio(){
         ownedShares = new HashMap<>();
     }
-
-    public void setOwnedShares(Map<String, Object> ownedShares) {
-        this.ownedShares = ownedShares;
-    }
-
     /**
      * isEmpty method.
      * @return empty
      */
+
     public boolean isEmpty() {
         for(Map.Entry<String, Object> entry : ownedShares.entrySet()){
             if((int)entry.getValue() > 0){

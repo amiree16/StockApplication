@@ -84,8 +84,8 @@ public class TraderApp {
 
             try {
                 Thread.sleep(delay*1000);
-            } catch (InterruptedException e) {
-               e.printStackTrace();
+            }catch (InterruptedException e){
+                e.printStackTrace();
             }
         }
     }

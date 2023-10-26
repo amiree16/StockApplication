@@ -51,9 +51,4 @@ public class Trader implements TraderDataModel {
                 ", stockPortfolio=" + stockPortfolio +
                 '}';
     }
-
-    public void setListOfStocks(List<Stock> listOfStocks) {
-        this.listOfStocks = listOfStocks;
-    }
-
 }

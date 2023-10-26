@@ -6,11 +6,8 @@ import nl.rug.aoop.networking.Client.MessageHandler;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -80,7 +77,7 @@ public class Server implements Runnable {
     public boolean isRunning() {
         return this.running;
     }
-
+/*
     public void sendMessageToAllClients(String message) {
         for (ClientHandler handler : clientHandlerMap.values()) {
             handler.sendMessages(message);
@@ -89,9 +86,12 @@ public class Server implements Runnable {
 
     public void sendTrader(int idClientHandler, String message) {
         for (ClientHandler handler : clientHandlerMap.values()) {
-            clientHandlerMap.get(idClientHandler).equals(handler.getId());
-            handler.sendMessages(message);
-            break;
+            if(clientHandlerMap.get(idClientHandler).equals(handler.getId()) {
+                handler.sendMessages(message);
+                break;
+            }
         }
     }
+
+ */
 }

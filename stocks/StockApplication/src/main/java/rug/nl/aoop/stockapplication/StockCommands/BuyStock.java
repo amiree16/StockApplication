@@ -33,6 +33,6 @@ public class BuyStock extends AbstractStockCommand {
         int id = (int) params.get("id");
 
         ClientHandler clientHandler = server.getClientHandlerMap().get(id);
-        clientHandler.sendMessages("hello echo back");
+        clientHandler.sendMessages("Your buy order: " + symbol + " " + amount + " " + price);
     }
 }

@@ -45,7 +45,7 @@ public class TraderApp {
     /**
      * start method.
      */
-    public void start() {
+    public void start(){
         //while(true){
             for(TraderBot bot : traderBotList){
                 /*
@@ -64,6 +64,7 @@ public class TraderApp {
 
                 Message message = new Message("Buy", body);
                 bot.getNetworkProducer().put(message);
+
             }
         //}
     }

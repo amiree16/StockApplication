@@ -30,6 +30,8 @@ public class BuyStock extends AbstractStockCommand {
         System.out.println("BUY COMMAND EXECUTING");
         Order order = (Order) params.get("order");
 
+        stockExchange.resolveBuy(order);
+
         ClientHandler clientHandler = server.getClientHandlerMap().get(order.getTraderId());
         clientHandler.sendMessages("Your buy order: " + order.getSymbol() + " " + order.getAmount() + " " + order.getPrice());
     }

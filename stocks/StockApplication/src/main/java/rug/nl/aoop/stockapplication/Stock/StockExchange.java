@@ -14,10 +14,7 @@ import rug.nl.aoop.stockapplication.Trader;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * StockExchange class.
@@ -28,7 +25,8 @@ public class StockExchange implements StockExchangeDataModel {
     private List<Trader> listOfTraders;
     private List<Order> bids;
     private List<Order> asks;
-    private List<Order> history;
+    private List<Order> historySell;
+    private List<Order> historyBuy;
 
     /**
      * constructor method.
@@ -62,7 +60,8 @@ public class StockExchange implements StockExchangeDataModel {
         }
         asks = new ArrayList<>();
         bids = new ArrayList<>();
-        history = new ArrayList<>();
+        historySell = new ArrayList<>();
+        historyBuy = new ArrayList<>();
     }
 
     @Override
@@ -91,6 +90,14 @@ public class StockExchange implements StockExchangeDataModel {
 
     public void addAsk(Order order){
         asks.add(order);
+    }
+
+    public void AddHistorySell(Order order){
+        historySell.add(order);
+    }
+
+    public void AddHistoryBuy(Order order){
+        historyBuy.add(order);
     }
 
     public Order findBuyMatch(Order order){ // finding lowest sell order with the amount we want or more
@@ -139,24 +146,82 @@ public class StockExchange implements StockExchangeDataModel {
         return mostExpensiveBid;
     }
 
-    public void resolveBuy(Message order){
-        Order ask = findBuyMatch(toOrder(order));
+    public void resolveBuy(Order order){
+        Order ask = findBuyMatch(order);
 
         if(ask == null){
             addBid(ask);
+            return;
         }
 
+        for(Stock stock : listOfStocks){
+            if(stock.equals(order.getSymbol())){
+                stock.setInitialPrice(order.getPrice());
+            }
+        }
 
+        for(Trader trader : listOfTraders){
+            if(listOfTraders.indexOf(trader) == order.getTraderId()){ // updates buyer
+                double before = 0;
+                if(trader.getStockPortfolio().getOwnedShares().containsKey(order.getSymbol())){
+                    before = (double) trader.getStockPortfolio().getOwnedShares().get(order.getSymbol());
+                }
+                trader.getStockPortfolio().getOwnedShares().put(order.getSymbol(), before + order.getAmount());
+            }else if(listOfTraders.indexOf(trader) == ask.getTraderId()){ // updates seller
+                double before = (double) trader.getStockPortfolio().getOwnedShares().get(order.getSymbol());
+                trader.getStockPortfolio().getOwnedShares().put(order.getSymbol(), before - order.getAmount());
+            }
+        }
+
+        Order sell = new Order(order.getSymbol(), ask.getPrice(), order.getAmount(), ask.getTraderId());
+
+        if(ask.getAmount() - order.getAmount() > 0){
+            ask.setAmount(ask.getAmount() - order.getAmount());
+        }else{
+            asks.remove(ask);
+        }
+
+        AddHistoryBuy(order);
+        AddHistorySell(sell);
     }
 
-    public void resolveSell(Message order){
-        Order bid = findSellMatch(toOrder(order));
+    public void resolveSell(Order order){
+        Order bid = findSellMatch(order);
 
         if(bid == null){
             addAsk(bid);
+            return;
         }
 
+        for(Stock stock : listOfStocks){
+            if(stock.equals(order.getSymbol())){ // update stock price outstanding orders are alwyas the same
+                stock.setInitialPrice(order.getPrice());
+            }
+        }
 
+        for(Trader trader : listOfTraders){
+            if(listOfTraders.indexOf(trader) == order.getTraderId()){ // updates portfolio of seller
+                double before = (double) trader.getStockPortfolio().getOwnedShares().get(order.getSymbol());
+                trader.getStockPortfolio().getOwnedShares().put(order.getSymbol(), before - order.getAmount()); // overrides value
+            }else if(listOfTraders.indexOf(trader) == bid.getTraderId()){ // updates portfolio of buyer
+                double before = 0;
+                if(trader.getStockPortfolio().getOwnedShares().containsKey(order.getSymbol())){
+                    before = (double) trader.getStockPortfolio().getOwnedShares().get(order.getSymbol());
+                }
+                trader.getStockPortfolio().getOwnedShares().put(order.getSymbol(), before + order.getAmount());
+            }
+        }
+
+        Order buy = new Order(order.getSymbol(), bid.getPrice(), order.getAmount(), bid.getTraderId());
+
+        if(bid.getAmount() - order.getAmount() > 0){ // buyer match still needs more
+            bid.setAmount(bid.getAmount() - order.getAmount());
+        }else{
+            bids.remove(bid);
+        }
+
+        AddHistorySell(order);
+        AddHistoryBuy(buy);
     }
 
     public Order toOrder(Message message){

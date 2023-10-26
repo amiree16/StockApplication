@@ -76,7 +76,9 @@ public class StockApp{
                 System.out.println("Command -> " + message.getHeader() + " : " +  message.getBody());
                 // add to stock orders and resolver there
 
-                Map<String, Object> params = stockExchange.params(message);
+                Map<String, Object> params = new HashMap<>();
+                Order order = stockExchange.toOrder(message);
+                params.put("order", order);
                 commandHandler.handleCommand(message.getHeader(), params);
             }
         }

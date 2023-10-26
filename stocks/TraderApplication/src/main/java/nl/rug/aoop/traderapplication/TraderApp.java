@@ -68,13 +68,4 @@ public class TraderApp {
             }
         //}
     }
-
-    private boolean tradersConnected(){
-        for(TraderBot bot : traderBotList){
-            if (bot.getClient().isConnected()) {
-                return true;
-            }
-        }
-        return false;
-    }
 }

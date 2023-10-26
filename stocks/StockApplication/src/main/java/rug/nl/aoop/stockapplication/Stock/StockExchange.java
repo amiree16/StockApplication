@@ -26,9 +26,9 @@ import java.util.Map;
 public class StockExchange implements StockExchangeDataModel {
     private List<Stock> listOfStocks;
     private List<Trader> listOfTraders;
-    private List<Message> bids;
-    private List<Message> asks;
-    private List<Message> history;
+    private List<Order> bids;
+    private List<Order> asks;
+    private List<Order> history;
 
     /**
      * constructor method.
@@ -85,52 +85,93 @@ public class StockExchange implements StockExchangeDataModel {
         return listOfTraders.size();
     }
 
-    public void addBid(Message message){
-        bids.add(message);
+    public void addBid(Order order){
+        bids.add(order);
     }
 
-    public void addAsk(Message message){
-        asks.add(message);
+    public void addAsk(Order order){
+        asks.add(order);
     }
 
-    public Message findBuyMatch(Message message){ // finding lowest sell order
+    public Order findBuyMatch(Order order){ // finding lowest sell order with the amount we want or more
         if(bids.isEmpty()){
             return null;
         }
-        return message;
+
+        Order cheapestSell = null;
+        double cheapest = Integer.MAX_VALUE;
+
+        for(Order ask : asks){
+            if(order.getSymbol().equals(ask.getSymbol())){
+                if(order.getAmount() <= ask.getAmount()){
+                    if(order.getPrice() >= ask.getPrice()){
+                        if (cheapest > ask.getPrice()){
+                            cheapestSell = ask;
+                        }
+                    }
+                }
+            }
+
+        }
+        return cheapestSell;
     }
 
-    public Message findSellMatch(Message message){ // finding the highest buy order
+    public Order findSellMatch(Order order){ // finding the highest buy order
         if(asks.isEmpty()){
             return null;
         }
-        return message;
+
+        Order mostExpensiveBid = null;
+        double mostExpensive = 0;
+
+        for(Order bid : bids){
+            if(order.getSymbol().equals(bid.getSymbol())){
+                if(order.getAmount() >= bid.getAmount()){
+                    if(order.getPrice() <= bid.getPrice()){
+                        if (mostExpensive < bid.getPrice()){
+                            mostExpensiveBid = bid;
+                        }
+                    }
+                }
+            }
+
+        }
+        return mostExpensiveBid;
     }
 
-    public void resolveBuy(Message ask, Message order){
+    public void resolveBuy(Message order){
+        Order ask = findBuyMatch(toOrder(order));
+
+        if(ask == null){
+            addBid(ask);
+        }
+
 
     }
 
-    public void resolveSell(Message bid, Message order){
+    public void resolveSell(Message order){
+        Order bid = findSellMatch(toOrder(order));
+
+        if(bid == null){
+            addAsk(bid);
+        }
+
 
     }
 
-    public Map<String,Object> params(Message message){
+    public Order toOrder(Message message){
 
-        Map<String, Object> params = new HashMap<>();
         String[] parts = message.getBody().split(" ");
 
         // error with parsing doubles
         String symbol = parts[0];
-        double amount = Double.parseDouble(parts[1]);
-        double price = Double.parseDouble(parts[2]);
-        int id = Integer.parseInt(parts[3]);
-        params.put("symbol", symbol);
-        params.put("amount", amount);
-        params.put("price", price);
-        params.put("id", id);
+        double amount = Double.valueOf(parts[1]);
+        double price = Double.valueOf(parts[2]);
+        int id = Integer.valueOf(parts[3]);
 
-        return  params;
+        Order order = new Order(symbol, price, amount, id);
+
+        return order;
     }
 
 }

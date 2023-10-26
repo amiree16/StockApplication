@@ -15,6 +15,7 @@ import rug.nl.aoop.stockapplication.Trader;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -112,6 +113,24 @@ public class StockExchange implements StockExchangeDataModel {
 
     public void resolveSell(Message bid, Message order){
 
+    }
+
+    public Map<String,Object> params(Message message){
+
+        Map<String, Object> params = new HashMap<>();
+        String[] parts = message.getBody().split(" ");
+
+        // error with parsing doubles
+        String symbol = parts[0];
+        double amount = Double.parseDouble(parts[1]);
+        double price = Double.parseDouble(parts[2]);
+        int id = Integer.parseInt(parts[3]);
+        params.put("symbol", symbol);
+        params.put("amount", amount);
+        params.put("price", price);
+        params.put("id", id);
+
+        return  params;
     }
 
 }

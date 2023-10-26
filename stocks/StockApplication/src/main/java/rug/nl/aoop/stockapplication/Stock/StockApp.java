@@ -43,10 +43,6 @@ public class StockApp{
         stockExchange = new StockExchange();
         queue = new ThreadSafeQueue();
 
-        StockApplicationCommandHandler stockApplicationCommandHandler =
-                new StockApplicationCommandHandler(stockExchange);
-        commandHandler = stockApplicationCommandHandler.createCommandHandler();
-
         handleCommand = new HandleCommand(new MqProducerCommandHandler(queue).createCommandHandler());
 
         service = Executors.newCachedThreadPool();
@@ -56,6 +52,10 @@ public class StockApp{
             server = new Server(6200, handleCommand);
             log.info("Server started at port " + server.getPort());
             service.submit(server);
+
+            StockApplicationCommandHandler stockApplicationCommandHandler =
+                    new StockApplicationCommandHandler(stockExchange, server);
+            commandHandler = stockApplicationCommandHandler.createCommandHandler();
 
             // Create and display the view
             simpleViewFactory = new SimpleViewFactory();
@@ -73,21 +73,10 @@ public class StockApp{
             Message message = queue.dequeue();
             if (message != null) {
 
-                Map<String, Object> params = new HashMap<>();
-
-                String[] parts = message.getBody().split(" ");
-                // error with parsing doubles
-                String symbol = parts[0];
-                double amount = Double.parseDouble(parts[1]);
-                double price = Double.parseDouble(parts[2]);
-                int id = Integer.parseInt(parts[3]);
-                params.put("symbol", symbol);
-                params.put("amount", amount);
-                params.put("price", price);
-                params.put("id", id);
-
                 System.out.println("Command -> " + message.getHeader() + " : " +  message.getBody());
                 // add to stock orders and resolver there
+
+                Map<String, Object> params = stockExchange.params(message);
                 commandHandler.handleCommand(message.getHeader(), params);
             }
         }

@@ -25,6 +25,10 @@ public class StockPortfolio {
         this.ownedShares = ownedShares;
     }
 
+    /**
+     * isEmpty method.
+     * @return empty
+     */
     public boolean isEmpty() {
         for(Map.Entry<String, Object> entry : ownedShares.entrySet()){
             if((int)entry.getValue() > 0){
@@ -34,6 +38,11 @@ public class StockPortfolio {
         return true;
     }
 
+    /**
+     * hasStockmethod.
+     * @param stock stock
+     * @return has
+     */
     public boolean haveStock(String stock){
         return ownedShares.containsKey(stock);
     }

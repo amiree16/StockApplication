@@ -84,6 +84,10 @@ public class Client implements Runnable, Communicator{
         }
         input.close();
     }
+
+    /**
+     * startListening method.
+     */
     public void startListening() {
         Thread listeningThread = new Thread(() -> {
             while (connected) {
@@ -126,7 +130,6 @@ public class Client implements Runnable, Communicator{
      * method to know if client is connected based on a boolean which changes when connection runs or is terminated.
      * @return bool
      */
-
     public boolean isConnected() {
         return connected;
     }

@@ -96,10 +96,5 @@ public class StockApp{
             throw new RuntimeException(e);
         }
     }
-
-    public void terminate(){
-        server.terminate();
-    }
-
 }
 

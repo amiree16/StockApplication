@@ -19,33 +19,12 @@ public class Trader implements TraderDataModel {
     private double funds;
     private StockPortfolio stockPortfolio;
     private List<Stock> listOfStocks;
-    //private List<Order> sellTranscationHistory;
-    //private List<Order> buyTransactionHistory;
-
 
     /**
      * Constructor method.
      */
 
     public Trader() {
-    }
-
-    /**
-     * setStockPortfolio method.
-     * @param stockPortfolio stockPortfolio
-     */
-    public void setStockPortfolio(StockPortfolio stockPortfolio) {
-        this.stockPortfolio = stockPortfolio;
-    }
-
-    // Getters and setters
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     // Overriding the getOwnedStocks method

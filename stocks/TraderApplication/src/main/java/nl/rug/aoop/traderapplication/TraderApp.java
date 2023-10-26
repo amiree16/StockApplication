@@ -2,22 +2,23 @@ package nl.rug.aoop.traderapplication;
 
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.networking.Client.Client;
-import rug.nl.aoop.stockapplication.Order.Order;
+import nl.rug.aoop.traderapplication.Strategy.RandomStrategy;
+import nl.rug.aoop.traderapplication.Strategy.TradeStrategy;
+import rug.nl.aoop.stockapplication.Stock.Stock;
 import rug.nl.aoop.stockapplication.Stock.StockExchange;
 import rug.nl.aoop.stockapplication.Transaction.Transaction;
 import rug.nl.aoop.stockapplication.Trader;
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /**
  * Trader app class.
  */
 public class TraderApp {
     private List<TraderBot> traderBotList;
-
     private StockExchange stockExchange;
+    private Random random;
 
     /**
      * constructor method.
@@ -25,6 +26,7 @@ public class TraderApp {
     public TraderApp(){
         stockExchange = new StockExchange();
         traderBotList = new ArrayList<>();
+        random = new Random();
 
         for(Trader trader : stockExchange.getListOfTraders()){
             try{
@@ -39,48 +41,52 @@ public class TraderApp {
     }
 
     /**
+     * makeStrategy method.
+     * @param trader trader
+     * @return strategy
+     */
+    public Map<String, String> makeStrategy(Trader trader){
+        Map<String, String> map = new HashMap<>();
+        TradeStrategy strategy = new RandomStrategy(stockExchange.getListOfStocks(), trader);
+        Map<String, Object> strategyInfo = strategy.generateTradeStrategy();
+        String head = (String) strategyInfo.get("command");
+        String symbol = (String) strategyInfo.get("symbol");
+        double amount = (double) strategyInfo.get("amount");
+        double price = (double) strategyInfo.get("price");
+        String body = symbol + " " + price + " " + amount;
+        map.put("body", body);
+        map.put("head", head);
+        return map;
+    }
+
+    /**
      * start method.
      */
     public void start(){
         while(true){
             for(TraderBot bot : traderBotList){
-
-                /*
-                TradeStrategy strategy = new RandomStrategy(listOfStocks, bot.getTrader());
-                Map<String, Object> strategyInfo = strategy.generateTradeStrategy();
-
-                String head = (String) strategyInfo.get("command");
-                String symbol = (String) strategyInfo.get("symbol");
-                double amount = (double) strategyInfo.get("amount");
-                double price = (double) strategyInfo.get("price");
-
-                String body = symbol + " " + price + " " + amount;
-                */
-
-                String body = stockExchange.getListOfStocks().get(0).getSymbol() + " " + stockExchange.getListOfStocks().get(0).getPrice() + " " + 100.0;
-
-                Message message = new Message("Buy", body);
-
+                Map<String,String> strategy = makeStrategy(bot.getTrader());
+                Message message = new Message(strategy.get("head"), strategy.get("body"));
                 bot.getNetworkProducer().put(message);
-
                 String echo = bot.getClient().getLatestMessage();
-
                 while (echo == null) {
                     echo = bot.getClient().getLatestMessage();
                 }
-                System.out.println(echo);
-
+                //System.out.println(echo);
                 Transaction transaction = Transaction.fromJson(echo);
-                /*
-                if(transaction.getBuy() != null){
-                    stockExchange.updateViaTransaction(transaction); // updates trader stockExchange
 
-                }
-                 */
+                stockExchange.updateViaTransaction(transaction); // updates trader stockExchange
+            } // print updated stock list + add delay of x seconds
+            for(Stock stock : stockExchange.getListOfStocks()){
+                System.out.println(stock.getSymbol() + " " + stock.getPrice());
             }
-            // print updated stock list
-            // add delay of x seconds
-            break;
+            int delay = random.nextInt(1,5);
+
+            try {
+                Thread.sleep(delay*1000);
+            } catch (InterruptedException e) {
+               e.printStackTrace();
+            }
         }
     }
 }

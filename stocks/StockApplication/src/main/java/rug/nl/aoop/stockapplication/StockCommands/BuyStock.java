@@ -15,6 +15,7 @@ public class BuyStock extends AbstractStockCommand {
     /**
      * constructor method.
      * @param stockExchange stockExchange
+     * @param server server
      */
     public BuyStock(StockExchange stockExchange, Server server) {
         super(stockExchange, server);
@@ -26,7 +27,7 @@ public class BuyStock extends AbstractStockCommand {
      */
     @Override
     public void execute(Map<String, Object> params) {
-        System.out.println("BUY COMMAND EXECUTING");
+        //System.out.println("BUY COMMAND EXECUTING");
         Order order = (Order) params.get("order");
 
         Transaction transaction = stockExchange.resolveBuy(order);

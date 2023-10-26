@@ -82,6 +82,9 @@ public class ClientHandler implements Runnable, Communicator {
     public void sendMessages(String message ){
         out.println(message);
     }
+    public void sendMessagesBack(String message ){
+        out.println(message);
+    }
     public int getId(){
         return id;
     }

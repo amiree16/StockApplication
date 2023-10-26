@@ -69,6 +69,8 @@ public class TraderApp {
 
                 System.out.println(message);
                 //bot.getNetworkProducer().put(message);
+                bot.getNetworkProducer().put(message);
+                System.out.println(bot.getClient().getLatestMessage());
 
             }
             // add delay of x seconds

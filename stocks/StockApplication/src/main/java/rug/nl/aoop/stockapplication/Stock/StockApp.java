@@ -27,7 +27,7 @@ import java.util.concurrent.Executors;
  * Stock app.
  */
 @Slf4j
-public class StockApp implements ConnectionListener {
+public class StockApp{
     private final ExecutorService service;
     private final MessageQueue queue;
     private CommandHandler commandHandler;
@@ -35,9 +35,6 @@ public class StockApp implements ConnectionListener {
     private Server server;
     private StockExchange stockExchange;
     private SimpleViewFactory simpleViewFactory;
-    private int id;
-    private final List<Stock> listOfStocks;
-    private final List<Trader> listOfTrader;
 
     /**
      * constructor method.
@@ -46,11 +43,8 @@ public class StockApp implements ConnectionListener {
         stockExchange = new StockExchange();
         queue = new ThreadSafeQueue();
 
-        listOfStocks = stockExchange.getListOfStocks();
-        listOfTrader = stockExchange.getListOfTraders();
-
         StockApplicationCommandHandler stockApplicationCommandHandler =
-                new StockApplicationCommandHandler(listOfTrader,listOfStocks);
+                new StockApplicationCommandHandler(stockExchange);
         commandHandler = stockApplicationCommandHandler.createCommandHandler();
 
         handleCommand = new HandleCommand(new MqProducerCommandHandler(queue).createCommandHandler());
@@ -93,7 +87,7 @@ public class StockApp implements ConnectionListener {
                 params.put("id", id);
 
                 System.out.println("Command -> " + message.getHeader() + " : " +  message.getBody());
-
+                // add to stock orders and resolver there
                 commandHandler.handleCommand(message.getHeader(), params);
             }
         }
@@ -107,17 +101,11 @@ public class StockApp implements ConnectionListener {
             Client client = new Client(new InetSocketAddress("localhost", 6200));
             NetworkProducer networkProducer = new NetworkProducer(client);
 
-            Message message = new Message("Buy", listOfStocks.get(2).getSymbol());
+            Message message = new Message("Buy", stockExchange.getListOfStocks().get(2).getSymbol());
             networkProducer.put(message);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    @Override
-    public void onNewConnection(int clientId) {
-        System.out.println("New client connected: " + clientId);
-        //Additional logic goes here...
     }
 
     public void terminate(){

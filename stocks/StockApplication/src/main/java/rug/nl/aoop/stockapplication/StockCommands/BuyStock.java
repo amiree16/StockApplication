@@ -1,6 +1,7 @@
 package rug.nl.aoop.stockapplication.StockCommands;
 
 import rug.nl.aoop.stockapplication.Stock.Stock;
+import rug.nl.aoop.stockapplication.Stock.StockExchange;
 import rug.nl.aoop.stockapplication.Trader;
 import java.util.List;
 import java.util.Map;
@@ -11,11 +12,10 @@ import java.util.Map;
 public class BuyStock extends AbstractStockCommand {
     /**
      * constructor method.
-     * @param traderList traderList
-     * @param stockList traderList
+     * @param stockExchange stockExchange
      */
-    public BuyStock(List<Trader> traderList,List<Stock> stockList) {
-        super(traderList,stockList);
+    public BuyStock(StockExchange stockExchange) {
+        super(stockExchange);
     }
 
     /**
@@ -30,7 +30,7 @@ public class BuyStock extends AbstractStockCommand {
         double price = (double) params.get("price");
         int id = (int) params.get("id");
 
-        for(Stock stock : stockList){ // update stockList
+        for(Stock stock : stockExchange.getListOfStocks()){ // update stockList
             if(stock.getSymbol().equals(symbol)){
                 stock.setInitialPrice(price);
                 stock.setSharesOutstanding((long)(stock.getSharesOutstanding() + amount));
@@ -38,8 +38,8 @@ public class BuyStock extends AbstractStockCommand {
             }
         }
 
-        for(Trader trader : traderList){ // update traderList
-            if(traderList.indexOf(trader) == id){
+        for(Trader trader : stockExchange.getListOfTraders()){ // update traderList
+            if(stockExchange.getListOfTraders().indexOf(trader) == id){
                 if(trader.getStockPortfolio().getOwnedShares().containsKey(symbol)){
                     int previous = (int) trader.getStockPortfolio().getOwnedShares().get(symbol);
                     trader.getStockPortfolio().getOwnedShares().put(symbol, previous + amount);

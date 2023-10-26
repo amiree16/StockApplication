@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import lombok.Getter;
+import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.model.StockDataModel;
 import nl.rug.aoop.model.StockExchangeDataModel;
 import nl.rug.aoop.model.TraderDataModel;
@@ -23,6 +24,10 @@ import java.util.Map;
 public class StockExchange implements StockExchangeDataModel {
     private List<Stock> listOfStocks;
     private List<Trader> listOfTraders;
+    private List<Message> orders;
+    private List<Message> bids;
+    private List<Message> asks;
+    private List<Message> history;
 
     /**
      * constructor method.
@@ -54,6 +59,10 @@ public class StockExchange implements StockExchangeDataModel {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        orders = new ArrayList<>();
+        asks = new ArrayList<>();
+        bids = new ArrayList<>();
+        history = new ArrayList<>();
     }
 
     @Override
@@ -74,6 +83,35 @@ public class StockExchange implements StockExchangeDataModel {
     @Override
     public int getNumberOfTraders() {
         return listOfTraders.size();
+    }
+
+    public void addOrder(Message message){
+        // find match
+        // if no match found add to bids or orders
+    }
+
+    public void addBid(Message message){
+        bids.add(message);
+    }
+
+    public void addAsk(Message message){
+        asks.add(message);
+    }
+
+    public Message findBidMatch(Message message){
+        return message;
+    }
+
+    public Message findAskMatch(Message message){
+        return message;
+    }
+
+    public void resolveBuy(Message ask, Message order){
+
+    }
+
+    public void resolveSell(Message bid, Message order){
+
     }
 
 }

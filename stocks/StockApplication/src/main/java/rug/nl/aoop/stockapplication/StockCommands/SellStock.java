@@ -1,6 +1,7 @@
 package rug.nl.aoop.stockapplication.StockCommands;
 
 import rug.nl.aoop.stockapplication.Stock.Stock;
+import rug.nl.aoop.stockapplication.Stock.StockExchange;
 import rug.nl.aoop.stockapplication.Trader;
 
 import java.util.List;
@@ -12,11 +13,10 @@ import java.util.Map;
 public class SellStock extends AbstractStockCommand{
     /**
      * constructor method.
-     * @param traderList traderlist
-     * @param stockList stocklist
+     * @param stockExchange stockExchange
      */
-    public SellStock(List<Trader> traderList, List<Stock> stockList){
-        super(traderList, stockList);
+    public SellStock(StockExchange stockExchange){
+        super(stockExchange);
     }
 
     /**
@@ -31,7 +31,7 @@ public class SellStock extends AbstractStockCommand{
         double price = (double) params.get("price");
         int id = (int) params.get("id");
 
-        for(Stock stock : stockList){ // update stockList
+        for(Stock stock : stockExchange.getListOfStocks()){ // update stockList
             if(stock.getSymbol().equals(symbol)){
                 stock.setInitialPrice(price);
                 stock.setSharesOutstanding((long)(stock.getSharesOutstanding() - amount));
@@ -39,8 +39,8 @@ public class SellStock extends AbstractStockCommand{
             }
         }
 
-        for(Trader trader : traderList){ // update traderList
-            if(traderList.indexOf(trader) == id){
+        for(Trader trader : stockExchange.getListOfTraders()){ // update traderList
+            if(stockExchange.getListOfTraders().indexOf(trader) == id){
                 int previous = (int) trader.getStockPortfolio().getOwnedShares().get(symbol);
                 trader.getStockPortfolio().getOwnedShares().put(symbol, previous - amount);
                 break;

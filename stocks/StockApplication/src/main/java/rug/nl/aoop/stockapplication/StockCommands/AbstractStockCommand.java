@@ -2,6 +2,7 @@ package rug.nl.aoop.stockapplication.StockCommands;
 
 import nl.rug.aoop.command.Command;
 import rug.nl.aoop.stockapplication.Stock.Stock;
+import rug.nl.aoop.stockapplication.Stock.StockExchange;
 import rug.nl.aoop.stockapplication.Trader;
 
 import java.util.List;
@@ -17,16 +18,14 @@ public abstract class AbstractStockCommand implements Command {
     /**
      * list of stocks.
      */
-    protected List<Stock> stockList;
+    protected StockExchange stockExchange;
 
     /**
      * constructor method.
-     * @param traderList traderList
-     * @param stockList stockList
+     * @param stockExchange stockExchange
      */
 
-    public AbstractStockCommand(List<Trader> traderList, List<Stock> stockList){
-        this.traderList = traderList;
-        this.stockList = stockList;
+    public AbstractStockCommand(StockExchange stockExchange){
+        this.stockExchange = stockExchange;
     }
 }

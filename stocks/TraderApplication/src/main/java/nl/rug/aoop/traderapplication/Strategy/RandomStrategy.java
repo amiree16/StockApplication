@@ -33,10 +33,9 @@ public class RandomStrategy implements TradeStrategy{
 
         String command = randomCommand();
         Stock stock = randomStock(command);
-        double amount = randomAmount(stock, command);
-        double price = randomPrice(command, stock.getPrice(), amount); // to be defined later
+        double price = randomPrice(command, stock.getPrice());
+        double amount = randomAmount(stock, command, price);
 
-        // need to check if trader can do this trade or not
         randomTradeStrategy.put("command", command);
         randomTradeStrategy.put("symbol", stock.getSymbol());
         randomTradeStrategy.put("amount", amount);
@@ -54,30 +53,31 @@ public class RandomStrategy implements TradeStrategy{
         }
     }
 
-    private Stock randomStock(String command){ // take into consideration if Sell need to have stock
+    private Stock randomStock(String command){ // take into consideration if Sell then need to have stock
         int stock = random.nextInt(0, stocks.size());
-        while(command.equals("Sell") && trader.getStockPortfolio().haveStock(stocks.get(stock).getSymbol())){
+        while(command.equals("Sell") && !trader.getStockPortfolio().haveStock(stocks.get(stock).getSymbol())){
             stock = random.nextInt(0, stocks.size());
         }
         return stocks.get(stock);
     }
 
-    private double randomAmount(Stock stock, String command){ // take into consideration if Buy need to have funds
-        double amount = random.nextDouble(trader.getFunds() / stock.getPrice());
-        double afford = (double) trader.getStockPortfolio().getOwnedShares().get(stock.getSymbol());
-        while (command.equals("Sell") && (amount > afford) ){
+    private double randomAmount(Stock stock, String command, double price){ // take into consideration if Sell then need to have enough stock
+        double amount = random.nextDouble(trader.getFunds() / price);
+
+        double has = Double.valueOf(String.valueOf(trader.getStockPortfolio().getOwnedShares().get(stock.getSymbol())));
+        while (command.equals("Sell") && (amount > has) ){
             amount = random.nextDouble(trader.getFunds() / stock.getPrice());
         }
+
         return amount;
     }
 
-    private double randomPrice(String command, double price, double amount){
-        double bound = 1 - (trader.getFunds()/(amount*price));
-        double percentage = random.nextDouble(0,bound);
+    private double randomPrice(String command, double price){
+        double percentage = random.nextDouble(0.5,1);
         if(command.equals("Buy")){
             return price*(1+percentage);
         }else{
-            return  price*(1-percentage);
+            return  price*(percentage);
         }
     }
 

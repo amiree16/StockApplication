@@ -12,6 +12,9 @@ import java.net.InetSocketAddress;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Trader app class.
@@ -46,9 +49,9 @@ public class TraderApp {
      * start method.
      */
     public void start(){
-        //while(true){
+        while(true){
             for(TraderBot bot : traderBotList){
-                /*
+
                 TradeStrategy strategy = new RandomStrategy(listOfStocks, bot.getTrader());
                 Map<String, Object> strategyInfo = strategy.generateTradeStrategy();
 
@@ -58,14 +61,17 @@ public class TraderApp {
                 double price = (double) strategyInfo.get("price");
 
                 String body = symbol + " " + price + " " + amount;
-                */
 
-                String body = listOfStocks.get(0).getSymbol() + " " + listOfStocks.get(0).getPrice() + " " + 100.0;
+
+                //String body = listOfStocks.get(0).getSymbol() + " " + listOfStocks.get(0).getPrice() + " " + 100.0;
 
                 Message message = new Message("Buy", body);
-                bot.getNetworkProducer().put(message);
+
+                System.out.println(message);
+                //bot.getNetworkProducer().put(message);
 
             }
-        //}
+            // add delay of x seconds
+        }
     }
 }

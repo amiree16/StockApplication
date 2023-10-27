@@ -1,5 +1,6 @@
 package rug.nl.aoop.stockapplication.Stock;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.command.CommandHandler;
 import nl.rug.aoop.initialization.SimpleViewFactory;
@@ -7,15 +8,11 @@ import nl.rug.aoop.messagequeue.HandleCommand;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 import nl.rug.aoop.messagequeue.MessageQueue.ThreadSafeQueue;
-import nl.rug.aoop.messagequeue.Producer.NetworkProducer;
 import nl.rug.aoop.messagequeue.QueueCommands.MqProducerCommandHandler;
-import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Server.Server;
 import rug.nl.aoop.stockapplication.Order.Order;
 import rug.nl.aoop.stockapplication.StockCommands.StockApplicationCommandHandler;
-
 import java.io.IOException;
-import java.net.InetSocketAddress;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -25,6 +22,7 @@ import java.util.concurrent.Executors;
  * Stock app.
  */
 @Slf4j
+@Getter
 public class StockApp{
     private final ExecutorService service;
     private final MessageQueue queue;
@@ -70,7 +68,6 @@ public class StockApp{
         while(server.isRunning()){
             Message message = queue.dequeue();
             if (message != null) {
-
                 System.out.println("Command -> " + message.getHeader() + " : " +  message.getBody());
                 // add to stock orders and resolver there
 
@@ -79,26 +76,6 @@ public class StockApp{
                 params.put("order", order);
                 commandHandler.handleCommand(message.getHeader(), params);
             }
-            try {
-                Thread.sleep(10);
-            }catch (InterruptedException e){
-                e.printStackTrace();
-            }
-        }
-    }
-
-    /**
-     * test send method.
-     */
-    public void testSend(){
-        try {
-            Client client = new Client(new InetSocketAddress("localhost", 6200));
-            NetworkProducer networkProducer = new NetworkProducer(client);
-
-            Message message = new Message("Buy", stockExchange.getListOfStocks().get(2).getSymbol());
-            networkProducer.put(message);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
     }
 }

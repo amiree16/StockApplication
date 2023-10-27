@@ -1,5 +1,6 @@
 package nl.rug.aoop.traderapplication;
 
+import lombok.Getter;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.traderapplication.Strategy.RandomStrategy;
@@ -15,6 +16,7 @@ import java.util.*;
 /**
  * Trader app class.
  */
+@Getter
 public class TraderApp {
     private List<TraderBot> traderBotList;
     private StockExchange stockExchange;
@@ -72,7 +74,6 @@ public class TraderApp {
                 while (echo == null) {
                     echo = bot.getClient().getLatestMessage();
                 }
-                //System.out.println(echo);
                 Transaction transaction = Transaction.fromJson(echo);
 
                 stockExchange.updateViaTransaction(transaction); // updates trader stockExchange

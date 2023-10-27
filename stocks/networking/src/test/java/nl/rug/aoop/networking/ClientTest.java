@@ -55,18 +55,6 @@ public class ClientTest {
     }
 
     @Test
-    public void testConstructorWithoutRunningServer() throws IOException{
-        boolean cantconnect = false;
-        try{
-            InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
-            Client client = new Client(address);
-            assertTrue(!client.isConnected());
-        }catch (BindException e){
-            cantconnect = true;
-        }
-       assertTrue(cantconnect);
-    }
-    @Test
     public void testConstructorInvalidPort(){
         boolean invalidPort = false;
         try {

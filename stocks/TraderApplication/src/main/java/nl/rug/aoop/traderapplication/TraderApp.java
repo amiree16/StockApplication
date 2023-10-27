@@ -77,11 +77,12 @@ public class TraderApp {
 
                 stockExchange.updateViaTransaction(transaction); // updates trader stockExchange
             } // print updated stock list + add delay of x seconds
+
             for(Stock stock : stockExchange.getListOfStocks()){
                 System.out.println(stock.getSymbol() + " " + stock.getPrice());
             }
-            int delay = random.nextInt(1,5);
 
+            int delay = random.nextInt(1,5);
             try {
                 Thread.sleep(delay*1000);
             }catch (InterruptedException e){

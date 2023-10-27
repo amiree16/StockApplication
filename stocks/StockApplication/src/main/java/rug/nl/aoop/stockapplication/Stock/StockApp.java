@@ -79,6 +79,11 @@ public class StockApp{
                 params.put("order", order);
                 commandHandler.handleCommand(message.getHeader(), params);
             }
+            try {
+                Thread.sleep(10);
+            }catch (InterruptedException e){
+                e.printStackTrace();
+            }
         }
     }
 

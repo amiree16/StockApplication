@@ -4,7 +4,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import rug.nl.aoop.stockapplication.Transaction.Transaction;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 
 public class TransactionTest {
     private Transaction transaction;
@@ -21,17 +23,17 @@ public class TransactionTest {
 
     @Test
     public void getSellTest(){
-        assertEquals("",transaction.getSell());
+        assertEquals("", transaction.getSell());
     }
 
     @Test
     public void getBuyTest(){
-        assertEquals("",transaction.getBuy());
+        assertEquals("", transaction.getBuy());
     }
 
     @Test
     public void getLeftOverTest(){
-        assertEquals("",transaction.getLeftover());
+        assertEquals("", transaction.getLeftover());
     }
 
 }

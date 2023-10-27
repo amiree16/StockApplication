@@ -10,6 +10,7 @@ import nl.rug.aoop.messagequeue.QueueCommands.MqProducerCommandHandler;
 import nl.rug.aoop.messagequeue.QueueCommands.MqPutCommand;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Server.Communicator;
+import nl.rug.aoop.networking.Server.Server;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -33,28 +34,4 @@ public class MqPutCommandTest {
     public void ConstructorTest(){
         assertNotNull(mqPutCommand);
     }
-/*
-    @Test // work on this
-    public void putCommandExecuteTest(){ // Issue
-        Message message = new Message("MqPut", "message");
-        ThreadSafeQueue queue = new ThreadSafeQueue();
-        MqProducerCommandHandler mqProducerCommandHandler = new MqProducerCommandHandler(queue);
-        CommandHandler commandHandler = mqProducerCommandHandler.createCommandHandler();
-
-        HandleCommand handleCommand = new HandleCommand(commandHandler);
-        Communicator communicator = new Communicator() {
-            @Override
-            public void sendMessages(String message) {
-            }
-            @Override
-            public void terminate() {
-            }
-        };
-
-        String json = message.toJson();
-        handleCommand.handleMessage(json,communicator);
-
-        assertEquals(1,queue.getSize());
-    }
- */
 }

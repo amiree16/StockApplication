@@ -2,7 +2,6 @@ package rug.nl.aoop.stockapplication;
 
 import lombok.Getter;
 import nl.rug.aoop.model.TraderDataModel;
-import rug.nl.aoop.stockapplication.Stock.Stock;
 import rug.nl.aoop.stockapplication.Stock.StockPortfolio;
 
 import java.util.ArrayList;
@@ -18,7 +17,6 @@ public class Trader implements TraderDataModel {
     private String name;
     private double funds;
     private StockPortfolio stockPortfolio;
-    private List<Stock> listOfStocks;
 
     /**
      * Constructor method.

@@ -222,7 +222,7 @@ public class StockExchange implements StockExchangeDataModel {
         Order ask = findBuyMatch(order);
         if(ask == null){
             addBid(order);
-            return null;
+            return new Transaction(null, null, order, false, true);
         }
         updateStock(order.getSymbol(), ask.getPrice());
         updateTraderBuy(order, ask);
@@ -277,7 +277,7 @@ public class StockExchange implements StockExchangeDataModel {
         Order bid = findSellMatch(order);
         if(bid == null){
             addAsk(order);
-            return null;
+            return new Transaction(null, null, order, true, true);
         }
         updateStock(order.getSymbol(), bid.getPrice());
         updateTradersSell(order, bid);
@@ -323,17 +323,24 @@ public class StockExchange implements StockExchangeDataModel {
         Order buy = Order.fromJson(transaction.getBuy());
         Order sell = Order.fromJson(transaction.getSell());
         Order extra = Order.fromJson(transaction.getLeftover());
-        if(buy == null | sell == null | extra == null){ // no transaction
-            return;
+        if(extra != null){ // no transaction
+            if(transaction.isPartial()){
+                if(transaction.isSellTransaction()){
+                    addBid(extra);
+                }else{
+                    addAsk(extra);
+                }
+            }
+            if(buy == null && sell == null){
+                return;
+            }
         }
         updateStock(buy.getSymbol(), buy.getPrice());
-        Trader seller = listOfTraders.get(sell.getTraderId());
-        Trader buyer = listOfTraders.get(buy.getTraderId());
+        Trader seller = listOfTraders.get(sell.getTraderId()), buyer = listOfTraders.get(buy.getTraderId());;
         double previousSeller = (double) seller.getStockPortfolio().getOwnedShares().get(sell.getSymbol());
         seller.getStockPortfolio().getOwnedShares().put(sell.getSymbol(), previousSeller - sell.getAmount());
-        double beforeSell = seller.getFunds();
+        double beforeSell = seller.getFunds(),  previousBuyer = 0;
         seller.setFunds(beforeSell + (buy.getAmount()* buy.getPrice()));
-        double previousBuyer = 0;
         if(buyer.getStockPortfolio().getOwnedShares().get(sell.getSymbol()) != null){
             previousBuyer = (double) buyer.getStockPortfolio().getOwnedShares().get(sell.getSymbol());
         }// check if is not 0 -> null
@@ -341,12 +348,5 @@ public class StockExchange implements StockExchangeDataModel {
         buyer.setFunds(beforeSell + (buy.getAmount()* buy.getPrice()));
         addHistoryBuy(buy);
         addHistorySell(sell);
-        if(transaction.isPartial()){
-            if(transaction.isSellTransaction()){
-                addBid(extra);
-            }else{
-                addAsk(extra);
-            }
-        }
     }
 }

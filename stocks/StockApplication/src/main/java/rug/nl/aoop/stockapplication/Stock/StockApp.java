@@ -68,7 +68,7 @@ public class StockApp{
         while(server.isRunning()){
             Message message = queue.dequeue();
             if (message != null) {
-                System.out.println("Command -> " + message.getHeader() + " : " +  message.getBody());
+                log.info("Dequeued Command - " + message.getHeader() + " : " +  message.getBody());
                 // add to stock orders and resolver there
 
                 Map<String, Object> params = new HashMap<>();

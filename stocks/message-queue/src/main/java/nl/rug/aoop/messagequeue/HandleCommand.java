@@ -43,11 +43,10 @@ public class HandleCommand implements MessageHandler {
             // Remove the integer from the original string
             String stringWithoutNumber = message.replaceAll("\\d+$", "");
             message = stringWithoutNumber;
-            //log.info("The id: " + extractedInt);
             params.put("id", extractedInt);
         }
 
-        //log.info("Got message: " + message);
+        log.info("Got message: " + message);
 
         NetworkMessage message1 = fromJsonWrap(message);
         Message message2 = fromJson(message1.getBody());

@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
-import java.util.ArrayList;
 
 /**
  * ClientHandler handles new connections in Server.
@@ -24,7 +23,6 @@ public class ClientHandler implements Runnable, Communicator {
     private int id;
     private boolean running = false;
     private final MessageHandler messageHandler;
-    private ArrayList<Integer> listOfID;
 
     /**
      * Constructor method.
@@ -44,9 +42,6 @@ public class ClientHandler implements Runnable, Communicator {
     @Override
     public void run(){
         running = true;
-        //write output to the user
-        //out.println("Hello, enter END to exit");
-        //read input and echo it back
         while(running){
             try {
                 String fromClient = in.readLine();
@@ -55,7 +50,6 @@ public class ClientHandler implements Runnable, Communicator {
                     log.info("Client connection ended ( id : "+ id + ")");
                     break; // else runs recursively
                 }
-                //log.info("Received from client with id " + id + ": " + fromClient);
                 fromClient = fromClient + id;
                 messageHandler.handleMessage(fromClient, this);
                 break;

@@ -33,10 +33,6 @@ public class SellStock extends AbstractStockCommand{
         Transaction transaction = stockExchange.resolveSell(order);
         ClientHandler clientHandler = server.getClientHandlerMap().get(order.getTraderId());
 
-        if(transaction != null){
-            clientHandler.sendMessages(transaction.toJson());
-        }else{
-            clientHandler.sendMessages(new Transaction(null, null, null, true, true).toJson());
-        }
+        clientHandler.sendMessages(transaction.toJson());
     }
 }

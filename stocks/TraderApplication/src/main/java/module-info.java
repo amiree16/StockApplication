@@ -6,4 +6,5 @@ module TraderApplication {
     requires stock.market.ui;
     requires com.fasterxml.jackson.databind;
     requires com.fasterxml.jackson.dataformat.yaml;
+    requires org.slf4j;
 }

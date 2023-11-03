@@ -24,7 +24,7 @@ public class RandomStrategy implements TradeStrategy{
     public RandomStrategy(List<Stock> stocks, Trader trader){
         this.stocks = stocks;
         this.trader = trader;
-        random = new Random();
+        this.random = new Random();
     }
 
     @Override

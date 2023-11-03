@@ -31,8 +31,6 @@ public class Client implements Runnable, Communicator{
     private boolean running = false;
     private boolean connected = false;
     private int id = -1;
-    @Getter
-    private String latestMessage = null;
 
     /**
      * Constructor method.
@@ -57,7 +55,7 @@ public class Client implements Runnable, Communicator{
         connected = true;
         in = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
         out = new PrintWriter(this.socket.getOutputStream(),true);
-        startListening();
+        //startListening();
     }
 
     @Override
@@ -83,26 +81,6 @@ public class Client implements Runnable, Communicator{
             }
         }
         input.close();
-    }
-
-    /**
-     * startListening method.
-     */
-    public void startListening() {
-        Thread listeningThread = new Thread(() -> {
-            while (connected) {
-                try {
-                    String fromServer = in.readLine();
-                    if (fromServer != null) {
-                        log.info("Server sent: " + fromServer);
-                        latestMessage = fromServer;
-                    }
-                } catch (IOException | NullPointerException e) {
-                    log.error("Error reading message from server", e);
-                }
-            }
-        });
-        listeningThread.start();
     }
 
     /**

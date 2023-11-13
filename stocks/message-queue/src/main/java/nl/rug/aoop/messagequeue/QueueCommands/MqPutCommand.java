@@ -1,6 +1,5 @@
-package nl.rug.aoop.messagequeue.Producer;
+package nl.rug.aoop.messagequeue.QueueCommands;
 
-import nl.rug.aoop.command.Command;
 import nl.rug.aoop.messagequeue.Message.Message;
 import nl.rug.aoop.messagequeue.MessageQueue.MessageQueue;
 
@@ -9,16 +8,16 @@ import java.util.Map;
 /**
  * MqPut command class.
  */
-public class MqPutCommand implements Command {
+public class MqPutCommand extends AbstractQueueCommand {
     private MessageQueue messageQueue;
 
     /**
      * constructor method.
-     * @param messageQueue messageQueue
+     * @param queue messageQueue
      */
 
-    public MqPutCommand(MessageQueue messageQueue){
-        this.messageQueue = messageQueue;
+    public MqPutCommand(MessageQueue queue){
+        super(queue);
     }
 
     @Override
@@ -26,8 +25,11 @@ public class MqPutCommand implements Command {
 
         String head = (String) parameter.get("head");
         String body = (String) parameter.get("body");
+        Integer id = (Integer) parameter.get("id");
+        body = body + " " + id;
 
         Message message = new Message(head,body);
-        messageQueue.enqueue(message);
+
+        queue.enqueue(message);
     }
 }

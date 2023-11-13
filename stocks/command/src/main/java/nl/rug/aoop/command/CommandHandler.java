@@ -1,5 +1,6 @@
 package nl.rug.aoop.command;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import java.util.HashMap;
 import java.util.Map;
@@ -8,6 +9,7 @@ import java.util.Map;
  * CommandHandler class.
  */
 @Slf4j
+@Getter
 public class CommandHandler{
     private Map<String, Command> commandMap;
     /**
@@ -38,7 +40,8 @@ public class CommandHandler{
         if(commandMap.containsKey(command)){
             Command command1 = commandMap.get(command);
             command1.execute(params);
+        } else {
+            log.info("Client asked for command but it doesn't exist " + command);
         }
-        log.info("Client asked for command but it doesn't exist" + command);
     }
 }

@@ -1,0 +1,21 @@
+package rug.nl.aoop.stockapplication;
+
+import lombok.extern.slf4j.Slf4j;
+import rug.nl.aoop.stockapplication.Stock.StockApp;
+
+import java.io.IOException;
+
+/**
+ * main class.
+ */
+@Slf4j
+public class Main {
+    /**
+     * main method.
+     * @param args args
+     */
+    public static void main(String[] args) throws IOException {
+        StockApp stockApp = new StockApp();
+        stockApp.start();
+    }
+}

@@ -1,5 +1,6 @@
 package nl.rug.aoop.networking.Client;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Server.Communicator;
 
@@ -10,12 +11,15 @@ import java.io.PrintWriter;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Client class.
  */
 @Slf4j
-public class Client implements Runnable, Communicator {
+@Getter
+public class Client implements Runnable, Communicator{
     private InetSocketAddress address;
     /**
      * TIMEOUT.
@@ -26,19 +30,14 @@ public class Client implements Runnable, Communicator {
     private PrintWriter out;
     private boolean running = false;
     private boolean connected = false;
-    private MessageHandler messageHandler;
-    private Communicator communicator;
+    private int id = -1;
 
     /**
      * Constructor method.
      * @param address address
-     * @param messageHandler messageHandler
-     *
      */
-    public Client(InetSocketAddress address, MessageHandler messageHandler) throws IOException {
+    public Client(InetSocketAddress address) throws IOException {
         this.address = address;
-        this.messageHandler = messageHandler;
-        this.communicator = communicator;
         initSocket(address);
     }
 
@@ -56,6 +55,7 @@ public class Client implements Runnable, Communicator {
         connected = true;
         in = new BufferedReader(new InputStreamReader(this.socket.getInputStream()));
         out = new PrintWriter(this.socket.getOutputStream(),true);
+        //startListening();
     }
 
     @Override
@@ -67,15 +67,15 @@ public class Client implements Runnable, Communicator {
             try {
                 fromServer = in.readLine();
                 log.info("Server sent: " + fromServer);
-                //fromServer = input.nextLine();
+                fromServer = input.nextLine();
+
+                id = convertID(fromServer);
                 if (fromServer == null || fromServer.trim().equalsIgnoreCase("END")){
                     terminate();
                     break;
                 }
-                //capture input from the user
-                //send it to the server
-                sendMessages(fromServer);
-
+                sendMessages(fromServer+id);
+                break;
             }catch (IOException e){
                 log.error("Couldn't read from the server", e);
             }
@@ -86,7 +86,7 @@ public class Client implements Runnable, Communicator {
     /**
      * terminate connection to server.
      */
-
+    @Override
     public void terminate(){
         running = false;
         connected = false;
@@ -120,6 +120,19 @@ public class Client implements Runnable, Communicator {
     @Override
     public void sendMessages(String message) {
         out.println(message);
+    }
 
+    /**
+     * convertId method.
+     * @param string string
+     * @return int
+     */
+
+    public int convertID(String string){
+        Pattern pattern = Pattern.compile("\\d+$");
+        // \d is the regex for a digit, + means one or more, and $ signifies the end of the line
+        Matcher matcher = pattern.matcher(string);
+        int number = Integer.parseInt(matcher.group());
+        return number;
     }
 }

@@ -1,9 +1,8 @@
 package nl.rug.aoop.networking.Server;
 
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.command.CommandHandler;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -16,6 +15,7 @@ import java.net.Socket;
  */
 
 @Slf4j
+@Getter
 public class ClientHandler implements Runnable, Communicator {
     private Socket socket;
     private final BufferedReader in;
@@ -23,52 +23,47 @@ public class ClientHandler implements Runnable, Communicator {
     private int id;
     private boolean running = false;
     private final MessageHandler messageHandler;
-    private final CommandHandler commandHandler;
 
     /**
      * Constructor method.
      * @param socket socket
      * @param id id
      * @param messageHandler messageHandler
-     * @param commandHandler commandHandler
      */
-    public ClientHandler(Socket socket, int id, MessageHandler messageHandler, CommandHandler commandHandler)
+    public ClientHandler(Socket socket, int id, MessageHandler messageHandler)
             throws IOException {
         this.socket = socket;
         this.id = id;
         this.messageHandler = messageHandler;
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         out = new PrintWriter(socket.getOutputStream(), true);
-        this.commandHandler = commandHandler;
     }
 
     @Override
     public void run(){
         running = true;
-        //write output to the user
-        out.println("Hello, enter END to exit");
-        //read input and echo it back
         while(running){
             try {
                 String fromClient = in.readLine();
                 if (fromClient == null || fromClient.trim().equalsIgnoreCase("END")) {
                     terminate();
-                    log.info("Client connection ended ( id : "+ id+ ")");
+                    log.info("Client connection ended ( id : "+ id + ")");
                     break; // else runs recursively
                 }
-
-                out.println(fromClient);
-                log.info("Received from client with id " + id + ": " + fromClient);
+                fromClient = fromClient + id;
+                messageHandler.handleMessage(fromClient, this);
+                break;
             } catch (IOException e) {
                 log.error("Error reading string from client ", id);
             }
         }
     }
-
     /**
      * terminates a connection to a server and closes the socket.
      *
      */
+
+    @Override
     public void terminate(){
         running = false;
         try {
@@ -79,7 +74,7 @@ public class ClientHandler implements Runnable, Communicator {
     }
 
     @Override
-    public void sendMessages(String message ){
+    public void sendMessages(String message){
         out.println(message);
     }
 }

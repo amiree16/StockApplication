@@ -1,10 +1,8 @@
 package nl.rug.aoop.networking;
 
-import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import nl.rug.aoop.networking.Client.Client;
 import nl.rug.aoop.networking.Client.MessageHandler;
-import nl.rug.aoop.networking.Server.Communicator;
 import org.awaitility.core.ConditionTimeoutException;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -26,7 +24,7 @@ public class ClientTest {
     private PrintWriter serverOut;
     private boolean serverStarted = false;
     private int serverPort;
-    private void startTempServer(int port){ // server not starting
+    private void startTempServer(int port){
         new Thread ( () -> {
             try{
                 ServerSocket serverSocket = new ServerSocket(port);
@@ -51,27 +49,11 @@ public class ClientTest {
     public void testConstructorWithRunningServer() throws IOException {
         startTempServer(0);
         InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
-        MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
-        Client client = new Client(address, mockHandler);
+        Client client = new Client(address);
         assertTrue(client.isConnected());
         log.info("here");
     }
 
-    @Test
-    public void testConstructorWithoutRunningServer() throws IOException{
-        /*
-        boolean cantconnect = false;
-        try{
-            InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
-            MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
-            Client client = new Client(address, mockHandler);
-            assertTrue(!client.isConnected());
-        }catch (BindException e){
-            cantconnect = true;
-        }
-       assertTrue(cantconnect);
-         */
-    }
     @Test
     public void testConstructorInvalidPort(){
         boolean invalidPort = false;
@@ -100,9 +82,9 @@ public class ClientTest {
     public void testRunReadSingleMessage() throws IOException{
         startTempServer(0);
         InetSocketAddress address = new InetSocketAddress("localhost", serverPort);
-        MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
+        //MessageHandler mockHandler = Mockito.mock(MessageHandler.class);
 
-        Client client = new Client(address, mockHandler);
+        Client client = new Client(address);
         Thread thread = new Thread(client);
         thread.start();
 

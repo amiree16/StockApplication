@@ -9,5 +9,9 @@ public interface Communicator {
      * @param message message
      */
     void sendMessages(String message);
-    //voidTerminate;
+
+    /**
+     * terminate method.
+     */
+    void terminate();
 }
